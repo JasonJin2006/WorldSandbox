@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>WorldSandbox · 形体研究</title><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"/build/three.module.js","three/addons/":"/examples/jsm/"}}</script>
+<main><header><strong>World<span>Sandbox</span></strong>　 /　形体研究　02</header>
+<div id="view"></div><section id="camera"><button id="full">全身</button><button id="face">面部</button><button id="turn">侧面</button><button id="resetView">正面</button></section>
+<div id="labels"></div><div id="status">正在读取角色和动作…</div>
+<footer><select id="motion" aria-label="动作"></select><button id="pause">暂停</button><button id="compare">隐藏对照</button><button id="crowd">群像 × 24</button><small>拖动旋转　滚轮缩放</small></footer>
+</main>
+<aside><div class="row"><select id="source" aria-label="源模型"></select><span>→</span><select id="goal" aria-label="对照目标"></select></div>
+<div class="row"><button id="fit">参数拟合</button><button id="match">再换发型</button><i></i><button id="random">随机</button><button id="reset">还原</button></div>
+<label id="blendRow" hidden>拟合幅度<input id="blend" type="range" min="0" max="100" value="0"><output id="amount">0%</output></label>
+<div id="metrics"></div>
+<nav></nav><div id="fields"></div>
+<div class="row bottom"><button id="save">保存</button><button id="restore">读取</button><i></i><button id="download">导出参数</button><button id="upload">导入</button><input hidden type="file" accept=".json" id="file"></div></aside>
+<script type="module" src="lab.js"></script></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>WorldSandbox · 全球矢量瓦片白模流式实验</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <canvas id="app"></canvas>
+
+    <div id="place">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M12 22.5C9.5 19.3 4 13.4 4 9.2a8 8 0 1 1 16 0c0 4.2-5.5 10.1-8 13.3Zm0-10.3a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" clip-rule="evenodd" />
+      </svg>
+      <div>
+        <strong id="cityTitle">上海 陆家嘴</strong>
+        <span id="citySub">未竟白模骨架 · OpenFreeMap z14 实时流式加载</span>
+      </div>
+    </div>
+
+    <aside id="panel">
+      <div class="row-top">
+        <span class="eyebrow">GLOBAL TILES · POC</span>
+        <span id="statsBadge" class="badge">加载中…</span>
+      </div>
+      <div class="presets" id="presets"></div>
+      <form id="coordForm" class="coord-form">
+        <input id="coordInput" type="text" placeholder="任意经纬度: 纬度, 经度" autocomplete="off" />
+        <button type="submit">飞往</button>
+      </form>
+      <div id="metrics" class="metrics">等待瓦片数据…</div>
+    </aside>
+
+    <div id="loading" hidden>
+      <div class="spinner"></div>
+      <span id="loadingText">正在拉取全球矢量瓦片…</span>
+    </div>
+
+    <div id="attrib">© OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors</div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

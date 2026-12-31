@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WorldSandbox · 游戏界面参照</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:92%;max-width:1800px;background:#14171b;color:#f6f4ed;font:15px/1.55 system-ui}header{padding:34px 0 0}small{letter-spacing:2px;color:#9edac9}h1,h2,p{margin:6px 0}p,a{color:#bbc3cd}nav{position:sticky;top:0;padding:14px 0;background:#14171bf5;z-index:1;display:flex;gap:8px}button{background:#272e37;padding:10px 16px;color:inherit;border:0;cursor:pointer;border-radius:6px}button.active,button:hover{color:#12271e;background:#a6e6d0}section{padding:20px 0 32px;border-top:1px solid #3b4248}article,main.one{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:15px}main.one{grid-template-columns:repeat(2,1fr)}.one article{display:block}figure{margin:0}img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#080a0d;cursor:zoom-in}figcaption{display:flex;justify-content:space-between;margin-top:6px}dialog{width:94vw;background:#101216;border:none;color:white;cursor:zoom-out}dialog img{max-height:83vh;cursor:zoom-out}dialog::backdrop{background:#000d}@media(max-width:850px){article,main.one{grid-template-columns:1fr}}
+</style>
+<header><small>WORLD SANDBOX　 /　 DESIGN REFERENCES</small><h1>同一款游戏，三种界面</h1><p>点击截图放大，左右键切换，Esc 返回。图片联网加载自 Interface In Game，原页附在各图下方。仅供研究。</p></header>
+<nav></nav><main></main><dialog><img><div></div></dialog>
+<script>
+const refs=[["https://interfaceingame.com/screenshots/control-display/","https://interfaceingame.com/wp-content/uploads/control/control-display.png"],["https://interfaceingame.com/screenshots/control-main-menu/","https://interfaceingame.com/wp-content/uploads/control/control-main-menu.png"],["https://interfaceingame.com/screenshots/control-health-bar/","https://interfaceingame.com/wp-content/uploads/control/control-health-bar.png"],["https://interfaceingame.com/screenshots/watch-dogs-2-hud-settings/","https://interfaceingame.com/wp-content/uploads/watch-dogs-2/watch-dogs-2-hud-settings-1920x1080.jpg"],["https://interfaceingame.com/screenshots/watch-dogs-2-in-game-menu/","https://interfaceingame.com/wp-content/uploads/watch-dogs-2/watch-dogs-2-in-game-menu-1920x1080.jpg"],["https://interfaceingame.com/screenshots/watchdogs2_36/","https://interfaceingame.com/wp-content/uploads/watch-dogs-2/WatchDogs2_36-1920x1080.jpg"],["https://interfaceingame.com/screenshots/ghost-of-tsushima-graphics/","https://interfaceingame.com/wp-content/uploads/ghost-of-tsushima/ghost-of-tsushima-graphics.png"],["https://interfaceingame.com/screenshots/ghost-of-tsushima-pause/","https://interfaceingame.com/wp-content/uploads/ghost-of-tsushima/ghost-of-tsushima-pause.png"],["https://interfaceingame.com/screenshots/ghost-of-tsushima-hud/","https://interfaceingame.com/wp-content/uploads/ghost-of-tsushima/ghost-of-tsushima-hud.png"],["https://interfaceingame.com/screenshots/the-last-of-us-part-ii-settings-custom-controls-detail/","https://interfaceingame.com/wp-content/uploads/the-last-of-us-part-ii/the-last-of-us-part-ii-settings-custom-controls-detail.jpg"],["https://interfaceingame.com/screenshots/the-last-of-us-part-ii-pause-menu/","https://interfaceingame.com/wp-content/uploads/the-last-of-us-part-ii/the-last-of-us-part-ii-pause-menu.jpg"],["https://interfaceingame.com/screenshots/the-last-of-us-part-ii-gameplay-hints/","https://interfaceingame.com/wp-content/uploads/the-last-of-us-part-ii/the-last-of-us-part-ii-gameplay-hints.jpg"],["https://interfaceingame.com/screenshots/stray-settings-graphics/","https://interfaceingame.com/wp-content/uploads/stray/stray-settings-graphics-1920x1080.jpg"],["https://interfaceingame.com/screenshots/stray-pause/","https://interfaceingame.com/wp-content/uploads/stray/stray-pause-1920x1080.jpg"],["https://interfaceingame.com/screenshots/stray-new-zone/","https://interfaceingame.com/wp-content/uploads/stray/stray-new-zone-1920x1080.jpg"]]
+const games=[
+['控制','Control','观察字号和对齐怎样划分层级。把面板边框拿掉后，标题、当前项和可修改值还能否一眼分开？','显示设置','主菜单','生命状态'],
+['看门狗 2','Watch Dogs 2','看角色使用的工具与玩家级设置如何区分。我们可以给手机更强的个性，系统设置则保持克制。','HUD 设置','游戏内菜单','游玩 HUD'],
+['对马岛之魂','Ghost of Tsushima','观察背景、文字与留白。画面本身能承担多少氛围，操作区还需要多少装饰？','画面设置','暂停菜单','游玩 HUD'],
+['最后生还者 第二部','The Last of Us Part II','比较深层设置和临时提示的信息密度。尤其留意当前焦点、操作说明和返回路径。','按键自定义','暂停菜单','游玩提示'],
+['迷失','Stray','从设置到新区域提示，观察哪些元素可以消失，哪些视觉特征依然让人认出这款游戏。','画面设置','暂停菜单','区域提示']]
+let mode=0,idx=0
+const main=document.querySelector('main'),nav=document.querySelector('nav'),d=document.querySelector('dialog')
+function draw(m){
+mode=m;main.className=m?'one':''
+nav.innerHTML=['按游戏','设置','菜单','游玩'].map((x,i)=>'<button onclick="draw('+i+')" class="'+(m===i?'active':'')+'">'+x+'</button>').join('')
+main.innerHTML=games.map(([name,en,note,...tags],i)=>'<section><small>0'+(i+1)+'　'+en+'</small><h2>'+name+'</h2><p>'+note+'</p><article>'+tags.map((tag,j)=>{
+let k=i*3+j,[url,img]=refs[k]
+return m&&m!==j+1?'':'<figure><img onclick="zoom('+k+')" src="'+img+'" alt="'+tag+' · 如加载失败请点原页"><figcaption>'+tag+'<a target="_blank" href="'+url+'">原页 ↗</a></figcaption></figure>'}).join('')+'</article></section>').join('')
+}
+function zoom(i){idx=(i+refs.length)%refs.length;let g=games[Math.floor(idx/3)];d.firstChild.src=refs[idx][1];d.lastChild.textContent=g[0]+'　/　'+g[3+idx%3];if(!d.open)d.showModal()}
+d.onclick=()=>d.close();onkeydown=e=>{if(d.open&&['ArrowLeft','ArrowRight'].includes(e.key))zoom(idx+(e.key==='ArrowLeft'?-1:1)*(mode?3:1))}
+draw(0)
+</script></html>

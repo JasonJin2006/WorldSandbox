@@ -1,0 +1,57 @@
+# Written by MakeHuman 1.1.1
+version v1.1.1
+tags Sasano Hideko
+camera 0.0 0.0 -0.057599595647 0.914320991756 0.172306302464 2.7875
+modifier eyes/r-eye-scale-decr|incr 0.548000
+modifier eyes/l-eye-corner2-down|up -0.212000
+modifier eyes/r-eye-corner1-down|up 0.290000
+modifier macrodetails-universal/Muscle 0.500000
+modifier mouth/mouth-scale-horiz-decr|incr -0.084000
+modifier macrodetails/African 0.000000
+modifier hip/hip-scale-depth-decr|incr 0.070000
+modifier macrodetails-proportions/BodyProportions 0.500000
+modifier breast/nipple-point-decr|incr 0.304000
+modifier macrodetails/Gender 0.000000
+modifier macrodetails-height/Height 0.500000
+modifier breast/BreastSize 0.684000
+modifier eyes/l-eye-corner1-down|up 0.290000
+modifier mouth/mouth-scale-vert-decr|incr -0.032000
+modifier mouth/mouth-lowerlip-middle-down|up 0.136000
+modifier nose/nose-nostrils-width-decr|incr 0.032000
+modifier macrodetails/Age 0.568000
+modifier mouth/mouth-angles-down|up 0.316000
+modifier breast/BreastFirmness 0.500000
+modifier macrodetails/Asian 0.884000
+modifier eyebrows/eyebrows-angle-down|up 0.200000
+modifier eyes/r-eye-corner2-down|up -0.212000
+modifier head/head-age-decr|incr -0.600000
+modifier macrodetails/Caucasian 0.116000
+modifier nose/nose-curve-concave|convex 0.212000
+modifier head/head-scale-horiz-decr|incr -0.212000
+modifier eyes/l-eye-scale-decr|incr 0.548000
+modifier measure/measure-hips-circ-decr|incr 0.406000
+modifier breast/nipple-size-decr|incr 0.664000
+modifier chin/chin-prognathism-decr|incr 0.238000
+modifier buttocks/buttocks-volume-decr|incr -0.020000
+modifier nose/nose-compression-compress|uncompress 0.406000
+modifier measure/measure-bust-circ-decr|incr 0.096000
+modifier eyebrows/eyebrows-trans-down|up 0.510000
+modifier nose/nose-scale-horiz-decr|incr -0.148000
+modifier head/head-scale-vert-decr|incr -0.238000
+modifier neck/neck-scale-vert-decr|incr 0.096000
+modifier macrodetails-universal/Weight 0.500000
+modifier nose/nose-width3-decr|incr -0.290000
+tongue tongue01 52ad91a3-caad-4e50-8c38-67634e5e789c
+teeth Teeth_Shape01 784ee1fc-0362-42b6-8f13-c36294bb4bd3
+proxy adult_female_genitalia c6bf1f69-1a82-42fc-818f-3470e61554da
+hair Braid01 eead6f99-d6c6-4f6b-b6c2-210459d7a62e
+eyelashes Eyelashes01 d533836f-13ad-4836-8b65-051108253cd2
+skeleton default.mhskel
+eyebrows eyebrow006 bb953a1a-db43-44db-a0ad-ed8a5d6000c9
+eyes HighPolyEyes 2c12f43b-1303-432c-b7ce-d78346baf2e6
+clothes glasses ea2671ff-2998-4863-b0f1-e87b870cf58e
+clothesHideFaces True
+skinMaterial skins/young_caucasian_female/young_caucasian_female.mhmat
+material Braid01 eead6f99-d6c6-4f6b-b6c2-210459d7a62e braid01.mhmat
+material HighPolyEyes 2c12f43b-1303-432c-b7ce-d78346baf2e6 eyes/materials/brown.mhmat
+subdivide False

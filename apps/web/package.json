@@ -1,0 +1,28 @@
+{
+  "name": "@worldsandbox/web",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host --port 5192",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "test": "tsx tests/place-layer.ts && tsx tests/place-spatial.ts && tsx tests/hand-actions.ts && tsx tests/local-physics.ts && tsx tests/pedestrian-response.ts"
+  },
+  "dependencies": {
+    "3d-tiles-renderer": "^0.5.5",
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@mapbox/vector-tile": "^3.0.0",
+    "@worldsandbox/world-schema": "workspace:*",
+    "colyseus.js": "^0.16.0",
+    "maplibre-gl": "^6.23.1",
+    "pbf": "^5.2.1",
+    "pmtiles": "^4.5.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^5.8.0",
+    "vite": "^8.4.6",
+    "tsx": "^4.19.0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "world-sandbox",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:server": "pnpm --filter @worldsandbox/server dev",
+    "dev:web": "pnpm --filter @worldsandbox/web dev",
+    "start": "pnpm --filter @worldsandbox/server start",
+    "build": "pnpm --filter @worldsandbox/world-schema build && pnpm --filter @worldsandbox/server build && pnpm --filter @worldsandbox/web build",
+    "tiles:build": "node tools/build-pmtiles.mjs",
+    "tiles:amsterdam": "node tools/build-amsterdam-tiles.mjs",
+    "test:e2e": "node tools/test-multiplayer-e2e.mjs",
+    "test:load": "node tools/load-test.mjs",
+    "test:web": "pnpm --filter @worldsandbox/web test",
+    "test": "pnpm build && pnpm test:web && pnpm test:e2e"
+  }
+}

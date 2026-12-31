@@ -1,0 +1,140 @@
+{
+  "url": "http://localhost:5199/",
+  "views": {
+    "overview": {
+      "orig": {
+        "variant": "orig",
+        "detail": true,
+        "lod": "2.2",
+        "calls": 14,
+        "triangles": 29211,
+        "initialLoadMs": 748,
+        "blenderLoadMs": 70,
+        "hasBlender": true,
+        "frameMedMs": 16.700000000000728,
+        "frameP95Ms": 16.80000000000291,
+        "frameSamples": 240,
+        "gpuMedMs": 11.78337,
+        "gpuP95Ms": 24.66517,
+        "gpuSamples": 238,
+        "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixelRatio": 1.0000000298023224,
+        "viewport": [
+          1280,
+          720
+        ],
+        "buildingCount": 114,
+        "sample_elapsed_s": 4.01,
+        "fps_median": 59.9
+      },
+      "blender": {
+        "variant": "blender",
+        "detail": true,
+        "lod": "2.2",
+        "calls": 14,
+        "triangles": 94323,
+        "initialLoadMs": 748,
+        "blenderLoadMs": 70,
+        "hasBlender": true,
+        "frameMedMs": 16.700000000000728,
+        "frameP95Ms": 16.80000000000291,
+        "frameSamples": 239,
+        "gpuMedMs": 6.30328,
+        "gpuP95Ms": 7.09404,
+        "gpuSamples": 237,
+        "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixelRatio": 1.0000000298023224,
+        "viewport": [
+          1280,
+          720
+        ],
+        "buildingCount": 114,
+        "sample_elapsed_s": 4.0,
+        "fps_median": 59.9
+      }
+    },
+    "street": {
+      "orig": {
+        "variant": "orig",
+        "detail": true,
+        "lod": "2.2",
+        "calls": 12,
+        "triangles": 29197,
+        "initialLoadMs": 748,
+        "blenderLoadMs": 70,
+        "hasBlender": true,
+        "frameMedMs": 16.700000000000728,
+        "frameP95Ms": 17.100000000002183,
+        "frameSamples": 227,
+        "gpuMedMs": 3.79996,
+        "gpuP95Ms": 16.42034,
+        "gpuSamples": 225,
+        "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixelRatio": 1.0000000298023224,
+        "viewport": [
+          1280,
+          720
+        ],
+        "buildingCount": 114,
+        "sample_elapsed_s": 4.02,
+        "fps_median": 59.9
+      },
+      "blender": {
+        "variant": "blender",
+        "detail": true,
+        "lod": "2.2",
+        "calls": 12,
+        "triangles": 94309,
+        "initialLoadMs": 748,
+        "blenderLoadMs": 70,
+        "hasBlender": true,
+        "frameMedMs": 16.700000000004366,
+        "frameP95Ms": 33.80000000000291,
+        "frameSamples": 195,
+        "gpuMedMs": 5.0788,
+        "gpuP95Ms": 31.50958,
+        "gpuSamples": 173,
+        "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "pixelRatio": 1.0000000298023224,
+        "viewport": [
+          1280,
+          720
+        ],
+        "buildingCount": 114,
+        "sample_elapsed_s": 4.01,
+        "fps_median": 59.9
+      }
+    }
+  },
+  "smoke": {
+    "picked_id": "0363100012241677",
+    "meta": "2010 年　·　占地 188.3 m²　·　1 部件",
+    "status_before": "本地修订 0 版　·　Blender 精修（程序化门窗）",
+    "status_import": "已通过基础检查，统一配色预览中，请保存修订",
+    "status_rollback": "本地修订 0 版　·　Blender 精修（程序化门窗）",
+    "passed": true
+  },
+  "init": {
+    "variant": "blender",
+    "detail": true,
+    "lod": "2.2",
+    "calls": 14,
+    "triangles": 94323,
+    "initialLoadMs": 748,
+    "blenderLoadMs": 70,
+    "hasBlender": true,
+    "frameMedMs": 16.700000000000045,
+    "frameP95Ms": 16.90000000000009,
+    "frameSamples": 78,
+    "gpuMedMs": 6.37888,
+    "gpuP95Ms": 17.67988,
+    "gpuSamples": 77,
+    "gpuRenderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "pixelRatio": 1.0000000298023224,
+    "viewport": [
+      1280,
+      720
+    ],
+    "buildingCount": 114
+  }
+}

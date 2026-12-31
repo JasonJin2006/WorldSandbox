@@ -1,0 +1,5162 @@
+{
+  "pack": "nl-121100-487100",
+  "pipeline_version": "1.0.0",
+  "blender_version": "5.2.2 LTS",
+  "mode": "refine",
+  "seed": 42,
+  "input_sha256": "3fd07982da879634793a86c158f22f750293fd11ebcf3509aa546d5a99496263",
+  "total_buildings": 114,
+  "status_counts": {
+    "refined": 114
+  },
+  "total_orig_tris": 19899,
+  "total_out_tris": 85011,
+  "tri_ratio": 4.272,
+  "total_glb_bytes": 6833388,
+  "batch_pos_bytes": 3060396,
+  "batch_col_bytes": 765099,
+  "batch_sem_bytes": 255033,
+  "total_elapsed_s": 20.67,
+  "totals": {
+    "windows_added": 1973,
+    "doors_added": 108,
+    "plinths_added": 651,
+    "cornices_added": 244,
+    "ridges_added": 85,
+    "chimneys_added": 122,
+    "skylights_added": 28,
+    "panels_skipped_shared": 458
+  },
+  "buildings": [
+    {
+      "id": "NL.IMBAG.Pand.0363100012165111",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012165111-0"
+      ],
+      "anchor": [
+        0.638,
+        0,
+        57.758
+      ],
+      "year": 1925,
+      "area": 257.8,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#dfd0b8",
+        "roof": "#945e4b",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 278,
+      "out_tris": 1226,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012165111.glb",
+      "glb_bytes": 100140,
+      "vert_count": 3678,
+      "facade": {
+        "panels_total": 23,
+        "panels_skipped_shared": 10,
+        "panels_skipped_small": 6,
+        "panels_street": 5,
+        "windows_added": 33,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 4
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 1294.92,
+      "vert_offset": 0
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012165112",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012165112-0"
+      ],
+      "anchor": [
+        -7.436,
+        0,
+        48.131
+      ],
+      "year": 1750,
+      "area": 202.4,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e6d4b8",
+        "roof": "#8d5948",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 256,
+      "out_tris": 1096,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012165112.glb",
+      "glb_bytes": 88100,
+      "vert_count": 3288,
+      "facade": {
+        "panels_total": 13,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 2,
+        "panels_street": 6,
+        "windows_added": 26,
+        "doors_added": 1,
+        "plinths_added": 8,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 2,
+        "chimneys_added": 2,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 183.71,
+      "vert_offset": 3678
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012165113",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012165113-0"
+      ],
+      "anchor": [
+        -46.83,
+        0,
+        0.069
+      ],
+      "year": 1650,
+      "area": 129.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b76e5a",
+        "roof": "#556474",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 196,
+      "out_tris": 868,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012165113.glb",
+      "glb_bytes": 68168,
+      "vert_count": 2604,
+      "facade": {
+        "panels_total": 15,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 2,
+        "panels_street": 3,
+        "windows_added": 19,
+        "doors_added": 1,
+        "plinths_added": 8,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 2,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 160.7,
+      "vert_offset": 6966
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012165114",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012165114-0"
+      ],
+      "anchor": [
+        12.764,
+        0,
+        45.492
+      ],
+      "year": 1750,
+      "area": 83.3,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#bd725d",
+        "roof": "#935d4b",
+        "has_shopfront": true,
+        "has_shutters": true
+      },
+      "orig_tris": 124,
+      "out_tris": 430,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012165114.glb",
+      "glb_bytes": 36028,
+      "vert_count": 1290,
+      "facade": {
+        "panels_total": 9,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 2,
+        "panels_street": 1,
+        "windows_added": 8,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 134.38,
+      "vert_offset": 9570
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012165115",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012165115-0"
+      ],
+      "anchor": [
+        2.217,
+        0,
+        -33.851
+      ],
+      "year": 1741,
+      "area": 1052.2,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b46d59",
+        "roof": "#4e5c6b",
+        "has_shopfront": true,
+        "has_shutters": true
+      },
+      "orig_tris": 616,
+      "out_tris": 3436,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012165115.glb",
+      "glb_bytes": 265792,
+      "vert_count": 10308,
+      "facade": {
+        "panels_total": 46,
+        "panels_skipped_shared": 14,
+        "panels_skipped_small": 10,
+        "panels_street": 2,
+        "windows_added": 90,
+        "doors_added": 1,
+        "plinths_added": 17,
+        "cornices_added": 7
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 3,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 400.66,
+      "vert_offset": 10860
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012165116",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012165116-0"
+      ],
+      "anchor": [
+        23.768,
+        0,
+        -62.554
+      ],
+      "year": 1005,
+      "area": 189.4,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#957164",
+        "roof": "#aa573f",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 138,
+      "out_tris": 794,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012165116.glb",
+      "glb_bytes": 61520,
+      "vert_count": 2382,
+      "facade": {
+        "panels_total": 19,
+        "panels_skipped_shared": 8,
+        "panels_skipped_small": 1,
+        "panels_street": 2,
+        "windows_added": 18,
+        "doors_added": 1,
+        "plinths_added": 6,
+        "cornices_added": 4
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 2,
+        "skylights_added": 2
+      },
+      "elapsed_ms": 174.15,
+      "vert_offset": 21168
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012165117",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012165117-0"
+      ],
+      "anchor": [
+        5.716,
+        0,
+        -53.107
+      ],
+      "year": 1625,
+      "area": 66.5,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d39b77",
+        "roof": "#8c5947",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 100,
+      "out_tris": 296,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012165117.glb",
+      "glb_bytes": 24984,
+      "vert_count": 888,
+      "facade": {
+        "panels_total": 12,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 2,
+        "panels_street": 2,
+        "windows_added": 4,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 146.58,
+      "vert_offset": 23550
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167513",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012167513-0"
+      ],
+      "anchor": [
+        39.444,
+        0,
+        -73.514
+      ],
+      "year": 1771,
+      "area": 119.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d08268",
+        "roof": "#6d757c",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 230,
+      "out_tris": 358,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012167513.glb",
+      "glb_bytes": 33044,
+      "vert_count": 1074,
+      "facade": {
+        "panels_total": 14,
+        "panels_skipped_shared": 5,
+        "panels_skipped_small": 4,
+        "panels_street": 2,
+        "windows_added": 2,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 137.78,
+      "vert_offset": 24438
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167514",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012167514-0"
+      ],
+      "anchor": [
+        41.52,
+        0,
+        -84.379
+      ],
+      "year": 1773,
+      "area": 141.1,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d5b696",
+        "roof": "#616672",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 126,
+      "out_tris": 414,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012167514.glb",
+      "glb_bytes": 35684,
+      "vert_count": 1242,
+      "facade": {
+        "panels_total": 10,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 3,
+        "panels_street": 2,
+        "windows_added": 8,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 3
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 0,
+        "skylights_added": 2
+      },
+      "elapsed_ms": 144.58,
+      "vert_offset": 25512
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167619",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012167619-0"
+      ],
+      "anchor": [
+        -43.796,
+        0,
+        -45.015
+      ],
+      "year": 1755,
+      "area": 73.8,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#f2e2c7",
+        "roof": "#505f6e",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 150,
+      "out_tris": 306,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012167619.glb",
+      "glb_bytes": 28824,
+      "vert_count": 918,
+      "facade": {
+        "panels_total": 12,
+        "panels_skipped_shared": 8,
+        "panels_skipped_small": 2,
+        "panels_street": 2,
+        "windows_added": 4,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 125.93,
+      "vert_offset": 26754
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167620",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012167620-0"
+      ],
+      "anchor": [
+        -38.251,
+        0,
+        -69.151
+      ],
+      "year": 1765,
+      "area": 142.2,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d8b898",
+        "roof": "#905c4a",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 168,
+      "out_tris": 456,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012167620.glb",
+      "glb_bytes": 38500,
+      "vert_count": 1368,
+      "facade": {
+        "panels_total": 12,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 3,
+        "panels_street": 2,
+        "windows_added": 8,
+        "doors_added": 0,
+        "plinths_added": 2,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 2,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 155.33,
+      "vert_offset": 27672
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167621",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012167621-0"
+      ],
+      "anchor": [
+        -38.7,
+        0,
+        -74.197
+      ],
+      "year": 1774,
+      "area": 95.7,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c27961",
+        "roof": "#9e5041",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 104,
+      "out_tris": 244,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012167621.glb",
+      "glb_bytes": 21664,
+      "vert_count": 732,
+      "facade": {
+        "panels_total": 8,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 1,
+        "panels_street": 1,
+        "windows_added": 3,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 136.83,
+      "vert_offset": 29040
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167622",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012167622-0"
+      ],
+      "anchor": [
+        -39.862,
+        0,
+        -52.726
+      ],
+      "year": 1740,
+      "area": 163.3,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d79e7a",
+        "roof": "#6a7179",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 244,
+      "out_tris": 662,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012167622.glb",
+      "glb_bytes": 56760,
+      "vert_count": 1986,
+      "facade": {
+        "panels_total": 19,
+        "panels_skipped_shared": 9,
+        "panels_skipped_small": 2,
+        "panels_street": 1,
+        "windows_added": 12,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 2,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 176.65,
+      "vert_offset": 29772
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167623",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012167623-0"
+      ],
+      "anchor": [
+        -26.954,
+        0,
+        -51.688
+      ],
+      "year": 1900,
+      "area": 144.0,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e3d1b5",
+        "roof": "#9d5041",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 102,
+      "out_tris": 312,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012167623.glb",
+      "glb_bytes": 25916,
+      "vert_count": 936,
+      "facade": {
+        "panels_total": 7,
+        "panels_skipped_shared": 5,
+        "panels_skipped_small": 0,
+        "panels_street": 2,
+        "windows_added": 4,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 2,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 138.46,
+      "vert_offset": 31758
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167625",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012167625-0"
+      ],
+      "anchor": [
+        -25.93,
+        0,
+        -68.986
+      ],
+      "year": 1754,
+      "area": 83.5,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#8e6c5f",
+        "roof": "#697077",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 50,
+      "out_tris": 158,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012167625.glb",
+      "glb_bytes": 13916,
+      "vert_count": 474,
+      "facade": {
+        "panels_total": 5,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 1,
+        "panels_street": 1,
+        "windows_added": 2,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 118.76,
+      "vert_offset": 32694
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012168142",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012168142-0"
+      ],
+      "anchor": [
+        47.412,
+        0,
+        98.025
+      ],
+      "year": 1768,
+      "area": 20.3,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b26b58",
+        "roof": "#b85f44",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 20,
+      "out_tris": 104,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012168142.glb",
+      "glb_bytes": 9240,
+      "vert_count": 312,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 2,
+        "doors_added": 0,
+        "plinths_added": 1,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 116.44,
+      "vert_offset": 33168
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012168143",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012168143-0"
+      ],
+      "anchor": [
+        39.561,
+        0,
+        94.978
+      ],
+      "year": 1900,
+      "area": 243.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#ca9982",
+        "roof": "#8f5b49",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 124,
+      "out_tris": 1394,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012168143.glb",
+      "glb_bytes": 104800,
+      "vert_count": 4182,
+      "facade": {
+        "panels_total": 11,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 1,
+        "panels_street": 4,
+        "windows_added": 40,
+        "doors_added": 1,
+        "plinths_added": 13,
+        "cornices_added": 3
+      },
+      "roof": {
+        "ridges_added": 2,
+        "chimneys_added": 2,
+        "skylights_added": 2
+      },
+      "elapsed_ms": 230.15,
+      "vert_offset": 33480
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012168198",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012168198-0"
+      ],
+      "anchor": [
+        88.673,
+        0,
+        57.692
+      ],
+      "year": 1696,
+      "area": 3260.5,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e9d6ba",
+        "roof": "#546474",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 2686,
+      "out_tris": 6509,
+      "dropped_degenerate": 1,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012168198.glb",
+      "glb_bytes": 542348,
+      "vert_count": 19527,
+      "facade": {
+        "panels_total": 111,
+        "panels_skipped_shared": 6,
+        "panels_skipped_small": 17,
+        "panels_street": 31,
+        "windows_added": 90,
+        "doors_added": 1,
+        "plinths_added": 120,
+        "cornices_added": 27
+      },
+      "roof": {
+        "ridges_added": 5,
+        "chimneys_added": 3,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 819.94,
+      "vert_offset": 37662
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012168286",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012168286-0"
+      ],
+      "anchor": [
+        50.322,
+        0,
+        96.603
+      ],
+      "year": 1793,
+      "area": 23.5,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c2937d",
+        "roof": "#4d5b6a",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 20,
+      "out_tris": 100,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012168286.glb",
+      "glb_bytes": 9472,
+      "vert_count": 300,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 1,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 99.47,
+      "vert_offset": 57189
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012168352",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012168352-0"
+      ],
+      "anchor": [
+        46.99,
+        0,
+        -93.145
+      ],
+      "year": 1688,
+      "area": 110.1,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b76f5a",
+        "roof": "#905c4a",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 122,
+      "out_tris": 790,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012168352.glb",
+      "glb_bytes": 60596,
+      "vert_count": 2370,
+      "facade": {
+        "panels_total": 9,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 0,
+        "panels_street": 7,
+        "windows_added": 19,
+        "doors_added": 1,
+        "plinths_added": 5,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 185.49,
+      "vert_offset": 57489
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012168413",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012168413-0"
+      ],
+      "anchor": [
+        27.598,
+        0,
+        -78.859
+      ],
+      "year": 1919,
+      "area": 812.5,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e9d7ba",
+        "roof": "#5c616d",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 1050,
+      "out_tris": 3484,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012168413.glb",
+      "glb_bytes": 283360,
+      "vert_count": 10452,
+      "facade": {
+        "panels_total": 78,
+        "panels_skipped_shared": 17,
+        "panels_skipped_small": 25,
+        "panels_street": 14,
+        "windows_added": 83,
+        "doors_added": 1,
+        "plinths_added": 14,
+        "cornices_added": 9
+      },
+      "roof": {
+        "ridges_added": 4,
+        "chimneys_added": 0,
+        "skylights_added": 2
+      },
+      "elapsed_ms": 413.39,
+      "vert_offset": 59859
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012170875",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012170875-0"
+      ],
+      "anchor": [
+        -52.497,
+        0,
+        6.8
+      ],
+      "year": 1743,
+      "area": 84.1,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#bf907a",
+        "roof": "#954c3d",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 112,
+      "out_tris": 460,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012170875.glb",
+      "glb_bytes": 37428,
+      "vert_count": 1380,
+      "facade": {
+        "panels_total": 7,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 10,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 3
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 136.61,
+      "vert_offset": 70311
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012170876",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012170876-0"
+      ],
+      "anchor": [
+        -56.684,
+        0,
+        42.764
+      ],
+      "year": 1825,
+      "area": 43.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#9b7668",
+        "roof": "#4e5c6b",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 78,
+      "out_tris": 220,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012170876.glb",
+      "glb_bytes": 18960,
+      "vert_count": 660,
+      "facade": {
+        "panels_total": 7,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 2,
+        "panels_street": 1,
+        "windows_added": 3,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 139.99,
+      "vert_offset": 71691
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171287",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012171287-0"
+      ],
+      "anchor": [
+        -56.214,
+        0,
+        38.912
+      ],
+      "year": 1825,
+      "area": 50.3,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#decdb1",
+        "roof": "#a35343",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 60,
+      "out_tris": 230,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012171287.glb",
+      "glb_bytes": 19216,
+      "vert_count": 690,
+      "facade": {
+        "panels_total": 8,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 2,
+        "panels_street": 2,
+        "windows_added": 3,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 137.85,
+      "vert_offset": 72351
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171288",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012171288-0"
+      ],
+      "anchor": [
+        -56.226,
+        0,
+        33.683
+      ],
+      "year": 1884,
+      "area": 57.3,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#eddbbd",
+        "roof": "#4f5e6d",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 40,
+      "out_tris": 418,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012171288.glb",
+      "glb_bytes": 33144,
+      "vert_count": 1254,
+      "facade": {
+        "panels_total": 8,
+        "panels_skipped_shared": 5,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 11,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 157.67,
+      "vert_offset": 73041
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171291",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012171291-0"
+      ],
+      "anchor": [
+        -50.113,
+        0,
+        48.954
+      ],
+      "year": 1806,
+      "area": 57.4,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e8d5b9",
+        "roof": "#5b606c",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 64,
+      "out_tris": 280,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012171291.glb",
+      "glb_bytes": 23100,
+      "vert_count": 840,
+      "facade": {
+        "panels_total": 6,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 1,
+        "panels_street": 1,
+        "windows_added": 6,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 146.0,
+      "vert_offset": 74295
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171292",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012171292-0"
+      ],
+      "anchor": [
+        -44.587,
+        0,
+        50.174
+      ],
+      "year": 1650,
+      "area": 35.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b8ab9c",
+        "roof": "#6f777f",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 52,
+      "out_tris": 206,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012171292.glb",
+      "glb_bytes": 17212,
+      "vert_count": 618,
+      "facade": {
+        "panels_total": 5,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 3,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 140.23,
+      "vert_offset": 75135
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171293",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012171293-0"
+      ],
+      "anchor": [
+        -39.649,
+        0,
+        59.028
+      ],
+      "year": 1898,
+      "area": 62.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d9b998",
+        "roof": "#6f767e",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 256,
+      "out_tris": 718,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012171293.glb",
+      "glb_bytes": 57860,
+      "vert_count": 2154,
+      "facade": {
+        "panels_total": 7,
+        "panels_skipped_shared": 1,
+        "panels_skipped_small": 3,
+        "panels_street": 4,
+        "windows_added": 14,
+        "doors_added": 1,
+        "plinths_added": 5,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 193.72,
+      "vert_offset": 75753
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171294",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012171294-0"
+      ],
+      "anchor": [
+        -46.512,
+        0,
+        21.276
+      ],
+      "year": 1762,
+      "area": 482.4,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c27560",
+        "roof": "#717981",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 372,
+      "out_tris": 1614,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012171294.glb",
+      "glb_bytes": 129228,
+      "vert_count": 4842,
+      "facade": {
+        "panels_total": 24,
+        "panels_skipped_shared": 7,
+        "panels_skipped_small": 7,
+        "panels_street": 7,
+        "windows_added": 43,
+        "doors_added": 1,
+        "plinths_added": 7,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 2,
+        "chimneys_added": 2,
+        "skylights_added": 2
+      },
+      "elapsed_ms": 232.61,
+      "vert_offset": 77907
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171295",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012171295-0"
+      ],
+      "anchor": [
+        -42.087,
+        0,
+        34.899
+      ],
+      "year": 1905,
+      "area": 173.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b4a798",
+        "roof": "#905c49",
+        "has_shopfront": true,
+        "has_shutters": true
+      },
+      "orig_tris": 96,
+      "out_tris": 480,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012171295.glb",
+      "glb_bytes": 38320,
+      "vert_count": 1440,
+      "facade": {
+        "panels_total": 10,
+        "panels_skipped_shared": 5,
+        "panels_skipped_small": 2,
+        "panels_street": 3,
+        "windows_added": 9,
+        "doors_added": 1,
+        "plinths_added": 4,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 2,
+        "skylights_added": 2
+      },
+      "elapsed_ms": 133.99,
+      "vert_offset": 82749
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171296",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012171296-0"
+      ],
+      "anchor": [
+        -39.08,
+        0,
+        49.156
+      ],
+      "year": 1748,
+      "area": 29.8,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#bd725d",
+        "roof": "#646976",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 38,
+      "out_tris": 226,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012171296.glb",
+      "glb_bytes": 18296,
+      "vert_count": 678,
+      "facade": {
+        "panels_total": 5,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 0,
+        "panels_street": 3,
+        "windows_added": 3,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 121.4,
+      "vert_offset": 84189
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171298",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012171298-0"
+      ],
+      "anchor": [
+        -51.263,
+        0,
+        -16.149
+      ],
+      "year": 1790,
+      "area": 147.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#bb715c",
+        "roof": "#636875",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 72,
+      "out_tris": 350,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012171298.glb",
+      "glb_bytes": 27996,
+      "vert_count": 1050,
+      "facade": {
+        "panels_total": 8,
+        "panels_skipped_shared": 5,
+        "panels_skipped_small": 2,
+        "panels_street": 3,
+        "windows_added": 9,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 142.49,
+      "vert_offset": 84867
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171301",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012171301-0"
+      ],
+      "anchor": [
+        -51.212,
+        0,
+        -5.44
+      ],
+      "year": 1905,
+      "area": 84.4,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b56d59",
+        "roof": "#616673",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 32,
+      "out_tris": 624,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012171301.glb",
+      "glb_bytes": 48144,
+      "vert_count": 1872,
+      "facade": {
+        "panels_total": 5,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 19,
+        "doors_added": 1,
+        "plinths_added": 4,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 149.72,
+      "vert_offset": 85917
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171369",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012171369-0"
+      ],
+      "anchor": [
+        -48.965,
+        0,
+        -30.649
+      ],
+      "year": 1632,
+      "area": 339.2,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#916e61",
+        "roof": "#556575",
+        "has_shopfront": true,
+        "has_shutters": true
+      },
+      "orig_tris": 210,
+      "out_tris": 1560,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012171369.glb",
+      "glb_bytes": 119428,
+      "vert_count": 4680,
+      "facade": {
+        "panels_total": 18,
+        "panels_skipped_shared": 8,
+        "panels_skipped_small": 3,
+        "panels_street": 6,
+        "windows_added": 47,
+        "doors_added": 1,
+        "plinths_added": 8,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 2,
+        "skylights_added": 2
+      },
+      "elapsed_ms": 233.68,
+      "vert_offset": 87789
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012172041",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012172041-0"
+      ],
+      "anchor": [
+        -55.355,
+        0,
+        90.873
+      ],
+      "year": 1927,
+      "area": 1518.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e7c4a2",
+        "roof": "#954c3d",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 758,
+      "out_tris": 3648,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012172041.glb",
+      "glb_bytes": 286328,
+      "vert_count": 10944,
+      "facade": {
+        "panels_total": 66,
+        "panels_skipped_shared": 5,
+        "panels_skipped_small": 14,
+        "panels_street": 27,
+        "windows_added": 90,
+        "doors_added": 1,
+        "plinths_added": 34,
+        "cornices_added": 21
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 3,
+        "skylights_added": 2
+      },
+      "elapsed_ms": 410.8,
+      "vert_offset": 92469
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012172050",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012172050-0"
+      ],
+      "anchor": [
+        -54.574,
+        0,
+        48.682
+      ],
+      "year": 1635,
+      "area": 66.0,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b9705b",
+        "roof": "#994e3f",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 112,
+      "out_tris": 302,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012172050.glb",
+      "glb_bytes": 25792,
+      "vert_count": 906,
+      "facade": {
+        "panels_total": 11,
+        "panels_skipped_shared": 6,
+        "panels_skipped_small": 1,
+        "panels_street": 3,
+        "windows_added": 4,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 150.77,
+      "vert_offset": 103413
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012172051",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012172051-0"
+      ],
+      "anchor": [
+        -60.656,
+        0,
+        51.449
+      ],
+      "year": 1725,
+      "area": 42.4,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c77c63",
+        "roof": "#8d5a48",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 64,
+      "out_tris": 270,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012172051.glb",
+      "glb_bytes": 22080,
+      "vert_count": 810,
+      "facade": {
+        "panels_total": 7,
+        "panels_skipped_shared": 5,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 5,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 2,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 138.19,
+      "vert_offset": 104319
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175514",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175514-0"
+      ],
+      "anchor": [
+        -4.539,
+        0,
+        83.003
+      ],
+      "year": 1765,
+      "area": 105.0,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e7c4a2",
+        "roof": "#9c4f40",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 132,
+      "out_tris": 414,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175514.glb",
+      "glb_bytes": 34588,
+      "vert_count": 1242,
+      "facade": {
+        "panels_total": 12,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 5,
+        "panels_street": 4,
+        "windows_added": 10,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 156.37,
+      "vert_offset": 105129
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175516",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175516-0"
+      ],
+      "anchor": [
+        38.981,
+        0,
+        102.418
+      ],
+      "year": 1721,
+      "area": 27.3,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#ce8167",
+        "roof": "#536372",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 20,
+      "out_tris": 324,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175516.glb",
+      "glb_bytes": 25220,
+      "vert_count": 972,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 0,
+        "panels_street": 2,
+        "windows_added": 9,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 138.2,
+      "vert_offset": 106371
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175517",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175517-0"
+      ],
+      "anchor": [
+        43.315,
+        0,
+        100.016
+      ],
+      "year": 1905,
+      "area": 42.3,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e5c3a0",
+        "roof": "#865544",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 20,
+      "out_tris": 168,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175517.glb",
+      "glb_bytes": 14040,
+      "vert_count": 504,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 3,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 136.98,
+      "vert_offset": 107343
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175587",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175587-0"
+      ],
+      "anchor": [
+        -0.678,
+        0,
+        69.34
+      ],
+      "year": 1913,
+      "area": 181.8,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b66d5a",
+        "roof": "#9a4e3f",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 144,
+      "out_tris": 532,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175587.glb",
+      "glb_bytes": 43880,
+      "vert_count": 1596,
+      "facade": {
+        "panels_total": 6,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 3,
+        "windows_added": 11,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 3
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 2
+      },
+      "elapsed_ms": 152.27,
+      "vert_offset": 107847
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175588",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175588-0"
+      ],
+      "anchor": [
+        -13.955,
+        0,
+        59.195
+      ],
+      "year": 1723,
+      "area": 31.3,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d4856a",
+        "roof": "#656a77",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 50,
+      "out_tris": 246,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175588.glb",
+      "glb_bytes": 21044,
+      "vert_count": 738,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 5,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 140.45,
+      "vert_offset": 109443
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175589",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175589-0"
+      ],
+      "anchor": [
+        -5.481,
+        0,
+        77.861
+      ],
+      "year": 1720,
+      "area": 146.8,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c0917b",
+        "roof": "#b25b42",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 112,
+      "out_tris": 586,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175589.glb",
+      "glb_bytes": 46640,
+      "vert_count": 1758,
+      "facade": {
+        "panels_total": 8,
+        "panels_skipped_shared": 5,
+        "panels_skipped_small": 1,
+        "panels_street": 2,
+        "windows_added": 14,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 2,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 161.2,
+      "vert_offset": 110181
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175592",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175592-0"
+      ],
+      "anchor": [
+        -13.552,
+        0,
+        98.049
+      ],
+      "year": 1905,
+      "area": 158.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d9b998",
+        "roof": "#606672",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 232,
+      "out_tris": 556,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175592.glb",
+      "glb_bytes": 47420,
+      "vert_count": 1668,
+      "facade": {
+        "panels_total": 17,
+        "panels_skipped_shared": 5,
+        "panels_skipped_small": 6,
+        "panels_street": 6,
+        "windows_added": 6,
+        "doors_added": 1,
+        "plinths_added": 9,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 2,
+        "chimneys_added": 2,
+        "skylights_added": 1
+      },
+      "elapsed_ms": 189.79,
+      "vert_offset": 111939
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175593",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175593-0"
+      ],
+      "anchor": [
+        -11.109,
+        0,
+        91.092
+      ],
+      "year": 1746,
+      "area": 154.8,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#cf8268",
+        "roof": "#8d5a48",
+        "has_shopfront": true,
+        "has_shutters": true
+      },
+      "orig_tris": 102,
+      "out_tris": 856,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175593.glb",
+      "glb_bytes": 66432,
+      "vert_count": 2568,
+      "facade": {
+        "panels_total": 9,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 2,
+        "panels_street": 2,
+        "windows_added": 21,
+        "doors_added": 1,
+        "plinths_added": 4,
+        "cornices_added": 3
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 2,
+        "skylights_added": 2
+      },
+      "elapsed_ms": 186.68,
+      "vert_offset": 113607
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175594",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175594-0"
+      ],
+      "anchor": [
+        -18.628,
+        0,
+        87.386
+      ],
+      "year": 1687,
+      "area": 47.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e1c09e",
+        "roof": "#9e5041",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 40,
+      "out_tris": 356,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175594.glb",
+      "glb_bytes": 27776,
+      "vert_count": 1068,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 9,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 146.56,
+      "vert_offset": 116175
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175601",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175601-0"
+      ],
+      "anchor": [
+        -9.102,
+        0,
+        102.128
+      ],
+      "year": 1791,
+      "area": 71.8,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b46d59",
+        "roof": "#905c49",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 96,
+      "out_tris": 874,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175601.glb",
+      "glb_bytes": 67180,
+      "vert_count": 2622,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 1,
+        "panels_skipped_small": 0,
+        "panels_street": 3,
+        "windows_added": 27,
+        "doors_added": 1,
+        "plinths_added": 5,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 195.09,
+      "vert_offset": 117243
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175605",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175605-0"
+      ],
+      "anchor": [
+        -37.532,
+        0,
+        18.485
+      ],
+      "year": 1815,
+      "area": 53.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#967265",
+        "roof": "#516070",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 20,
+      "out_tris": 164,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175605.glb",
+      "glb_bytes": 13568,
+      "vert_count": 492,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 3,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 130.9,
+      "vert_offset": 119865
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175606",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175606-0"
+      ],
+      "anchor": [
+        -11.003,
+        0,
+        34.297
+      ],
+      "year": 1635,
+      "area": 59.3,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d5856b",
+        "roof": "#8e5a48",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 90,
+      "out_tris": 618,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175606.glb",
+      "glb_bytes": 47724,
+      "vert_count": 1854,
+      "facade": {
+        "panels_total": 7,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 4,
+        "windows_added": 14,
+        "doors_added": 1,
+        "plinths_added": 4,
+        "cornices_added": 3
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 162.28,
+      "vert_offset": 120357
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175633",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175633-0"
+      ],
+      "anchor": [
+        93.871,
+        0,
+        87.665
+      ],
+      "year": 1938,
+      "area": 434.8,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e9dac0",
+        "roof": "#6f777f",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 254,
+      "out_tris": 1080,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175633.glb",
+      "glb_bytes": 88772,
+      "vert_count": 3240,
+      "facade": {
+        "panels_total": 16,
+        "panels_skipped_shared": 6,
+        "panels_skipped_small": 3,
+        "panels_street": 1,
+        "windows_added": 26,
+        "doors_added": 1,
+        "plinths_added": 5,
+        "cornices_added": 4
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 2,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 212.92,
+      "vert_offset": 122211
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175634",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175634-0"
+      ],
+      "anchor": [
+        110.045,
+        0,
+        73.469
+      ],
+      "year": 1672,
+      "area": 233.2,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c79780",
+        "roof": "#855544",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 128,
+      "out_tris": 546,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175634.glb",
+      "glb_bytes": 44032,
+      "vert_count": 1638,
+      "facade": {
+        "panels_total": 12,
+        "panels_skipped_shared": 6,
+        "panels_skipped_small": 1,
+        "panels_street": 0,
+        "windows_added": 13,
+        "doors_added": 0,
+        "plinths_added": 2,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 2,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 136.03,
+      "vert_offset": 125451
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175635",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175635-0"
+      ],
+      "anchor": [
+        70.46,
+        0,
+        100.191
+      ],
+      "year": 1905,
+      "area": 46.3,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e5d6bd",
+        "roof": "#944b3d",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 24,
+      "out_tris": 570,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175635.glb",
+      "glb_bytes": 42896,
+      "vert_count": 1710,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 1,
+        "panels_skipped_small": 0,
+        "panels_street": 3,
+        "windows_added": 16,
+        "doors_added": 1,
+        "plinths_added": 4,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 172.35,
+      "vert_offset": 127089
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175636",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175636-0"
+      ],
+      "anchor": [
+        71.128,
+        0,
+        95.149
+      ],
+      "year": 1650,
+      "area": 45.2,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c79680",
+        "roof": "#935e4b",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 56,
+      "out_tris": 366,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175636.glb",
+      "glb_bytes": 29184,
+      "vert_count": 1098,
+      "facade": {
+        "panels_total": 7,
+        "panels_skipped_shared": 1,
+        "panels_skipped_small": 1,
+        "panels_street": 5,
+        "windows_added": 10,
+        "doors_added": 1,
+        "plinths_added": 4,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 134.74,
+      "vert_offset": 128799
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175642",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175642-0"
+      ],
+      "anchor": [
+        53.439,
+        0,
+        95.08
+      ],
+      "year": 1771,
+      "area": 23.5,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d08268",
+        "roof": "#ab5840",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 20,
+      "out_tris": 112,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175642.glb",
+      "glb_bytes": 9800,
+      "vert_count": 336,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 1,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 97.67,
+      "vert_offset": 129897
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175643",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175643-0"
+      ],
+      "anchor": [
+        59.194,
+        0,
+        92.394
+      ],
+      "year": 1905,
+      "area": 63.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e9c6a3",
+        "roof": "#865644",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 20,
+      "out_tris": 328,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175643.glb",
+      "glb_bytes": 25436,
+      "vert_count": 984,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 0,
+        "panels_street": 2,
+        "windows_added": 9,
+        "doors_added": 1,
+        "plinths_added": 4,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 122.09,
+      "vert_offset": 130233
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175671",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175671-0"
+      ],
+      "anchor": [
+        8.403,
+        0,
+        -8.095
+      ],
+      "year": 1735,
+      "area": 510.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c97e65",
+        "roof": "#707880",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 370,
+      "out_tris": 1360,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175671.glb",
+      "glb_bytes": 110728,
+      "vert_count": 4080,
+      "facade": {
+        "panels_total": 30,
+        "panels_skipped_shared": 10,
+        "panels_skipped_small": 7,
+        "panels_street": 7,
+        "windows_added": 31,
+        "doors_added": 1,
+        "plinths_added": 5,
+        "cornices_added": 10
+      },
+      "roof": {
+        "ridges_added": 2,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 195.74,
+      "vert_offset": 131217
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175672",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175672-0"
+      ],
+      "anchor": [
+        7.911,
+        0,
+        28.569
+      ],
+      "year": 1765,
+      "area": 49.1,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b76e5a",
+        "roof": "#646a77",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 44,
+      "out_tris": 152,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175672.glb",
+      "glb_bytes": 13112,
+      "vert_count": 456,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 2,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 100.11,
+      "vert_offset": 135297
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175673",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175673-0"
+      ],
+      "anchor": [
+        12.777,
+        0,
+        29.773
+      ],
+      "year": 1650,
+      "area": 24.4,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e2d3ba",
+        "roof": "#636875",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 52,
+      "out_tris": 116,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175673.glb",
+      "glb_bytes": 10912,
+      "vert_count": 348,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 1,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 102.34,
+      "vert_offset": 135753
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175674",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175674-0"
+      ],
+      "anchor": [
+        18.79,
+        0,
+        27.409
+      ],
+      "year": 1740,
+      "area": 48.5,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e5c3a0",
+        "roof": "#905c49",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 126,
+      "out_tris": 278,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175674.glb",
+      "glb_bytes": 23468,
+      "vert_count": 834,
+      "facade": {
+        "panels_total": 5,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 2,
+        "panels_street": 3,
+        "windows_added": 3,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 107.36,
+      "vert_offset": 136101
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175675",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175675-0"
+      ],
+      "anchor": [
+        19.755,
+        0,
+        22.548
+      ],
+      "year": 1750,
+      "area": 72.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#ecd9bc",
+        "roof": "#526171",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 76,
+      "out_tris": 548,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175675.glb",
+      "glb_bytes": 42440,
+      "vert_count": 1644,
+      "facade": {
+        "panels_total": 9,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 0,
+        "panels_street": 2,
+        "windows_added": 14,
+        "doors_added": 1,
+        "plinths_added": 5,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 123.91,
+      "vert_offset": 136935
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175677",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175677-0"
+      ],
+      "anchor": [
+        25.168,
+        0,
+        -8.488
+      ],
+      "year": 1993,
+      "area": 128.4,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#a09182",
+        "roof": "#656b78",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 92,
+      "out_tris": 136,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175677.glb",
+      "glb_bytes": 12820,
+      "vert_count": 408,
+      "facade": {
+        "panels_total": 8,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 3,
+        "panels_street": 3,
+        "windows_added": 0,
+        "doors_added": 0,
+        "plinths_added": 0,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 2,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 113.35,
+      "vert_offset": 138579
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175678",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175678-0"
+      ],
+      "anchor": [
+        -5.601,
+        0,
+        35.046
+      ],
+      "year": 1738,
+      "area": 51.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e3d1b5",
+        "roof": "#aa573f",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 82,
+      "out_tris": 268,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175678.glb",
+      "glb_bytes": 22580,
+      "vert_count": 804,
+      "facade": {
+        "panels_total": 11,
+        "panels_skipped_shared": 7,
+        "panels_skipped_small": 1,
+        "panels_street": 2,
+        "windows_added": 5,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 113.86,
+      "vert_offset": 138987
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175679",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175679-0"
+      ],
+      "anchor": [
+        -24.068,
+        0,
+        -45.932
+      ],
+      "year": 1900,
+      "area": 100.7,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#ebd9bc",
+        "roof": "#b05b41",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 80,
+      "out_tris": 384,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175679.glb",
+      "glb_bytes": 30896,
+      "vert_count": 1152,
+      "facade": {
+        "panels_total": 8,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 4,
+        "panels_street": 6,
+        "windows_added": 7,
+        "doors_added": 1,
+        "plinths_added": 5,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 131.57,
+      "vert_offset": 139791
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175680",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175680-0"
+      ],
+      "anchor": [
+        12.962,
+        0,
+        41.342
+      ],
+      "year": 1650,
+      "area": 61.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e8d8bf",
+        "roof": "#5c616d",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 50,
+      "out_tris": 434,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175680.glb",
+      "glb_bytes": 35164,
+      "vert_count": 1302,
+      "facade": {
+        "panels_total": 6,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 1,
+        "panels_street": 3,
+        "windows_added": 12,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 132.43,
+      "vert_offset": 140943
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175681",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175681-0"
+      ],
+      "anchor": [
+        -42.462,
+        0,
+        44.323
+      ],
+      "year": 1769,
+      "area": 57.1,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c0917b",
+        "roof": "#855544",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 118,
+      "out_tris": 260,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175681.glb",
+      "glb_bytes": 23104,
+      "vert_count": 780,
+      "facade": {
+        "panels_total": 12,
+        "panels_skipped_shared": 7,
+        "panels_skipped_small": 1,
+        "panels_street": 1,
+        "windows_added": 3,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 3
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 124.34,
+      "vert_offset": 142245
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175682",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175682-0"
+      ],
+      "anchor": [
+        -5.565,
+        0,
+        22.492
+      ],
+      "year": 1650,
+      "area": 41.2,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c37560",
+        "roof": "#9c4f40",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 121,
+      "out_tris": 307,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175682.glb",
+      "glb_bytes": 26620,
+      "vert_count": 921,
+      "facade": {
+        "panels_total": 8,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 1,
+        "panels_street": 1,
+        "windows_added": 4,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 122.99,
+      "vert_offset": 143025
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175683",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175683-0"
+      ],
+      "anchor": [
+        -4.021,
+        0,
+        16.866
+      ],
+      "year": 1740,
+      "area": 88.1,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b36c58",
+        "roof": "#bc6146",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 66,
+      "out_tris": 346,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175683.glb",
+      "glb_bytes": 27912,
+      "vert_count": 1038,
+      "facade": {
+        "panels_total": 6,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 1,
+        "panels_street": 2,
+        "windows_added": 7,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 217.08,
+      "vert_offset": 143946
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175684",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175684-0"
+      ],
+      "anchor": [
+        -2.176,
+        0,
+        10.957
+      ],
+      "year": 1801,
+      "area": 71.4,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b9ac9c",
+        "roof": "#8d5a48",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 76,
+      "out_tris": 242,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175684.glb",
+      "glb_bytes": 20628,
+      "vert_count": 726,
+      "facade": {
+        "panels_total": 10,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 3,
+        "panels_street": 1,
+        "windows_added": 3,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 2,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 123.45,
+      "vert_offset": 144984
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175685",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175685-0"
+      ],
+      "anchor": [
+        -1.777,
+        0,
+        5.423
+      ],
+      "year": 1780,
+      "area": 127.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#dfd0b8",
+        "roof": "#8d5a48",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 120,
+      "out_tris": 480,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175685.glb",
+      "glb_bytes": 40620,
+      "vert_count": 1440,
+      "facade": {
+        "panels_total": 12,
+        "panels_skipped_shared": 6,
+        "panels_skipped_small": 3,
+        "panels_street": 1,
+        "windows_added": 14,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 132.18,
+      "vert_offset": 145710
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175686",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175686-0"
+      ],
+      "anchor": [
+        32.266,
+        0,
+        -21.439
+      ],
+      "year": 1735,
+      "area": 118.5,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#987467",
+        "roof": "#9d5040",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 142,
+      "out_tris": 388,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175686.glb",
+      "glb_bytes": 33032,
+      "vert_count": 1164,
+      "facade": {
+        "panels_total": 13,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 5,
+        "panels_street": 1,
+        "windows_added": 7,
+        "doors_added": 1,
+        "plinths_added": 4,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 140.66,
+      "vert_offset": 147150
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175687",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175687-0"
+      ],
+      "anchor": [
+        34.977,
+        0,
+        -27.608
+      ],
+      "year": 1641,
+      "area": 109.7,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c57b62",
+        "roof": "#875645",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 76,
+      "out_tris": 388,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175687.glb",
+      "glb_bytes": 31236,
+      "vert_count": 1164,
+      "facade": {
+        "panels_total": 7,
+        "panels_skipped_shared": 1,
+        "panels_skipped_small": 1,
+        "panels_street": 2,
+        "windows_added": 9,
+        "doors_added": 1,
+        "plinths_added": 7,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 159.09,
+      "vert_offset": 148314
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175688",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175688-0"
+      ],
+      "anchor": [
+        39.44,
+        0,
+        -39.542
+      ],
+      "year": 1725,
+      "area": 382.1,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#cb9a82",
+        "roof": "#686f76",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 246,
+      "out_tris": 1906,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175688.glb",
+      "glb_bytes": 146464,
+      "vert_count": 5718,
+      "facade": {
+        "panels_total": 23,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 5,
+        "panels_street": 5,
+        "windows_added": 54,
+        "doors_added": 1,
+        "plinths_added": 15,
+        "cornices_added": 6
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 0,
+        "skylights_added": 2
+      },
+      "elapsed_ms": 315.84,
+      "vert_offset": 149478
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175716",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175716-0"
+      ],
+      "anchor": [
+        89.265,
+        0,
+        -2.773
+      ],
+      "year": 1725,
+      "area": 348.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c2937c",
+        "roof": "#546373",
+        "has_shopfront": true,
+        "has_shutters": true
+      },
+      "orig_tris": 710,
+      "out_tris": 1236,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175716.glb",
+      "glb_bytes": 105900,
+      "vert_count": 3708,
+      "facade": {
+        "panels_total": 27,
+        "panels_skipped_shared": 1,
+        "panels_skipped_small": 17,
+        "panels_street": 22,
+        "windows_added": 16,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 168.25,
+      "vert_offset": 155196
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175748",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175748-0"
+      ],
+      "anchor": [
+        -0.856,
+        0,
+        -10.674
+      ],
+      "year": 1914,
+      "area": 97.0,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b86f5b",
+        "roof": "#895746",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 88,
+      "out_tris": 692,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175748.glb",
+      "glb_bytes": 53340,
+      "vert_count": 2076,
+      "facade": {
+        "panels_total": 10,
+        "panels_skipped_shared": 7,
+        "panels_skipped_small": 1,
+        "panels_street": 1,
+        "windows_added": 19,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 141.74,
+      "vert_offset": 158904
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175749",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175749-0"
+      ],
+      "anchor": [
+        18.353,
+        0,
+        5.41
+      ],
+      "year": 1735,
+      "area": 199.2,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d5b595",
+        "roof": "#875645",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 188,
+      "out_tris": 630,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175749.glb",
+      "glb_bytes": 51892,
+      "vert_count": 1890,
+      "facade": {
+        "panels_total": 19,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 6,
+        "panels_street": 6,
+        "windows_added": 13,
+        "doors_added": 0,
+        "plinths_added": 2,
+        "cornices_added": 4
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 2,
+        "skylights_added": 1
+      },
+      "elapsed_ms": 146.73,
+      "vert_offset": 160980
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175750",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175750-0"
+      ],
+      "anchor": [
+        19.266,
+        0,
+        18.066
+      ],
+      "year": 1772,
+      "area": 136.1,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#dac9ae",
+        "roof": "#4d5c6b",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 130,
+      "out_tris": 934,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175750.glb",
+      "glb_bytes": 71896,
+      "vert_count": 2802,
+      "facade": {
+        "panels_total": 13,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 1,
+        "panels_street": 1,
+        "windows_added": 25,
+        "doors_added": 1,
+        "plinths_added": 7,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 2,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 168.37,
+      "vert_offset": 162870
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175751",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175751-0"
+      ],
+      "anchor": [
+        15.935,
+        0,
+        11.804
+      ],
+      "year": 1723,
+      "area": 156.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#dfcdb2",
+        "roof": "#9d5040",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 80,
+      "out_tris": 280,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175751.glb",
+      "glb_bytes": 24060,
+      "vert_count": 840,
+      "facade": {
+        "panels_total": 8,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 3,
+        "panels_street": 2,
+        "windows_added": 4,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 2,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 124.86,
+      "vert_offset": 165672
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175752",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175752-0"
+      ],
+      "anchor": [
+        -8.693,
+        0,
+        26.668
+      ],
+      "year": 1754,
+      "area": 37.8,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c47b62",
+        "roof": "#4e5c6b",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 134,
+      "out_tris": 478,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175752.glb",
+      "glb_bytes": 38948,
+      "vert_count": 1434,
+      "facade": {
+        "panels_total": 11,
+        "panels_skipped_shared": 5,
+        "panels_skipped_small": 1,
+        "panels_street": 2,
+        "windows_added": 10,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 152.21,
+      "vert_offset": 166512
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175753",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175753-0"
+      ],
+      "anchor": [
+        1.566,
+        0,
+        29.829
+      ],
+      "year": 1785,
+      "area": 86.8,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#dda27d",
+        "roof": "#51606f",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 106,
+      "out_tris": 388,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175753.glb",
+      "glb_bytes": 31812,
+      "vert_count": 1164,
+      "facade": {
+        "panels_total": 6,
+        "panels_skipped_shared": 5,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 8,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 144.1,
+      "vert_offset": 167946
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175754",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175754-0"
+      ],
+      "anchor": [
+        -35.223,
+        0,
+        -14.475
+      ],
+      "year": 1993,
+      "area": 644.5,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d49c78",
+        "roof": "#a25242",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 476,
+      "out_tris": 2732,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175754.glb",
+      "glb_bytes": 210880,
+      "vert_count": 8196,
+      "facade": {
+        "panels_total": 43,
+        "panels_skipped_shared": 7,
+        "panels_skipped_small": 9,
+        "panels_street": 14,
+        "windows_added": 73,
+        "doors_added": 1,
+        "plinths_added": 19,
+        "cornices_added": 13
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 3,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 325.06,
+      "vert_offset": 169110
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175755",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175755-0"
+      ],
+      "anchor": [
+        9.035,
+        0,
+        -97.573
+      ],
+      "year": 2018,
+      "area": 38.5,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d3bfa2",
+        "roof": "#636875",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 80,
+      "out_tris": 578,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175755.glb",
+      "glb_bytes": 44672,
+      "vert_count": 1734,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 0,
+        "panels_street": 2,
+        "windows_added": 16,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 128.5,
+      "vert_offset": 177306
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175756",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175756-0"
+      ],
+      "anchor": [
+        -38.016,
+        0,
+        -105.982
+      ],
+      "year": 1905,
+      "area": 213.8,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#bb705c",
+        "roof": "#a45343",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 384,
+      "out_tris": 2006,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175756.glb",
+      "glb_bytes": 159928,
+      "vert_count": 6018,
+      "facade": {
+        "panels_total": 31,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 9,
+        "panels_street": 11,
+        "windows_added": 58,
+        "doors_added": 1,
+        "plinths_added": 18,
+        "cornices_added": 4
+      },
+      "roof": {
+        "ridges_added": 4,
+        "chimneys_added": 2,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 276.22,
+      "vert_offset": 179040
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175758",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175758-0"
+      ],
+      "anchor": [
+        -22.1,
+        0,
+        -83.387
+      ],
+      "year": 1905,
+      "area": 117.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c1745f",
+        "roof": "#8f5b49",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 154,
+      "out_tris": 346,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175758.glb",
+      "glb_bytes": 30856,
+      "vert_count": 1038,
+      "facade": {
+        "panels_total": 13,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 3,
+        "panels_street": 3,
+        "windows_added": 4,
+        "doors_added": 1,
+        "plinths_added": 4,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 120.6,
+      "vert_offset": 185058
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175759",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175759-0"
+      ],
+      "anchor": [
+        -39.682,
+        0,
+        -83.503
+      ],
+      "year": 1650,
+      "area": 108.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d9a07b",
+        "roof": "#6a7179",
+        "has_shopfront": true,
+        "has_shutters": true
+      },
+      "orig_tris": 148,
+      "out_tris": 484,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175759.glb",
+      "glb_bytes": 40652,
+      "vert_count": 1452,
+      "facade": {
+        "panels_total": 12,
+        "panels_skipped_shared": 6,
+        "panels_skipped_small": 1,
+        "panels_street": 1,
+        "windows_added": 9,
+        "doors_added": 1,
+        "plinths_added": 4,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 139.54,
+      "vert_offset": 186096
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175760",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175760-0"
+      ],
+      "anchor": [
+        -21.417,
+        0,
+        -97.281
+      ],
+      "year": 1718,
+      "area": 438.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#f1e1c7",
+        "roof": "#6d757c",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 394,
+      "out_tris": 2694,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175760.glb",
+      "glb_bytes": 206300,
+      "vert_count": 8082,
+      "facade": {
+        "panels_total": 31,
+        "panels_skipped_shared": 14,
+        "panels_skipped_small": 6,
+        "panels_street": 3,
+        "windows_added": 79,
+        "doors_added": 1,
+        "plinths_added": 12,
+        "cornices_added": 5
+      },
+      "roof": {
+        "ridges_added": 3,
+        "chimneys_added": 2,
+        "skylights_added": 2
+      },
+      "elapsed_ms": 315.74,
+      "vert_offset": 187548
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175761",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175761-0"
+      ],
+      "anchor": [
+        -42.14,
+        0,
+        -91.038
+      ],
+      "year": 1625,
+      "area": 107.7,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#bb715c",
+        "roof": "#9c4f40",
+        "has_shopfront": true,
+        "has_shutters": true
+      },
+      "orig_tris": 156,
+      "out_tris": 558,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175761.glb",
+      "glb_bytes": 45960,
+      "vert_count": 1674,
+      "facade": {
+        "panels_total": 12,
+        "panels_skipped_shared": 5,
+        "panels_skipped_small": 3,
+        "panels_street": 1,
+        "windows_added": 11,
+        "doors_added": 1,
+        "plinths_added": 4,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 136.8,
+      "vert_offset": 195630
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175762",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175762-0"
+      ],
+      "anchor": [
+        -24.134,
+        0,
+        -58.492
+      ],
+      "year": 1635,
+      "area": 38.5,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#cb9a82",
+        "roof": "#b35c43",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 44,
+      "out_tris": 188,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175762.glb",
+      "glb_bytes": 15892,
+      "vert_count": 564,
+      "facade": {
+        "panels_total": 6,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 3,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 116.0,
+      "vert_offset": 197304
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175763",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175763-0"
+      ],
+      "anchor": [
+        -23.232,
+        0,
+        -62.505
+      ],
+      "year": 1635,
+      "area": 41.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e0bf9d",
+        "roof": "#8e5a48",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 52,
+      "out_tris": 146,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175763.glb",
+      "glb_bytes": 12948,
+      "vert_count": 438,
+      "facade": {
+        "panels_total": 8,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 2,
+        "panels_street": 1,
+        "windows_added": 2,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 121.13,
+      "vert_offset": 197868
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175764",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175764-0"
+      ],
+      "anchor": [
+        -22.005,
+        0,
+        -76.067
+      ],
+      "year": 1769,
+      "area": 68.3,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#dbc9ae",
+        "roof": "#5d626e",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 78,
+      "out_tris": 324,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175764.glb",
+      "glb_bytes": 26692,
+      "vert_count": 972,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 7,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 123.39,
+      "vert_offset": 198306
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175765",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175765-0"
+      ],
+      "anchor": [
+        -40.389,
+        0,
+        -78.024
+      ],
+      "year": 1988,
+      "area": 72.2,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#ddcbb0",
+        "roof": "#875645",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 108,
+      "out_tris": 276,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175765.glb",
+      "glb_bytes": 23648,
+      "vert_count": 828,
+      "facade": {
+        "panels_total": 6,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 1,
+        "panels_street": 1,
+        "windows_added": 4,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 117.13,
+      "vert_offset": 199278
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175887",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175887-0"
+      ],
+      "anchor": [
+        67.599,
+        0,
+        11.675
+      ],
+      "year": 1750,
+      "area": 40.2,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#f3e3c8",
+        "roof": "#9b4f3f",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 122,
+      "out_tris": 508,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175887.glb",
+      "glb_bytes": 40408,
+      "vert_count": 1524,
+      "facade": {
+        "panels_total": 7,
+        "panels_skipped_shared": 1,
+        "panels_skipped_small": 3,
+        "panels_street": 6,
+        "windows_added": 11,
+        "doors_added": 1,
+        "plinths_added": 4,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 135.53,
+      "vert_offset": 200106
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175888",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175888-0"
+      ],
+      "anchor": [
+        72.138,
+        0,
+        9.715
+      ],
+      "year": 1744,
+      "area": 39.4,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e7d5b8",
+        "roof": "#556575",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 52,
+      "out_tris": 314,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175888.glb",
+      "glb_bytes": 26116,
+      "vert_count": 942,
+      "facade": {
+        "panels_total": 5,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 1,
+        "panels_street": 3,
+        "windows_added": 7,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 134.73,
+      "vert_offset": 201630
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175889",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175889-0"
+      ],
+      "anchor": [
+        87.02,
+        0,
+        -44.309
+      ],
+      "year": 1788,
+      "area": 25.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c87d64",
+        "roof": "#9a4e3f",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 130,
+      "out_tris": 270,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175889.glb",
+      "glb_bytes": 23424,
+      "vert_count": 810,
+      "facade": {
+        "panels_total": 8,
+        "panels_skipped_shared": 0,
+        "panels_skipped_small": 4,
+        "panels_street": 8,
+        "windows_added": 4,
+        "doors_added": 0,
+        "plinths_added": 4,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 2,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 133.76,
+      "vert_offset": 202572
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175955",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175955-0"
+      ],
+      "anchor": [
+        76.204,
+        0,
+        6.44
+      ],
+      "year": 1751,
+      "area": 71.0,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#cd9b83",
+        "roof": "#556574",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 92,
+      "out_tris": 322,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175955.glb",
+      "glb_bytes": 26356,
+      "vert_count": 966,
+      "facade": {
+        "panels_total": 5,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 1,
+        "panels_street": 3,
+        "windows_added": 6,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 137.61,
+      "vert_offset": 203382
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175956",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175956-0"
+      ],
+      "anchor": [
+        80.411,
+        0,
+        1.0
+      ],
+      "year": 1780,
+      "area": 71.0,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#be735e",
+        "roof": "#717980",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 204,
+      "out_tris": 420,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175956.glb",
+      "glb_bytes": 36356,
+      "vert_count": 1260,
+      "facade": {
+        "panels_total": 16,
+        "panels_skipped_shared": 7,
+        "panels_skipped_small": 5,
+        "panels_street": 4,
+        "windows_added": 6,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 131.18,
+      "vert_offset": 204348
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175959",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012175959-0"
+      ],
+      "anchor": [
+        98.162,
+        0,
+        15.387
+      ],
+      "year": 1769,
+      "area": 103.2,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#947164",
+        "roof": "#556575",
+        "has_shopfront": true,
+        "has_shutters": true
+      },
+      "orig_tris": 164,
+      "out_tris": 786,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012175959.glb",
+      "glb_bytes": 61596,
+      "vert_count": 2358,
+      "facade": {
+        "panels_total": 12,
+        "panels_skipped_shared": 0,
+        "panels_skipped_small": 3,
+        "panels_street": 9,
+        "windows_added": 21,
+        "doors_added": 1,
+        "plinths_added": 10,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 200.24,
+      "vert_offset": 205608
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012176329",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012176329-0"
+      ],
+      "anchor": [
+        -61.144,
+        0,
+        46.837
+      ],
+      "year": 1905,
+      "area": 29.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#bf907a",
+        "roof": "#526170",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 100,
+      "out_tris": 218,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012176329.glb",
+      "glb_bytes": 19336,
+      "vert_count": 654,
+      "facade": {
+        "panels_total": 6,
+        "panels_skipped_shared": 5,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 2,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 110.96,
+      "vert_offset": 207966
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012176767",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012176767-0"
+      ],
+      "anchor": [
+        87.074,
+        0,
+        104.613
+      ],
+      "year": 1931,
+      "area": 748.2,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e9d7ba",
+        "roof": "#6b737a",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 272,
+      "out_tris": 2208,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012176767.glb",
+      "glb_bytes": 174136,
+      "vert_count": 6624,
+      "facade": {
+        "panels_total": 20,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 4,
+        "panels_street": 7,
+        "windows_added": 66,
+        "doors_added": 1,
+        "plinths_added": 18,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 3,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 292.01,
+      "vert_offset": 208620
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012177106",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012177106-0"
+      ],
+      "anchor": [
+        -105.368,
+        0,
+        -86.056
+      ],
+      "year": 1980,
+      "area": 82.2,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c0745f",
+        "roof": "#8f5b49",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 104,
+      "out_tris": 322,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012177106.glb",
+      "glb_bytes": 26808,
+      "vert_count": 966,
+      "facade": {
+        "panels_total": 8,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 1,
+        "panels_street": 4,
+        "windows_added": 4,
+        "doors_added": 1,
+        "plinths_added": 6,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 2,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 109.48,
+      "vert_offset": 215244
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012177166",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012177166-0"
+      ],
+      "anchor": [
+        -105.493,
+        0,
+        -73.288
+      ],
+      "year": 1781,
+      "area": 78.0,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e8c5a3",
+        "roof": "#bc6146",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 72,
+      "out_tris": 780,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012177166.glb",
+      "glb_bytes": 59260,
+      "vert_count": 2340,
+      "facade": {
+        "panels_total": 9,
+        "panels_skipped_shared": 1,
+        "panels_skipped_small": 1,
+        "panels_street": 1,
+        "windows_added": 21,
+        "doors_added": 1,
+        "plinths_added": 8,
+        "cornices_added": 4
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 193.05,
+      "vert_offset": 216210
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012177178",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012177178-0"
+      ],
+      "anchor": [
+        -111.418,
+        0,
+        -94.209
+      ],
+      "year": 1716,
+      "area": 376.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#cd9b83",
+        "roof": "#676f76",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 420,
+      "out_tris": 2707,
+      "dropped_degenerate": 1,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012177178.glb",
+      "glb_bytes": 207756,
+      "vert_count": 8121,
+      "facade": {
+        "panels_total": 23,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 8,
+        "panels_street": 6,
+        "windows_added": 78,
+        "doors_added": 1,
+        "plinths_added": 14,
+        "cornices_added": 4
+      },
+      "roof": {
+        "ridges_added": 4,
+        "chimneys_added": 2,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 340.96,
+      "vert_offset": 218550
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012177182",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012177182-0"
+      ],
+      "anchor": [
+        -109.117,
+        0,
+        -79.65
+      ],
+      "year": 1735,
+      "area": 110.8,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e5d3b7",
+        "roof": "#a05141",
+        "has_shopfront": true,
+        "has_shutters": true
+      },
+      "orig_tris": 86,
+      "out_tris": 436,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012177182.glb",
+      "glb_bytes": 35048,
+      "vert_count": 1308,
+      "facade": {
+        "panels_total": 8,
+        "panels_skipped_shared": 1,
+        "panels_skipped_small": 2,
+        "panels_street": 7,
+        "windows_added": 8,
+        "doors_added": 1,
+        "plinths_added": 6,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 133.31,
+      "vert_offset": 226671
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012177467",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012177467-0"
+      ],
+      "anchor": [
+        -61.727,
+        0,
+        56.478
+      ],
+      "year": 1725,
+      "area": 46.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e3c19f",
+        "roof": "#626774",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 116,
+      "out_tris": 614,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012177467.glb",
+      "glb_bytes": 48532,
+      "vert_count": 1842,
+      "facade": {
+        "panels_total": 5,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 0,
+        "panels_street": 3,
+        "windows_added": 16,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 134.88,
+      "vert_offset": 227979
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012177629",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012177629-0"
+      ],
+      "anchor": [
+        -63.658,
+        0,
+        66.149
+      ],
+      "year": 1750,
+      "area": 28.2,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e8c5a3",
+        "roof": "#70777f",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 20,
+      "out_tris": 450,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012177629.glb",
+      "glb_bytes": 34236,
+      "vert_count": 1350,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 0,
+        "panels_street": 2,
+        "windows_added": 13,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 119.62,
+      "vert_offset": 229821
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012241677",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012241677-0"
+      ],
+      "anchor": [
+        -38.041,
+        0,
+        10.135
+      ],
+      "year": 2010,
+      "area": 188.3,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c1927c",
+        "roof": "#855544",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 116,
+      "out_tris": 750,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012241677.glb",
+      "glb_bytes": 60996,
+      "vert_count": 2250,
+      "facade": {
+        "panels_total": 10,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 19,
+        "doors_added": 1,
+        "plinths_added": 5,
+        "cornices_added": 3
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 2,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 185.32,
+      "vert_offset": 231171
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012243264",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012243264-0"
+      ],
+      "anchor": [
+        8.027,
+        0,
+        -60.891
+      ],
+      "year": 2018,
+      "area": 268.4,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#c0745f",
+        "roof": "#636875",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 258,
+      "out_tris": 960,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012243264.glb",
+      "glb_bytes": 77620,
+      "vert_count": 2880,
+      "facade": {
+        "panels_total": 19,
+        "panels_skipped_shared": 10,
+        "panels_skipped_small": 5,
+        "panels_street": 1,
+        "windows_added": 26,
+        "doors_added": 1,
+        "plinths_added": 3,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 2,
+        "skylights_added": 2
+      },
+      "elapsed_ms": 208.49,
+      "vert_offset": 233421
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012243495",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012243495-0"
+      ],
+      "anchor": [
+        39.782,
+        0,
+        -119.534
+      ],
+      "year": 2018,
+      "area": 1281.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b8ab9b",
+        "roof": "#707880",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 612,
+      "out_tris": 3152,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012243495.glb",
+      "glb_bytes": 250968,
+      "vert_count": 9456,
+      "facade": {
+        "panels_total": 57,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 11,
+        "panels_street": 3,
+        "windows_added": 90,
+        "doors_added": 1,
+        "plinths_added": 41,
+        "cornices_added": 14
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 3,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 435.66,
+      "vert_offset": 236301
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012253831",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012253831-0"
+      ],
+      "anchor": [
+        8.12,
+        0,
+        -85.501
+      ],
+      "year": 1900,
+      "area": 61.3,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#8d6b5f",
+        "roof": "#ab5840",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 28,
+      "out_tris": 716,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012253831.glb",
+      "glb_bytes": 53688,
+      "vert_count": 2148,
+      "facade": {
+        "panels_total": 4,
+        "panels_skipped_shared": 2,
+        "panels_skipped_small": 0,
+        "panels_street": 2,
+        "windows_added": 23,
+        "doors_added": 1,
+        "plinths_added": 4,
+        "cornices_added": 1
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 145.7,
+      "vert_offset": 245757
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012253859",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012253859-0"
+      ],
+      "anchor": [
+        -11.372,
+        0,
+        64.347
+      ],
+      "year": 1725,
+      "area": 88.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#decdb1",
+        "roof": "#50606f",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 80,
+      "out_tris": 202,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012253859.glb",
+      "glb_bytes": 17896,
+      "vert_count": 606,
+      "facade": {
+        "panels_total": 8,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 3,
+        "panels_street": 1,
+        "windows_added": 3,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 113.46,
+      "vert_offset": 247905
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012253942",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012253942-0"
+      ],
+      "anchor": [
+        -25.433,
+        0,
+        -65.078
+      ],
+      "year": 1870,
+      "area": 56.7,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#b96f5b",
+        "roof": "#656b78",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 56,
+      "out_tris": 204,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012253942.glb",
+      "glb_bytes": 17332,
+      "vert_count": 612,
+      "facade": {
+        "panels_total": 6,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 4,
+        "doors_added": 1,
+        "plinths_added": 1,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 115.08,
+      "vert_offset": 248511
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012253943",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012253943-0"
+      ],
+      "anchor": [
+        -44.602,
+        0,
+        -56.827
+      ],
+      "year": 1906,
+      "area": 166.6,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e2c09e",
+        "roof": "#546473",
+        "has_shopfront": false,
+        "has_shutters": true
+      },
+      "orig_tris": 232,
+      "out_tris": 758,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012253943.glb",
+      "glb_bytes": 63032,
+      "vert_count": 2274,
+      "facade": {
+        "panels_total": 12,
+        "panels_skipped_shared": 4,
+        "panels_skipped_small": 2,
+        "panels_street": 1,
+        "windows_added": 16,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 0,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 166.63,
+      "vert_offset": 249123
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012253944",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012253944-0"
+      ],
+      "anchor": [
+        -0.865,
+        0,
+        -19.766
+      ],
+      "year": 1914,
+      "area": 64.4,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#d69d79",
+        "roof": "#686f76",
+        "has_shopfront": false,
+        "has_shutters": false
+      },
+      "orig_tris": 84,
+      "out_tris": 288,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012253944.glb",
+      "glb_bytes": 24488,
+      "vert_count": 864,
+      "facade": {
+        "panels_total": 5,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 1,
+        "panels_street": 1,
+        "windows_added": 5,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 126.96,
+      "vert_offset": 251397
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012253949",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012253949-0"
+      ],
+      "anchor": [
+        -14.307,
+        0,
+        72.634
+      ],
+      "year": 1913,
+      "area": 94.9,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#eedfc5",
+        "roof": "#505f6e",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 64,
+      "out_tris": 328,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012253949.glb",
+      "glb_bytes": 26460,
+      "vert_count": 984,
+      "facade": {
+        "panels_total": 5,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 1,
+        "panels_street": 2,
+        "windows_added": 7,
+        "doors_added": 1,
+        "plinths_added": 2,
+        "cornices_added": 0
+      },
+      "roof": {
+        "ridges_added": 2,
+        "chimneys_added": 1,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 116.05,
+      "vert_offset": 252261
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012571956",
+      "parts": [
+        "NL.IMBAG.Pand.0363100012571956-0"
+      ],
+      "anchor": [
+        -49.562,
+        0,
+        63.024
+      ],
+      "year": 1898,
+      "area": 106.7,
+      "status": "refined",
+      "fallback_reason": null,
+      "source": "© 3DBAG by tudelft3d and 3DGI, CC BY 4.0 | WorldSandbox Blender procedural refinement",
+      "style": {
+        "wall": "#e1d2b9",
+        "roof": "#905c49",
+        "has_shopfront": true,
+        "has_shutters": false
+      },
+      "orig_tris": 88,
+      "out_tris": 596,
+      "dropped_degenerate": 0,
+      "glb_path": "near/NL.IMBAG.Pand.0363100012571956.glb",
+      "glb_bytes": 46508,
+      "vert_count": 1788,
+      "facade": {
+        "panels_total": 7,
+        "panels_skipped_shared": 3,
+        "panels_skipped_small": 0,
+        "panels_street": 1,
+        "windows_added": 18,
+        "doors_added": 1,
+        "plinths_added": 6,
+        "cornices_added": 2
+      },
+      "roof": {
+        "ridges_added": 1,
+        "chimneys_added": 0,
+        "skylights_added": 0
+      },
+      "elapsed_ms": 163.64,
+      "vert_offset": 253245
+    }
+  ]
+}

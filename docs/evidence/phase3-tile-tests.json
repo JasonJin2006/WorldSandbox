@@ -1,0 +1,82 @@
+{
+  "passed": [
+    "amsterdam_114_buildings_preserved",
+    "initial_boot_no_full_near_download",
+    "initial_boot_no_orig22_download",
+    "failed_tile_auto_retry",
+    "normal_hud_clean_no_debug_leak",
+    "f3_debug_tile_telemetry_and_bounds",
+    "localized_single_tile_rebuild",
+    "lru_evict_and_reload_bounded_memory",
+    "multi_round_region_switch_stable"
+  ],
+  "failed": [],
+  "details": {
+    "nearChunksOnBoot": 0,
+    "orig22OnBoot": 0,
+    "rebuildStats": {
+      "totalRebuilds": 1,
+      "lastAffectedTiles": 1,
+      "lastAffectedTileIds": [
+        "ams_0_0"
+      ],
+      "lastRebuildMs": 0.3
+    },
+    "finalTileStats": {
+      "activeVisible": 22,
+      "queued": 0,
+      "fetching": 0,
+      "decoding": 0,
+      "readyCached": 2,
+      "disposedTotal": 28,
+      "failedTotal": 1,
+      "retriedTotal": 1,
+      "staleDiscardedTotal": 9,
+      "cacheHits": 13,
+      "cacheMisses": 80,
+      "cacheHitRate": 0.13978494623655913,
+      "estimatedMemoryBytes": 94480764,
+      "memoryBudgetBytes": 134217728,
+      "lodCounts": {
+        "high": 0,
+        "low": 13,
+        "whitebox": 9,
+        "hidden": 2
+      },
+      "lastLoadMs": 48.9,
+      "lastBuildMs": 39.7,
+      "avgLoadMs": 95.93,
+      "avgBuildMs": 24.5,
+      "rebuildCount": 2,
+      "lastRebuildTiles": 1,
+      "lastRebuildMs": 0.2,
+      "providerSummaries": {
+        "curated-nl-amsterdam": {
+          "visible": 13,
+          "cached": 0,
+          "fetching": 0,
+          "memoryBytes": 370656
+        },
+        "curated-cn-hk-mongkok": {
+          "visible": 0,
+          "cached": 1,
+          "fetching": 0,
+          "memoryBytes": 6291456
+        },
+        "curated-cn-bj-tsinghua": {
+          "visible": 0,
+          "cached": 1,
+          "fetching": 0,
+          "memoryBytes": 20884320
+        },
+        "global-earth": {
+          "visible": 9,
+          "cached": 0,
+          "fetching": 0,
+          "memoryBytes": 66934332
+        }
+      }
+    },
+    "pageErrors": []
+  }
+}

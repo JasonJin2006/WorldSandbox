@@ -1,0 +1,7 @@
+{
+  "region":"jp-shibuya", "origin":[139.7016,35.6595], "trafficSide":"left",
+  "credit":"国土交通省 Project PLATEAU 渋谷区 2025 建築物 LoD2（加工）",
+  "source":"https://assets.cms.plateau.reearth.io/assets/4c/92c509-8082-47cb-9c0c-cab712d49dbd/13113_shibuya-ku_pref_2025_citygml_1_op_bldg_3dtiles_13113_shibuya-ku_lod2_no_texture/data/data503.b3dm",
+  "sha256":"7de26c2d933cfd8bad55938a7aebabc6e8067e7c237c1efb7294b93276ca87fc",
+  "palette":["#b4afa7","#c4b8a6","#a1adb5","#a6a39f"],"rules":"jp-1"
+}

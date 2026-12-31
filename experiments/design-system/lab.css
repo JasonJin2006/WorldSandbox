@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--muted:#a5a6aa;--rule:#343538;--pad:clamp(18px,3vw,60px)}
+body{margin:0;font:14px/1.55 "Segoe UI","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;background:#161719;color:#f6f6f5}
+header,.heading,#scenes,#commands,#decision,.line{display:flex;align-items:center;gap:22px}
+header{height:68px;padding:0 30px;border-bottom:1px solid var(--rule)}
+header span{color:var(--muted);letter-spacing:.08em;font-size:12px}
+.logo{font:300 21px "Segoe UI Light",sans-serif;letter-spacing:.05em;border-right:1px solid #444;padding-right:24px}
+.logo b{font:700 19px "Century Gothic",sans-serif}
+i{flex:1}
+button,input{color:inherit;font:inherit;background:none;border:none;padding:0}
+button{cursor:pointer;transition:color .16s,opacity .16s;white-space:nowrap}
+button:hover,button.active{color:#fff}
+button:disabled{opacity:.3;cursor:default}
+button:focus-visible{outline:1px solid white;outline-offset:4px}
+.layout{display:grid;grid-template-columns:clamp(206px,17vw,290px) 1fr}
+aside{padding:28px 24px 50px 30px;border-right:1px solid var(--rule);height:calc(100vh - 68px);overflow:auto;scrollbar-width:thin;position:sticky;top:0;background:#121315}
+#progress{font-size:13px;color:#ddd}
+progress{width:100%;height:2px;display:block;margin-top:14px;appearance:none;border:none}
+progress::-webkit-progress-bar{background:#393b3e}progress::-webkit-progress-value{background:white}
+h2{font-size:11px;font-weight:500;letter-spacing:.15em;color:#96989d;margin:28px 0 9px}
+nav button{display:flex;align-items:center;gap:13px;width:100%;padding:7px 0;color:#b9bbc0;text-align:left;position:relative}
+nav button.active:before{content:"";position:absolute;left:-14px;width:2px;height:15px;background:white}
+nav small,#index{font:11px Consolas;color:#85878d}
+nav em{margin-left:auto;font:12px Consolas;color:white}
+main{min-width:0;padding:0 var(--pad) 32px;max-width:1700px;width:100%;margin:auto;margin-top:0}
+.heading{min-height:76px;flex-wrap:wrap}
+h1{margin:0;font-size:22px;letter-spacing:.04em;font-weight:500}
+#scenes,#commands,#decision{flex-wrap:wrap}
+#scenes button,#commands button{color:var(--muted);font-size:13px;padding:6px 0;border-bottom:1px solid transparent}
+#scenes button:hover,#commands button:hover{color:#fff}
+#scenes .active,#commands .active{color:white;border-color:white}
+#expand{display:flex;align-items:center}
+#stage{height:clamp(370px,min(55vw,calc(100vh - 370px)),900px);background:#222;overflow:hidden}
+#stage.base{height:clamp(370px,min(56vw,calc(100vh - 295px)),960px)}
+#stage:fullscreen{width:100%;height:100%;max-height:none}
+iframe{border:none;display:block;width:100%;height:100%}
+#commands{min-height:64px;border-bottom:1px solid var(--rule);gap:26px}
+#commands button{font-size:14px}
+#description{color:#bfc0c4;font-size:13px;margin:16px 0;line-height:1.85}
+#description strong{color:white;font-weight:500}
+#decision{margin-top:18px}
+#note{flex:1;min-width:130px;border-bottom:1px solid #48494e;padding:9px 0;outline:none}
+#note:focus{border-color:white}
+#choose{background:white;color:#17181a;padding:10px 22px;font-weight:600}
+#clear{font-size:13px;color:var(--muted)}
+#toast{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#eee;color:#222;padding:10px 22px;z-index:3}
+[hidden]{display:none!important}
+@media(max-width:960px){.heading{gap:12px}#scenes{gap:10px}header{padding:0 16px;gap:12px}#storage{display:none}.layout{grid-template-columns:175px 1fr}aside{padding:20px}#commands{gap:14px}}
+@media(max-width:760px){.layout{display:block}aside{position:static;height:auto;padding:12px 16px}nav{display:flex;gap:22px;overflow:auto}nav button{width:auto}nav h2,header span,#progress{display:none}.heading{padding:12px 0}h1{font-size:17px}.logo{font-size:15px;border:0;padding:0}.logo b{font-size:15px}#commands{padding:12px 0}}
+
+@media(max-height:850px){nav button{padding:5px 0}h2{margin:16px 0 7px}aside{padding-top:20px}header{height:56px}.heading{min-height:60px}#commands{min-height:52px;gap:18px}#description{margin:10px 0}#decision{margin-top:10px}}
+
+@media(min-width:761px) and (max-height:950px){
+ aside{padding-block:20px;height:calc(100vh - 68px)}
+ nav button{padding-block:clamp(3px,calc(2.5vh - 15px),7px)}
+ h2{margin:clamp(10px,calc(6vh - 33px),22px) 0 6px}
+ #progress progress{margin-top:9px}
+}
+@media(min-width:761px) and (max-height:850px){aside{height:calc(100vh - 56px)}}
+@media(min-width:761px) and (max-height:750px){nav button{font-size:13px}#commands{gap:13px}}

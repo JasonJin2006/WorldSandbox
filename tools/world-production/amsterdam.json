@@ -1,0 +1,7 @@
+{
+  "region": "nl-amsterdam",
+  "trafficSide": "right",
+  "raw": "experiments/world-pipeline/raw",
+  "manifest": "apps/web/public/regions/nl-amsterdam/manifest.json",
+  "rules": "nl-1"
+}

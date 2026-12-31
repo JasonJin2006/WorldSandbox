@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quaternius · 免费版实物</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f7;color:#193635;font:15px 'Microsoft YaHei',sans-serif;display:flex;flex-direction:column;height:100dvh}header,footer,nav{display:flex;align-items:center;gap:6px}header,footer{padding:16px 3%;justify-content:space-between;flex-wrap:wrap}h1{font-size:20px;margin:0}button{background:none;color:inherit;border:0;border-radius:6px;font:inherit;padding:9px 14px;cursor:pointer}button:hover{background:#dce7e4}button[aria-pressed=true]{background:#17574f;color:white}main{position:relative;flex:1;min-height:200px;background:radial-gradient(ellipse,#f4f5f3,#cdd6d7);overflow:hidden}canvas{width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}aside{position:absolute;inset:0;pointer-events:none;display:flex}section{width:50%;padding:20px 3%;font-weight:bold;font-size:17px}section+section{border-left:1px solid #20353326}small{display:block;font-weight:400;color:#425856;font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums}output{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#f6f8f7e8;padding:6px 12px;border-radius:4px;font-size:13px}footer{font-size:14px;color:#395753}footer nav{margin-left:auto}@media(max-width:680px){header,footer{justify-content:center;padding:9px}h1{width:100%;font-size:16px;text-align:center}button{padding:8px;font-size:13px}section{font-size:14px;padding:12px}footer nav{margin:auto}footer span{display:none}}
+</style><header><h1>Quaternius　标准版</h1><nav id="lod"><button data-mode="full" aria-pressed="true">脸部</button><button data-mode="mid">半身</button><button data-mode="low">全身</button></nav></header>
+<main><canvas aria-label="同步旋转 男女基模 的实时模型"></canvas><aside><section>女性　长发<small></small></section><section>男性　短发<small></small></section></aside><output>正在加载模型…</output></main>
+<footer><span>拖动旋转　滚轮缩放　双击复位</span><nav><button id="turn">自动旋转</button><button id="side">侧看 40°</button><button id="wire">线框</button><button id="reset">复位</button></nav></footer>
+<script type="importmap">{"imports":{"three":"/build/three.module.js"}}</script><script type="module">
+import * as T from 'three';import {GLTFLoader} from '/examples/jsm/loaders/GLTFLoader.js';
+const $=s=>document.querySelector(s), canvas=$('canvas'), status=$('output');
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const camera=new T.OrthographicCamera(-1,1,1,-1,.01,4);camera.position.z=2;
+const scene=new T.Scene();scene.add(new T.HemisphereLight(0xfffafa,0xeaddd1,1.58));
+for(const [x,y,z,v] of [[-4,6,5,2],[3,1,3,.7],[2,4,-4,2]]){let light=new T.DirectionalLight(0xffffff,v);light.position.set(x,y,z);scene.add(light)}
+const gltf=new GLTFLoader();
+let mode='full',yaw=0,pitch=0,zoom=1,spin=false,wire=false,pair=[],pointer=null;
+async function load(name){
+ const {scene:root}=await gltf.loadAsync('/'+name+'.glb');let tris=0;
+ root.traverse(m=>{if(!m.isMesh)return;tris+=m.geometry.index.count/3;
+  if(m.name.endsWith('_Eyes')){m.geometry.computeBoundingBox();root.userData.eye=m.geometry.boundingBox.getCenter(new T.Vector3())}
+ });root.userData.tris=tris;return root
+}
+function select(level){mode=level;zoom=1;pitch=0;for(const b of $('#lod').children)b.setAttribute('aria-pressed',b.dataset.mode===mode);draw()}
+Promise.all(['Female','Male'].map(load)).then(models=>{pair=models;pair.forEach((m,i)=>document.querySelectorAll('small')[i].textContent=m.userData.tris.toLocaleString()+' 三角面');draw()}).catch(e=>{status.textContent='加载失败，请刷新';console.error(e)});
+function draw(){if(!pair.length)return;const w=canvas.clientWidth,h=canvas.clientHeight,aspect=w/2/h;const size=(mode==='full'?Math.max(.363,.288/aspect):mode==='mid'?Math.max(1.11,.75/aspect):Math.max(2.32,1.94/aspect))/zoom;
+ camera.left=-size*aspect/2;camera.right=-camera.left;camera.top=size/2;camera.bottom=-size/2;camera.updateProjectionMatrix();
+ renderer.setScissorTest(true);pair.forEach((model,i)=>{model.rotation.set(pitch,yaw,0,'YXZ');const eye=model.userData.eye;
+ const focus=new T.Vector3(0,mode==='full'?eye.y-.025:mode==='mid'?eye.y-.32:.9,mode==='full'?eye.z-.05:0);
+ model.position.copy(focus).applyQuaternion(model.quaternion).negate();
+ model.traverse(m=>{if(m.isMesh)m.material.wireframe=wire});scene.add(model);renderer.setViewport(i*w/2,0,w/2,h);renderer.setScissor(i*w/2,0,w/2,h);renderer.render(scene,camera);scene.remove(model)});
+ status.textContent=`${Math.round(yaw*180/Math.PI)%360}°　${Math.round(zoom*100)}%`}
+new ResizeObserver(()=>{renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);draw()}).observe(canvas);
+function stop(){spin=false;$('#turn').setAttribute('aria-pressed',false);$('#turn').textContent='自动旋转'}
+function reset(){stop();yaw=pitch=0;zoom=1;wire=false;$('#wire').setAttribute('aria-pressed',false);draw()}
+$('#lod').onclick=e=>{if(e.target.dataset.mode)select(e.target.dataset.mode)};$('#reset').onclick=canvas.ondblclick=reset;
+$('#side').onclick=()=>{stop();yaw=-40*Math.PI/180;pitch=0;draw()};$('#wire').onclick=e=>{wire=!wire;e.target.setAttribute('aria-pressed',wire);draw()};
+$('#turn').onclick=()=>{if(spin)return stop();spin=true;$('#turn').setAttribute('aria-pressed',true);$('#turn').textContent='暂停旋转';let last=performance.now();function tick(now){if(!spin)return;yaw+=Math.min(100,now-last)*.00046;last=now;draw();requestAnimationFrame(tick)}requestAnimationFrame(tick)};
+canvas.onpointerdown=e=>{stop();canvas.setPointerCapture(e.pointerId);pointer=e};canvas.onlostpointercapture=()=>pointer=null;
+canvas.onpointermove=e=>{if(pointer?.pointerId!==e.pointerId)return;yaw+=(e.clientX-pointer.clientX)*.009;pitch=T.MathUtils.clamp(pitch+(e.clientY-pointer.clientY)*.006,-.32,.32);pointer=e;draw()};
+canvas.onwheel=e=>{e.preventDefault();zoom=T.MathUtils.clamp(zoom*Math.exp(-e.deltaY*.001),.9,2.4);draw()};select(mode);
+</script></html>

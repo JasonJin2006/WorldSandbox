@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {buildingRule} from '../apps/web/src/regions/building-rules.ts';
+const run = (tags,profile='tokyo')=>buildingRule('sample',tags,profile,0);
+assert.equal(run({height:18,render_height:30}).height,18);
+assert.equal(run({levels:5}).height,17);
+assert.equal(run({render_height:12}).grade,'renderOnly');
+assert.equal(run({}).grade,'C');
+assert.deepEqual(run({}),run({}));
+assert.notEqual(run({levels:5}).height,run({levels:5},'default').height);
+assert.ok(run({building:'office'}).height>run({building:'residential'}).height);

@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "choices": {
+    "primary": 1,
+    "switch": 1,
+    "range": 0,
+    "input": 0,
+    "select": 0,
+    "colors": 0,
+    "multi": 2,
+    "item": 1,
+    "surface": 0,
+    "confirm": 1,
+    "toast": 0,
+    "motion": 1
+  },
+  "notes": {},
+  "review": [
+    {
+      "component": "主要操作",
+      "selected": "下划线",
+      "note": ""
+    },
+    {
+      "component": "二元开关",
+      "selected": "方形勾选",
+      "note": ""
+    },
+    {
+      "component": "连续滑块",
+      "selected": "圆点细轨",
+      "note": ""
+    },
+    {
+      "component": "文本输入",
+      "selected": "底线",
+      "note": ""
+    },
+    {
+      "component": "单项选择",
+      "selected": "横向文字",
+      "note": ""
+    },
+    {
+      "component": "配色色样",
+      "selected": "圆形",
+      "note": ""
+    },
+    {
+      "component": "兴趣多选",
+      "selected": "短下划线",
+      "note": ""
+    },
+    {
+      "component": "物品陈列",
+      "selected": "四角定位",
+      "note": ""
+    },
+    {
+      "component": "信息层",
+      "selected": "无框渐暗",
+      "note": ""
+    },
+    {
+      "component": "二次确认",
+      "selected": "中央无框",
+      "note": ""
+    },
+    {
+      "component": "短时通知",
+      "selected": "顶部文字",
+      "note": ""
+    },
+    {
+      "component": "过渡动效",
+      "selected": "上移 240 ms",
+      "note": ""
+    }
+  ]
+}

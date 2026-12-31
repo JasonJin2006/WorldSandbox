@@ -1,0 +1,7 @@
+{
+  "version":"jp-front-1", "floorM":3.4, "bayM":3.1,
+  "source":"https://assets.cms.plateau.reearth.io/assets/cf/26763c-faae-41b3-b110-2a4dd602f250/13113_shibuya-ku_pref_2025_citygml_1_op_bldg_3dtiles_13113_shibuya-ku_lod1/data/data151.b3dm",
+  "sha256":"87e0f289df815a4ef7d207c18a9943ff1bf3ea422eb32f133d19a8d09d97b885",
+  "wall":["d4c7b5","b8c5cd","d8d4c7","c9b9ae"],"glass":"526c7d","base":"817970","roof":"888e93","trim":"e9decc","accent":["a55746","46706b","566c96"],
+  "retail":["商業施設","店舗等併用住宅"],"residential":["店舗等併用住宅"]
+}

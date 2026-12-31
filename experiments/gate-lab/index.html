@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>清华二校门 · 美术实验场</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui;color:#20372f;overflow:hidden}canvas{display:block;touch-action:none}
+aside,header,footer{position:absolute;background:#fffef5ef;border-radius:15px;box-shadow:0 6px 30px #172b371a}
+header{left:22px;top:22px;padding:13px 19px;font:600 13px monospace}aside{right:22px;top:22px;padding:22px;width:280px;max-height:90vh;overflow:auto}
+small{font:bold 11px monospace;letter-spacing:2px;color:#537c66}h2{margin:6px 0 18px;font-size:23px}nav,label,section{display:flex;align-items:center;justify-content:space-between;gap:5px}
+button,select{font:inherit;cursor:pointer;color:inherit;border:none;background:#e7ebe3;border-radius:8px;padding:7px}button{flex:1}button:hover,button.on{background:#235c48;color:white}label{margin:8px 0}select{width:64%}section{margin-top:20px}footer{bottom:20px;left:50%;transform:translateX(-50%);padding:12px 20px;white-space:nowrap;font-size:13px;pointer-events:none}body.clean>*:not(canvas,script){display:none}
+@media(max-width:800px){aside{zoom:.78}header{top:auto;bottom:10px;left:8px}footer{display:none}}
+</style>
+<header id="stats">加载场景…</header>
+<aside><small>WORLD SANDBOX　/　01</small><h2>清华二校门</h2>
+<label>版本<select id="version"><option>新版 · 林荫道</option><option>原版</option></select></label>
+<label>模拟行人<select id="people"><option>0</option><option selected>8</option><option>32</option><option>64</option></select></label><label>渲染比例<select id="scale"><option value="1">100%</option><option value=".8">80%</option><option value=".65">65%</option></select></label><nav></nav><div id="settings"></div>
+<section><button id="reset">回到正面</button><button id="hide">隐藏 · H</button></section></aside>
+<footer>WASD 漫游　 ·　拖动环视　 ·　滚轮缩放　 ·　V 对照 · 1–3 方案　 ·　H 界面</footer>
+<script type=module src="/main.js"></script></html>
+

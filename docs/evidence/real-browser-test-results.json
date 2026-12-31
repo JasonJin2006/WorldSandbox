@@ -1,0 +1,38 @@
+{
+  "tests": [
+    {
+      "name": "Browser A auto-guest & same-origin prod connect",
+      "passed": true
+    },
+    {
+      "name": "Browser A creates ?invite= link",
+      "passed": true,
+      "inviteUrl": "http://127.0.0.1:2669/?invite=78IUTA4"
+    },
+    {
+      "name": "Two independent browsers meet via invite link and see each other in 3D",
+      "passed": true,
+      "shardId": "kKDEMIpif",
+      "aVisible": 1,
+      "bVisible": 1
+    },
+    {
+      "name": "Remote 3D map browsing does not change player actual position",
+      "passed": true
+    },
+    {
+      "name": "Browser refresh preserves playerId and displayName",
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "browser": "Headless Chromium (Playwright ANGLE WebGL)",
+    "viewport": "1280x720",
+    "remoteVisibleCount": 1,
+    "drawCalls": 67,
+    "triangles": 474832,
+    "frameIntervalP50Ms": 36.5,
+    "frameIntervalP95Ms": 103.2,
+    "estFpsFromP50": 27.4
+  }
+}

@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorldSandbox · 全球真实三维城市数据与开源资源调研</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --ink:#16181d; --ink2:#4a5058; --ink3:#7b828c;
+    --line:#e3e6ea; --accent:#1f4fd8; --ok:#0f7b4f; --warn:#9a6400; --bad:#b02a2a; --unk:#5f6672;
+    --okbg:#e7f5ee; --warnbg:#fdf3de; --badbg:#fbe9e9; --unkbg:#eef0f3;
+    --mono:"SF Mono",Consolas,"Cascadia Mono","Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.72;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(31,79,216,.25)}
+  a:hover{border-bottom-color:var(--accent)}
+
+  /* layout */
+  .shell{display:flex;align-items:flex-start}
+  nav{position:sticky;top:0;flex:0 0 268px;height:100vh;overflow-y:auto;
+    padding:26px 18px 60px 24px;border-right:1px solid var(--line);background:#fbfbfc}
+  nav .brand{font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--ink)}
+  nav .brand span{display:block;font-weight:400;color:var(--ink3);font-size:12px;letter-spacing:0;margin-top:4px}
+  nav ol{list-style:none;margin:20px 0 0;padding:0;counter-reset:s}
+  nav ol li{margin:0}
+  nav ol li a{display:block;padding:5px 8px;border:0;border-radius:6px;color:var(--ink2);font-size:13px}
+  nav ol li a:hover{background:#eef1f8;color:var(--accent)}
+  nav .meta{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.6}
+
+  main{flex:1 1 auto;min-width:0;padding:44px 52px 120px;max-width:1180px}
+  header.hero{background:linear-gradient(135deg,#111827 0%,#1e3a8a 60%,#0f766e 100%);color:#fff;
+    border-radius:14px;padding:40px 40px 34px;margin-bottom:30px}
+  header.hero .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#a5c4ff}
+  header.hero h1{margin:10px 0 8px;font-size:30px;line-height:1.3;letter-spacing:-.01em}
+  header.hero p{margin:0;color:#d7e3ff;font-size:14px;max-width:820px}
+  header.hero .facts{display:flex;flex-wrap:wrap;gap:26px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+  header.hero .facts div{font-size:12px;color:#bfd3ff}
+  header.hero .facts b{display:block;font-size:22px;color:#fff;font-weight:650;letter-spacing:-.02em}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 34px;margin-bottom:22px}
+  section > h2{margin:0 0 6px;font-size:21px;letter-spacing:-.01em}
+  section > h2 .n{color:var(--accent);font-family:var(--mono);font-size:14px;margin-right:10px;vertical-align:2px}
+  section > .lede{color:var(--ink2);font-size:14px;margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  h3{font-size:16px;margin:30px 0 10px;padding-left:10px;border-left:3px solid var(--accent)}
+  h3:first-of-type{margin-top:22px}
+  h4{font-size:14px;margin:20px 0 8px;color:var(--ink)}
+  p{margin:10px 0}
+  ul,ol{padding-left:22px;margin:10px 0}
+  li{margin:5px 0}
+  small{color:var(--ink3);font-size:12px}
+
+  /* table */
+  .tw{overflow-x:auto;margin:14px 0 6px;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:12.6px;background:#fff}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#f2f4f8;font-weight:600;color:var(--ink2);font-size:11.6px;letter-spacing:.02em;
+    position:sticky;top:0;white-space:nowrap}
+  tbody tr:nth-child(even){background:#fafbfc}
+  tbody tr:hover{background:#f3f6ff}
+  td.num{font-family:var(--mono);text-align:center;white-space:nowrap}
+  td.nm{font-weight:600;min-width:130px}
+  .sub{display:block;color:var(--ink3);font-weight:400;font-size:11.5px;margin-top:2px}
+
+  /* badges */
+  .b{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:600;
+    line-height:1.7;white-space:nowrap;font-family:var(--mono)}
+  .b-ok{background:var(--okbg);color:var(--ok)}
+  .b-warn{background:var(--warnbg);color:var(--warn)}
+  .b-bad{background:var(--badbg);color:var(--bad)}
+  .b-unk{background:var(--unkbg);color:var(--unk)}
+
+  /* callouts */
+  .note{border-left:3px solid var(--accent);background:#f4f7ff;padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0}
+  .note.warn{border-color:#d99a00;background:var(--warnbg)}
+  .note.bad{border-color:var(--bad);background:var(--badbg)}
+  .note.ok{border-color:var(--ok);background:var(--okbg)}
+  .note p{margin:6px 0}
+  .note .t{font-weight:700;font-size:13px;margin-bottom:4px}
+
+  /* code */
+  pre{background:#11151c;color:#d5e0ef;padding:16px 18px;border-radius:9px;overflow-x:auto;
+    font-family:var(--mono);font-size:12.2px;line-height:1.65;margin:12px 0}
+  code{font-family:var(--mono);font-size:.92em;background:#eef1f6;padding:1px 5px;border-radius:4px}
+  pre code{background:none;padding:0;color:inherit;font-size:inherit}
+  .kw{color:#7db3ff}.str{color:#9de29d}.cm{color:#6b7a8f}.num{color:#ffc46b}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:14px;margin:16px 0}
+  .card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fff}
+  .card h4{margin:0 0 6px;font-size:13.5px}
+  .card p{margin:4px 0;font-size:12.5px;color:var(--ink2)}
+  .card .tier{font-family:var(--mono);font-size:11px;color:var(--ink3)}
+
+  /* flow */
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:16px 0}
+  .flow .st{flex:1 1 150px;min-width:140px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fbfcfe}
+  .flow .st b{display:block;font-size:12px;color:var(--accent);font-family:var(--mono)}
+  .flow .st span{font-size:12px;color:var(--ink2)}
+
+  footer{color:var(--ink3);font-size:12px;text-align:center;padding:30px 0 10px}
+
+  @media (max-width:1000px){
+    nav{display:none}
+    main{padding:22px 16px 80px}
+    section{padding:22px 18px}
+    header.hero{padding:28px 22px}
+  }
+  @media print{
+    nav{display:none} body{background:#fff} section{break-inside:avoid;border:0;padding:0 0 18px}
+    header.hero{background:#111827 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<nav>
+  <div class="brand">WorldSandbox 调研
+    <span>真实三维城市数据 · 开源资源 · 授权</span>
+  </div>
+  <ol>
+    <li><a href="#s0">0 · 结论摘要</a></li>
+    <li><a href="#s1">1 · 方法与分类</a></li>
+    <li><a href="#s2">2 · 政府级三维城市数据</a></li>
+    <li><a href="#s3">3 · 全球基座数据集</a></li>
+    <li><a href="#s4">4 · 局部精细与地标资产</a></li>
+    <li><a href="#s5">5 · 按国家与城市覆盖清单</a></li>
+    <li><a href="#s6">6 · 开源项目与技术管线</a></li>
+    <li><a href="#s7">7 · 授权专章</a></li>
+    <li><a href="#s8">8 · 评估排序与推荐</a></li>
+    <li><a href="#s9">9 · 第一版落地方案</a></li>
+    <li><a href="#s10">10 · 统一数据管线（City Pack）</a></li>
+    <li><a href="#s11">11 · 中国大陆与清华周边</a></li>
+    <li><a href="#s12">12 · 附录：链接与核实记录</a></li>
+  </ol>
+  <div class="meta">
+    核实标记<br>
+    <span class="b b-ok">✅ 实测</span> 直接请求验证<br>
+    <span class="b b-warn">◐ 已核页面</span> 官方页/文档<br>
+    <span class="b b-unk">○ 待核</span> 二手资料<br><br>
+    编制：2026-12-30<br>
+    配套文件：WorldSandbox_资源总表.csv（65 条）
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">Global 3D City Data &amp; Open-Source Survey</div>
+  <h1>全球真实三维城市数据与开源资源调研<br>面向浏览器端多人沙盘 WorldSandbox</h1>
+  <p>目标：以最低边际成本，把尽可能多的真实地区做成「地理位置、尺度、几何特征正确，材质与风格可统一替换」的 Low Poly 三维世界，并让玩家逐栋精修。</p>
+  <div class="facts">
+    <div><b>23+</b>国家/地区有官方开放三维</div>
+    <div><b>2.15 亿+</b>栋可直接下载的语义建筑</div>
+    <div><b>14 亿</b>栋全球足迹兜底</div>
+    <div><b>5</b>个城市建议首发</div>
+    <div><b>0</b>个可合法复用的大陆官方三维</div>
+  </div>
+</header>
+
+<!-- ============ 0 ============ -->
+<section id="s0">
+  <h2><span class="n">00</span>结论摘要</h2>
+  <p class="lede">先说结果，后面是证据。五条结论直接决定 WorldSandbox 第一版的技术与发行策略。</p>
+
+  <div class="note ok">
+    <div class="t">结论一：真正「开箱即用」的开放三维城市，只存在于少数国家</div>
+    <p>日本 PLATEAU、荷兰 3DBAG、德国 16 州 LoD2、瑞士 swissBUILDINGS3D、中国香港全境三维地图、芬兰赫尔辛基系、波兰/爱沙尼亚/卢森堡全国级、美国 Open City Model、加拿大四市、澳洲维州——这些是<strong>已经有几何、有真实屋顶、有建筑级 ID、有明确开放许可</strong>的「一级资源」。</p>
+    <p>除此之外的绝大多数地区（含韩国、新加坡、印度、中东、南美、非洲大部），官方没有可复用的开放三维，只能走「2D 足迹 + 全球高程 + 程序化生成」的二级路径。这不是技术问题，是数据供给问题。</p>
+  </div>
+
+  <div class="note bad">
+    <div class="t">结论二：能同时满足「商业化 + 玩家改 + 再分发」的许可，只有四种</div>
+    <p><strong>CC0 / 公共领域</strong>、<strong>CC BY 4.0</strong>（署名）、<strong>CDLA-Permissive-2.0</strong>（微软足迹）、<strong>政府明确允许商用的自定义条款</strong>（香港、日本、swissstopo）。</p>
+    <p>两个必须避开的坑：① <strong>ODbL</strong>（OSM / Overture / Open City Model）——渲染成画面没问题，但一旦把「建筑几何数据集」打包给玩家下载，就构成衍生数据库，必须同样以 ODbL 开放；② <strong>CC BY-NC</strong>（GlobalBuildingAtlas 的 LoD1）——视觉最好、覆盖全球 97%，但明文禁止商用，是本次调研中<strong>最容易被误用</strong>的数据。</p>
+  </div>
+
+  <div class="note warn">
+    <div class="t">结论三：中国大陆没有可合法复用的公开三维城市数据，且存在实质合规风险</div>
+    <p>官方「实景三维中国」不对外提供可下载模型；天地图只提供底图 API；GABLE 为科研数据集（默认不可商用）。更关键的是：地方自然资源主管部门已明确答复，<strong>影像采集、三维建模及在线展示均属于测绘活动</strong>，需要测绘资质，公开地图还需地图审核与审图号。</p>
+    <p>因此第一版<strong>不建议公开发布中国大陆高精度三维地图</strong>；清华周边只能走「自建 + 合规化处理」路线（详见第 11 节）。</p>
+  </div>
+
+  <div class="note">
+    <div class="t">结论四：技术上应以 3D Tiles 1.1（glTF）为唯一枢纽格式</div>
+    <p>PLATEAU、香港、赫尔辛基、维州都已<strong>直接提供 3D Tiles 或 GLTF</strong>；CityGML / CityJSON / OSGB / FBX 全部可以用开源工具链单向转成 3D Tiles 1.1（内容为 glb）。浏览器端用 Three.js + <code>3DTilesRendererJS</code>（Apache-2.0）即可获得按需加载、LOD 调度与视锥裁剪，无需自研四叉树。</p>
+    <p>风格统一的关键不是「换贴图」，而是<strong>在切片阶段丢弃原生纹理，改为顶点色 / 三平面程序化材质 + 屋顶类型驱动的分色</strong>。这样 Tokyo 的写字楼和 Amsterdam 的联排屋会天然长成同一个世界。</p>
+  </div>
+
+  <div class="note ok">
+    <div class="t">结论五：首发建议「四城一兜底」</div>
+    <p><strong>东京（PLATEAU 23 区）</strong>视觉天花板 + <strong>阿姆斯特丹（3DBAG）</strong>真实屋顶密度 + <strong>香港（全境）</strong>官方直接给 GLTF 且可商用 + <strong>柏林/巴伐利亚（LoD2）</strong>欧洲体量；再加一层 <strong>OSM + 微软足迹 + Copernicus DEM</strong> 的全球兜底，让任何坐标都能「有东西可看」。</p>
+    <p>这四城的许可全部为 CC BY 4.0 或等价条款，可以放心做商业化、玩家编辑与资料下载。</p>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="n">01</span>方法与分类</h2>
+  <p class="lede">调研中最常见的错误，是把「同一份原始数据被三个项目包装过」算成三份资源。下面三层分类与去重规则，是后面所有表格的基础。</p>
+
+  <h3>三层分类：原始数据 / 现成模型 / 生成工具</h3>
+  <div class="grid">
+    <div class="card">
+      <div class="tier">LAYER 1</div>
+      <h4>原始数据（Source Data）</h4>
+      <p>政府测绘机构、科研团队发布的 CityGML / CityJSON / SHP / 点云 / DEM。特点是<strong>权威、有建筑 ID、有明确许可</strong>，但需要转换、清理、简化。</p>
+      <p><small>例：PLATEAU、3DBAG、德国 LoD2、Copernicus DEM</small></p>
+    </div>
+    <div class="card">
+      <div class="tier">LAYER 2</div>
+      <h4>现成模型（Ready-made Assets）</h4>
+      <p>已经转好格式、甚至已经带风格的三维场景或单体模型。<strong>边际成本最低</strong>，但许可往往更复杂，且通常锁定在某引擎/某平台。</p>
+      <p><small>例：香港 GLTF 单体化模型、Adelaide FBX、Sketchfab CC0 地标</small></p>
+    </div>
+    <div class="card">
+      <div class="tier">LAYER 3</div>
+      <h4>生成工具（Generators）</h4>
+      <p>把 OSM / 足迹 / 高度变成几何的程序。是<strong>覆盖全球的唯一手段</strong>，视觉质量取决于输入语义密度。</p>
+      <p><small>例：OSM2World、City3D、osm2city、3dfier</small></p>
+    </div>
+  </div>
+
+  <h3>去重规则（重要）</h3>
+  <ul>
+    <li><strong>同源只计一次。</strong>Overture Buildings、Open City Model、OSM 三者高度重叠（Overture 本身就融合了 OSM 与微软足迹）；本报告只把它们当作不同的「入口」，而不是三份独立覆盖。</li>
+    <li><strong>派生数据集要标注母体。</strong>Open City Model = 微软足迹 + 高度挤出；GlobalBuildingAtlas 的 LoD1 = 微软/OSM 足迹 + Planet 影像估高。评价时必须回到母体的许可与精度。</li>
+    <li><strong>「能看到」≠「能拿到」。</strong>Cesium ion 的 OSM Buildings、Google Photorealistic 3D Tiles、Mapbox 3D 建筑都能在浏览器里看到漂亮的三维城市，但服务条款<strong>禁止提取、缓存、离线与再分发</strong>，因此不进入资源总表，只进入排除清单。</li>
+  </ul>
+
+  <h3>核实等级</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>标记</th><th>含义</th><th>本次做了什么</th></tr></thead>
+    <tbody>
+      <tr><td><span class="b b-ok">✅ 实测</span></td><td>直接请求过端点或抓到许可原文</td><td>HTTP HEAD/GET 验证返回 200 与内容类型；抓取 GitHub LICENSE / README 原文比对</td></tr>
+      <tr><td><span class="b b-warn">◐ 已核页面</span></td><td>官方页面可访问，条款引自官方页或权威文档</td><td>WebFetch / 浏览器访问门户页、数据说明页、论文</td></tr>
+      <tr><td><span class="b b-unk">○ 待核</span></td><td>仅有二手资料或聚合清单，未逐条打开</td><td>来自 awesome-citygml、TechnicalGIS 等聚合站，需按第 12 节待核清单逐条确认</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><small>说明：本报告把「官方页面写着 CC BY 4.0」视为 ◐，只有真正抓到了许可正文（如 OSM2World 的 LICENSE.txt、微软 README、Copernicus DEM 许可 PDF）才升为 ✅。这不影响结论，但影响你签约/上线前的法务确认顺序。</small></p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="n">02</span>政府级三维城市数据</h2>
+  <p class="lede">这一层是「能直接变成游戏场景」的核心资产。判断标准：有真实屋顶几何、有建筑级独立 ID、有明确的开放许可、可批量下载。</p>
+
+  <div class="tw">
+  <table>
+    <thead>
+      <tr><th>资源</th><th>覆盖</th><th>几何精度</th><th>格式</th><th>许可</th><th>成本</th><th>视觉</th><th>核实</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="nm">PLATEAU<span class="sub">日本 · 国交省</span></td>
+        <td>约 300 个市区町村<br><small>东京 23 区 2023–2025 逐年更新</small></td>
+        <td>LoD0–LoD4<br><small>多数 LoD1/2，重点区 LoD3</small></td>
+        <td>CityGML、3D Tiles、OBJ、FBX、GeoJSON、MVT</td>
+        <td>CC BY 4.0<br><small>可商用、可改、可再分发</small></td>
+        <td class="num">2</td><td class="num">5</td>
+        <td><span class="b b-ok">✅</span></td>
+      </tr>
+      <tr>
+        <td class="nm">3DBAG<span class="sub">荷兰 · TU Delft / 3DGI</span></td>
+        <td>全国 1077 万栋</td>
+        <td>LoD1.2 / 1.3 / 2.2<br><small>真实屋顶面，非盒子</small></td>
+        <td>CityJSON、GeoPackage、WMS/WFS、3D API</td>
+        <td>CC BY 4.0</td>
+        <td class="num">2</td><td class="num">4</td>
+        <td><span class="b b-ok">✅</span></td>
+      </tr>
+      <tr>
+        <td class="nm">德国 3D-Gebäudemodelle<span class="sub">16 州测绘局</span></td>
+        <td>16 州全覆盖<br><small>数百万栋，按 2km 瓦片</small></td>
+        <td>LoD1 + LoD2<br><small>含标准屋顶面</small></td>
+        <td>CityGML、DWG/DXF、3D-PDF</td>
+        <td>DL-DE-BY-2.0</td>
+        <td class="num">3</td><td class="num">5</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">swissBUILDINGS3D 3.0<span class="sub">瑞士 · swisstopo</span></td>
+        <td>瑞士全境 + 列支敦士登</td>
+        <td>LoD2 + 屋顶挑檐<br><small>平面/高程 ±30–50cm</small></td>
+        <td>DWG、ESRI FileGDB、CityGML 2.0</td>
+        <td>swisstopo 免费条款<br><small>需署名</small></td>
+        <td class="num">3</td><td class="num">4</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">香港三维可视化地图<span class="sub">地政总署 · Open3Dhk</span></td>
+        <td>全港<br><small>2025-03 全面发放</small></td>
+        <td>建筑 + 基建 + 植被 + 水体 + 地形<br><small>混合 LOD，带纹理</small></td>
+        <td><strong>3D Tiles（WGS84）、GLTF 单体化</strong>、OSGB、OBJ</td>
+        <td>香港开放数据条款<br><small>免费商用，需署名</small></td>
+        <td class="num">2</td><td class="num">4</td>
+        <td><span class="b b-ok">✅</span></td>
+      </tr>
+      <tr>
+        <td class="nm">香港 3D-BIT00<span class="sub">地政总署</span></td>
+        <td>全港</td>
+        <td>建筑/基建/地形 + 高精度纹理</td>
+        <td>3ds、FBX、Max、VRML</td>
+        <td>收费（政府价目表）</td>
+        <td class="num">4</td><td class="num">5</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">Helsinki 3D+<span class="sub">芬兰 · 赫尔辛基市</span></td>
+        <td>赫尔辛基<br><small>另有 Espoo / Vantaa / Turku / Kuopio</small></td>
+        <td>LoD1–LoD3，部分纹理<br><small>含能耗/年代语义</small></td>
+        <td>CityGML、OBJ 网格、3D Tiles、3MX</td>
+        <td>CC BY 4.0</td>
+        <td class="num">2</td><td class="num">4</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">波兰 BDOT 三维建筑<span class="sub">GUGiK</span></td>
+        <td>全国约 1550 万栋</td>
+        <td>LoD1 + LoD2</td>
+        <td>CityGML / GML</td>
+        <td>政府开放数据</td>
+        <td class="num">3</td><td class="num">4</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">爱沙尼亚 Geo3D<span class="sub">Maa-amet</span></td>
+        <td>全国</td>
+        <td>LoD1 + LoD2，含 DTM/DSM</td>
+        <td>CityGML、OBJ</td>
+        <td>CC BY 4.0</td>
+        <td class="num">3</td><td class="num">3</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">卢森堡 3D 建筑<span class="sub">ACT / data.public.lu</span></td>
+        <td>全国</td>
+        <td>LoD1/2，部分纹理<br><small>另有桥梁 LoD3、树木、电力线</small></td>
+        <td>CityGML</td>
+        <td>CC BY 4.0</td>
+        <td class="num">2</td><td class="num">4</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">Praha 3D / Brno 3D<span class="sub">捷克</span></td>
+        <td>布拉格、布尔诺</td>
+        <td>LoD2 + 桥梁 + 1m DEM</td>
+        <td>CityGML、SHP、DWG</td>
+        <td>市门户开放条款</td>
+        <td class="num">3</td><td class="num">4</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">Wien 3D / Linz 3D<span class="sub">奥地利</span></td>
+        <td>维也纳、林茨</td>
+        <td>LoD1 + LoD2</td>
+        <td>CityGML、DWG/DXF</td>
+        <td>CC BY 4.0</td>
+        <td class="num">3</td><td class="num">4</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">Open City Model<span class="sub">美国 · 社区项目</span></td>
+        <td>全国约 1.25 亿栋</td>
+        <td>LoD1（足迹 + 高度挤出）</td>
+        <td>CityGML、CityJSON、Parquet（S3）</td>
+        <td>ODbL 1.0</td>
+        <td class="num">2</td><td class="num">2</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">NYC 3D Building Model<span class="sub">美国 · NYC DoITT</span></td>
+        <td>纽约全市</td>
+        <td>LoD1/LoD2，部分细节</td>
+        <td>CityGML</td>
+        <td>NYC Open Data 条款</td>
+        <td class="num">3</td><td class="num">3</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">Toronto / Calgary / Montreal / Winnipeg<span class="sub">加拿大</span></td>
+        <td>四市</td>
+        <td>LoD1（多伦多/温尼伯）、LoD2（卡尔加里/蒙特利尔）</td>
+        <td>GeoJSON/OBJ/SHP、CAD、CityGML</td>
+        <td>OGL-Canada 系</td>
+        <td class="num">3</td><td class="num">3</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">Vicmap Buildings<span class="sub">澳洲 · 维多利亚州</span></td>
+        <td>维州全境</td>
+        <td>LoD1–LoD2，部分带纹理</td>
+        <td>GDB、CityGML、3D Tiles</td>
+        <td>CC BY 4.0</td>
+        <td class="num">3</td><td class="num">4</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">Adelaide 3D<span class="sub">澳洲 · 南澳州</span></td>
+        <td>阿德莱德市</td>
+        <td>LoD1–LoD2，部分纹理</td>
+        <td>FBX、Skp、Esri Multipatch</td>
+        <td>CC BY 4.0</td>
+        <td class="num">2</td><td class="num">4</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">Glasgow 3D<span class="sub">英国 · 格拉斯哥大学</span></td>
+        <td>格拉斯哥全市</td>
+        <td>LoD1 + LoD2（LiDAR 重建）</td>
+        <td>SHP multipatch、CityGML</td>
+        <td>CC BY 4.0</td>
+        <td class="num">3</td><td class="num">3</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">Enugu CityGML<span class="sub">尼日利亚</span></td>
+        <td>埃努古市</td>
+        <td>LoD1（足迹 + 层高推算）</td>
+        <td>CityGML 2.0</td>
+        <td>CC BY 4.0</td>
+        <td class="num">3</td><td class="num">2</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">GABLE<span class="sub">中国 · 科研数据集</span></td>
+        <td>13 个省市<br><small>京/津/沪/浙/粤/渝/鄂/湘/鲁/晋/冀/甘/台</small></td>
+        <td>LoD1，屋顶类型可识别但未建模</td>
+        <td>SHP（百度网盘分省）</td>
+        <td>学术使用<br><small>商用须单独授权</small></td>
+        <td class="num">4</td><td class="num">3</td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p><small>成本 = 接入成本（1 极易 – 5 极难），视觉 = 最终观感潜力（1 低 – 5 高），均为本报告主观评分，口径见第 8 节。完整 15 列数据见配套 CSV。</small></p>
+
+  <div class="note">
+    <div class="t">一个被低估的事实：欧洲的「国家级」其实已经完成了</div>
+    <p>很多人以为开放三维城市只是零散的城市项目。实际上<strong>荷兰、德国、瑞士、波兰、爱沙尼亚、卢森堡、芬兰</strong>已经是全国级覆盖，日本是「按城市推进但已覆盖主要都市」，香港是「全境一次性发放」。也就是说，欧洲主要国家 + 日本 + 香港，已经构成一个<strong>可以直接铺开的真实世界骨架</strong>，剩下的空白才是需要用生成工具补的。</p>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="n">03</span>全球基座数据集</h2>
+  <p class="lede">这一层不追求「精致」，追求「任何坐标都有东西」。它是覆盖非洲、南美、中东、南亚、中国大陆等空白区的唯一可行手段。</p>
+
+  <h3>建筑：三条可选主线</h3>
+  <div class="tw">
+  <table>
+    <thead>
+      <tr><th>数据集</th><th>覆盖与体量</th><th>几何</th><th>格式</th><th>许可</th><th>商用</th><th>核实</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="nm">Microsoft Global ML Building Footprints<span class="sub">Bing 影像 2014–2024</span></td>
+        <td>全球约 <strong>14 亿</strong>栋<br><small>2026-11 仍在增量更新</small></td>
+        <td>2D 足迹 + 部分高度估计</td>
+        <td>GeoJSON（按 quadkey 的 csv.gz）</td>
+        <td><strong>CDLA Permissive 2.0</strong></td>
+        <td><span class="b b-ok">是</span></td>
+        <td><span class="b b-ok">✅</span></td>
+      </tr>
+      <tr>
+        <td class="nm">Google Open Buildings v3<span class="sub">非洲/南亚/东南亚/拉美</span></td>
+        <td>约 18 亿栋<br><small>不含中国</small></td>
+        <td>2D 足迹 + 置信度 + Plus Code</td>
+        <td>CSV / GeoJSON（按 S2 瓦片）</td>
+        <td>CC BY 4.0 <em>或</em> ODbL（二选一）</td>
+        <td><span class="b b-ok">是</span></td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">Overture Maps Buildings<span class="sub">OSM + MS + Esri + Google 融合</span></td>
+        <td>十亿级<br><small>2026-09 版本</small></td>
+        <td>2D 足迹 + 部分高度</td>
+        <td>GeoParquet（bbox 查询）</td>
+        <td>ODbL 1.0</td>
+        <td><span class="b b-warn">是（传染）</span></td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">VIDA<span class="sub">Google + Microsoft 融合</span></td>
+        <td>十亿级</td>
+        <td>2D 足迹</td>
+        <td>GeoParquet</td>
+        <td>CC BY 4.0</td>
+        <td><span class="b b-ok">是</span></td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">3D-GloBFP<span class="sub">中国农业大学等</span></td>
+        <td>全球建筑高度（三区分卷）</td>
+        <td>足迹 + 高度</td>
+        <td>栅格 / 矢量分卷（Zenodo）</td>
+        <td>CC BY 4.0</td>
+        <td><span class="b b-ok">是</span></td>
+        <td><span class="b b-warn">◐</span></td>
+      </tr>
+      <tr>
+        <td class="nm">GlobalBuildingAtlas<span class="sub">TUM · 27.5 亿栋</span></td>
+        <td>覆盖 97% 全球建筑</td>
+        <td><strong>LoD1 三维（最有价值）</strong></td>
+        <td>GeoJSON、高度栅格</td>
+        <td><strong>CC BY-NC 4.0</strong></td>
+        <td><span class="b b-bad">否</span></td>
+        <td><span class="b b-ok">✅</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note bad">
+    <div class="t">必须要说清楚的一件事：GlobalBuildingAtlas 是陷阱</div>
+    <p>它是目前唯一「全球 97%、直接给 LoD1 三维、还带高度」的数据集，视觉效果远超所有 2D 足迹方案，非常诱人。但官方 README 把数据拆成三部分：<code>GBA.ODbLPolygon</code>（ODbL）、<code>GBA.Polygon</code> 与 <code>GBA.LoD1</code>（CC BY-NC 4.0）、<code>GBA.Height</code>（CC BY-NC 4.0）。</p>
+    <p><strong>也就是说：唯一有三维价值的那部分，恰好是非商用的。</strong>商业化项目只能用它做「内部视觉参考 / 技术验证」，不能进最终产品。可商用的替代是 3D-GloBFP（CC BY 4.0，精度略粗）或「微软足迹 + Copernicus/3D-GloBFP 高度」自建 LoD1。</p>
+  </div>
+
+  <h3>地形、地表与植被</h3>
+  <div class="tw">
+  <table>
+    <thead>
+      <tr><th>数据集</th><th>分辨率/覆盖</th><th>类型</th><th>许可</th><th>用途</th><th>核实</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="nm">Copernicus DEM GLO-30</td><td>30m · 全球</td><td>DSM（含建筑/植被）</td><td>Copernicus DEM 免费许可（可商用，需署名）</td><td>全球地形首选</td><td><span class="b b-ok">✅</span></td></tr>
+      <tr><td class="nm">AWS Terrain Tiles<span class="sub">Mapzen / Tilezen</span></td><td>多级 · 全球</td><td>裸地高程瓦片（terrarium PNG）</td><td>公共领域 / CC0</td><td>浏览器端最省事，可直接喂 Three.js</td><td><span class="b b-ok">✅</span></td></tr>
+      <tr><td class="nm">ALOS AW3D30</td><td>30m · 全球</td><td>DSM</td><td>JAXA 免费（署名）</td><td>Copernicus 备份</td><td><span class="b b-warn">◐</span></td></tr>
+      <tr><td class="nm">SRTM / NASADEM</td><td>30/90m · 60°N–56°S</td><td>DSM</td><td>公共领域</td><td>无署名负担的兜底</td><td><span class="b b-warn">◐</span></td></tr>
+      <tr><td class="nm">国家 LiDAR<span class="sub">UK EA / US 3DEP / NL AHN / DE DGM1 / JP GSI</span></td><td>0.25–2m · 各国</td><td>DTM + DSM</td><td>OGL / 公共领域 / CC0 / DL-DE-BY</td><td>单城「地形极致真实」</td><td><span class="b b-warn">◐</span></td></tr>
+      <tr><td class="nm">ESA WorldCover</td><td>10m · 全球</td><td>土地覆盖分类</td><td>CC BY 4.0</td><td>决定森林/水/城区，风格化配色关键</td><td><span class="b b-warn">◐</span></td></tr>
+      <tr><td class="nm">JRC Global Surface Water</td><td>30m · 全球</td><td>月度水体</td><td>JRC 开放（署名）</td><td>海岸线、湖泊比 OSM 完整</td><td><span class="b b-warn">◐</span></td></tr>
+      <tr><td class="nm">Meta &amp; WRI Canopy Height</td><td>1m · 全球</td><td>树高栅格</td><td>CC BY 4.0</td><td>城市绿化与郊野森林低成本真实化</td><td><span class="b b-warn">◐</span></td></tr>
+      <tr><td class="nm">GHSL</td><td>100m–1km · 全球</td><td>建成区 / 人口 / 建筑高度</td><td>CC BY 4.0</td><td>LOD 策略、远景城市群</td><td><span class="b b-warn">◐</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>矢量底座：OSM 为什么不可替代</h3>
+  <p>道路、水系、土地利用、POI、树木、公交、甚至<strong>建筑层数（building:levels）</strong>，只有 OSM 提供全球一致的、可编辑的、带稳定元素 ID 的矢量。它的限制同样明确：中国大陆城市建筑密度低、部分区域几何粗糙；ODbL 有传染性。</p>
+  <p>实务上的分工是：<strong>OSM 负责「骨架与语义」（路网、水岸、绿地、POI）</strong>，建筑几何优先用政府数据，其次用微软足迹，OSM 建筑只做补洞与玩家可编辑层。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="n">04</span>局部精细与地标资产</h2>
+  <p class="lede">第一版不需要处处精细，但需要「几个能让人哇一声的地方」。这一层就是玩家的「打卡点」与流量入口。</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="tier">校园 / 街区级</div>
+      <h4>TUM2TWIN（慕尼黑工大）</h4>
+      <p>LoD3 + 带纹理 LoD2 的校园数字孪生，CityGML/CityJSON 全开源。</p>
+      <p><small>价值：<strong>「校园精修」的完整参考实现</strong>，包含建筑、道路、植被分层。</small></p>
+    </div>
+    <div class="card">
+      <div class="tier">街区级</div>
+      <h4>Ingolstadt LoD3</h4>
+      <p>德国市中心若干街区，含 LoD3 建筑与道路空间语义。</p>
+      <p><small>价值：直观评估「LoD3 在浏览器里到底值不值得」。</small></p>
+    </div>
+    <div class="card">
+      <div class="tier">街道空间</div>
+      <h4>Melbourne / NYC Streetspace</h4>
+      <p>车道、人行道、中央隔离带的 LoD1–LoD2 语义模型。</p>
+      <p><small>价值：做「车道级」玩法（驾驶/交通）时的语义模板。</small></p>
+    </div>
+    <div class="card">
+      <div class="tier">地标</div>
+      <h4>Sketchfab（CC0 / CC BY 可下载）</h4>
+      <p>单栋地标模型，glTF/GLB 直出。</p>
+      <p><small>注意：必须<strong>逐模型核对许可</strong>，平台默认的「可查看」不等于「可下载/可再分发」。</small></p>
+    </div>
+    <div class="card">
+      <div class="tier">通用资产</div>
+      <h4>Poly Haven / Kenney / Quaternius</h4>
+      <p>CC0 的道具、植被、车辆、街具。</p>
+      <p><small>价值：<strong>CC0 对 UGC 生态最友好</strong>，玩家上传/修改无授权摩擦。</small></p>
+    </div>
+    <div class="card">
+      <div class="tier">需排除</div>
+      <h4>CyArk / Open Heritage 3D</h4>
+      <p>遗址扫描精度极高，但许可为 CC BY-NC-ND。</p>
+      <p><small><strong>ND（禁止衍生）与「玩家修改建筑」直接冲突</strong>，不要碰。</small></p>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <div class="t">地标资产的两个实操坑</div>
+    <p>① <strong>有模型 ≠ 有权用</strong>：Sketchfab 上大量「知名地标」是粉丝二创，本身就可能侵犯建筑/摄影版权；只选明确标注 CC0/CC BY 且作者可追溯的。</p>
+    <p>② <strong>尺度与坐标系</strong>：这些模型通常没有地理坐标、单位混乱（cm/m/ft）。必须在上架流程里强制「设定真实高度 → 自动缩放 → 对齐到足迹中心」。</p>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="n">05</span>按国家与城市覆盖清单</h2>
+  <p class="lede">这一节回答「我想开放某个国家/城市，有没有现成数据」。结论列的含义：<span class="b b-ok">直连</span> 有现成三维可批量接入；<span class="b b-warn">生成</span> 需 OSM/足迹程序化生成；<span class="b b-bad">缺口</span> 数据或授权不足。</p>
+
+  <div class="tw">
+  <table>
+    <thead>
+      <tr><th>国家 / 地区</th><th>可用官方三维</th><th>最佳精度</th><th>许可</th><th>结论</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="nm">日本</td><td>PLATEAU 约 300 个市区町村</td><td>LoD2–LoD3</td><td>CC BY 4.0</td><td><span class="b b-ok">直连</span></td><td>全球最好的起步数据；东京 23 区齐全</td></tr>
+      <tr><td class="nm">中国香港</td><td>全境三维可视化地图 + 3D-BIT00</td><td>LoD2 + 纹理</td><td>开放条款 / 收费</td><td><span class="b b-ok">直连</span></td><td>唯一「官方直接给 GLTF 且可商用」的城市</td></tr>
+      <tr><td class="nm">中国台湾</td><td>NLSC 多维空间资讯平台（3D）</td><td>LoD1–LoD2</td><td>受限（不得转交第三方）</td><td><span class="b b-warn">生成</span></td><td>官方 3D 需申请且禁止再分发，不适合游戏</td></tr>
+      <tr><td class="nm">中国大陆</td><td>无公开可复用三维；GABLE（科研）</td><td>LoD1</td><td>学术 / 受限</td><td><span class="b b-bad">缺口</span></td><td>法律风险高，详见第 11 节</td></tr>
+      <tr><td class="nm">韩国</td><td>未见全国性开放三维建筑</td><td>—</td><td>—</td><td><span class="b b-warn">生成</span></td><td>VWorld 提供底图/部分三维服务，不可提取</td></tr>
+      <tr><td class="nm">新加坡</td><td>HDB 3D（NUS，组屋）</td><td>LoD1</td><td>开源</td><td><span class="b b-warn">生成</span></td><td>SLA 全国三维底图不对公众开放</td></tr>
+      <tr><td class="nm">印度</td><td>未见开放三维</td><td>—</td><td>—</td><td><span class="b b-warn">生成</span></td><td>用 Google Open Buildings + 微软足迹</td></tr>
+      <tr><td class="nm">荷兰</td><td>3DBAG 全国</td><td>LoD2.2</td><td>CC BY 4.0</td><td><span class="b b-ok">直连</span></td><td>真实屋顶密度最高的国家</td></tr>
+      <tr><td class="nm">德国</td><td>16 州 LoD2</td><td>LoD2</td><td>DL-DE-BY-2.0</td><td><span class="b b-ok">直连</span></td><td>柏林另有带纹理网格</td></tr>
+      <tr><td class="nm">瑞士 / 列支敦士登</td><td>swissBUILDINGS3D 3.0</td><td>LoD2 + 挑檐</td><td>免费条款</td><td><span class="b b-ok">直连</span></td><td>EGID 建筑编号，最适合按栋精修</td></tr>
+      <tr><td class="nm">奥地利</td><td>维也纳、林茨</td><td>LoD2</td><td>CC BY 4.0</td><td><span class="b b-ok">直连</span></td><td>城市级，非全国</td></tr>
+      <tr><td class="nm">法国</td><td>BD TOPO（全国高度）+ 里昂/波尔多/马赛</td><td>LoD2（局部）</td><td>Etalab 2.0</td><td><span class="b b-ok">直连</span></td><td>全国兜底 + 局部精模</td></tr>
+      <tr><td class="nm">西班牙</td><td>巴塞罗那 + 加泰罗尼亚 ICGC</td><td>LoD2</td><td>市/自治区条款</td><td><span class="b b-ok">直连</span></td><td>—</td></tr>
+      <tr><td class="nm">意大利</td><td>局部（南蒂罗尔等）</td><td>LoD2</td><td>省/市条款</td><td><span class="b b-warn">生成</span></td><td>无全国统一开放三维</td></tr>
+      <tr><td class="nm">捷克</td><td>布拉格、布尔诺</td><td>LoD2</td><td>市门户条款</td><td><span class="b b-ok">直连</span></td><td>历史街区屋顶形态佳</td></tr>
+      <tr><td class="nm">波兰</td><td>全国 1550 万栋</td><td>LoD1–LoD2</td><td>政府开放</td><td><span class="b b-ok">直连</span></td><td>体量巨大，适合批量</td></tr>
+      <tr><td class="nm">芬兰</td><td>赫尔辛基系 5 城</td><td>LoD2–LoD3</td><td>CC BY 4.0</td><td><span class="b b-ok">直连</span></td><td>语义最全</td></tr>
+      <tr><td class="nm">爱沙尼亚 / 拉脱维亚 / 立陶宛</td><td>爱沙尼亚全国；里加</td><td>LoD1–LoD2</td><td>CC BY 4.0</td><td><span class="b b-ok">直连</span></td><td>里加含树木模型</td></tr>
+      <tr><td class="nm">卢森堡</td><td>全国 + 树木/桥梁/电力线</td><td>LoD2</td><td>CC BY 4.0</td><td><span class="b b-ok">直连</span></td><td>「城市道具」最全</td></tr>
+      <tr><td class="nm">比利时</td><td>布鲁塞尔、那慕尔</td><td>LoD2</td><td>开放条款</td><td><span class="b b-ok">直连</span></td><td>那慕尔带纹理</td></tr>
+      <tr><td class="nm">英国</td><td>格拉斯哥（研究）</td><td>LoD2</td><td>CC BY 4.0</td><td><span class="b b-warn">生成</span></td><td>官方 3D 多收费；EA LiDAR 开放可自建</td></tr>
+      <tr><td class="nm">爱尔兰</td><td>都柏林（CAD 样本）</td><td>LoD2</td><td>商业样本</td><td><span class="b b-warn">生成</span></td><td>缺全国开放三维</td></tr>
+      <tr><td class="nm">北欧（挪威/瑞典/丹麦）</td><td>局部/有限</td><td>LoD1–LoD2</td><td>各国条款</td><td><span class="b b-warn">生成</span></td><td>高程与 LiDAR 开放，建筑三维不完整</td></tr>
+      <tr><td class="nm">美国</td><td>Open City Model 全国 1.25 亿栋；NYC/波士顿等</td><td>LoD1–LoD2</td><td>ODbL / 市条款</td><td><span class="b b-ok">直连</span></td><td>注意 ODbL 传染；3DEP 高程公共领域</td></tr>
+      <tr><td class="nm">加拿大</td><td>多伦多/卡尔加里/蒙特利尔/温尼伯</td><td>LoD1–LoD2</td><td>OGL-Canada</td><td><span class="b b-ok">直连</span></td><td>城市级</td></tr>
+      <tr><td class="nm">墨西哥 / 中美洲</td><td>未见开放三维</td><td>—</td><td>—</td><td><span class="b b-warn">生成</span></td><td>Google Open Buildings + 微软足迹</td></tr>
+      <tr><td class="nm">巴西 / 南美</td><td>个别城市高度数据</td><td>LoD0</td><td>市条款</td><td><span class="b b-warn">生成</span></td><td>以足迹 + 高度挤出为主</td></tr>
+      <tr><td class="nm">澳大利亚</td><td>维州全境；阿德莱德</td><td>LoD1–LoD2</td><td>CC BY 4.0</td><td><span class="b b-ok">直连</span></td><td>Geoscape 全国数据为商业产品</td></tr>
+      <tr><td class="nm">新西兰</td><td>LINZ 建筑轮廓 + 高程</td><td>LoD0–LoD1</td><td>CC BY 4.0</td><td><span class="b b-warn">生成</span></td><td>需按城市核实是否有三维</td></tr>
+      <tr><td class="nm">中东（阿联酋/沙特/卡塔尔）</td><td>未见开放三维</td><td>—</td><td>—</td><td><span class="b b-warn">生成</span></td><td>迪拜等有商业三维产品</td></tr>
+      <tr><td class="nm">非洲</td><td>埃努古（尼日利亚）</td><td>LoD1</td><td>CC BY 4.0</td><td><span class="b b-warn">生成</span></td><td>Google Open Buildings 覆盖最好</td></tr>
+      <tr><td class="nm">俄罗斯 / 独联体</td><td>莫斯科等城市级（待核）</td><td>LoD1</td><td>待核</td><td><span class="b b-unk">待核</span></td><td>data.mos.ru 有三维模型条目，需逐条核实许可</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note">
+    <div class="t">覆盖率的一句话总结</div>
+    <p>按「有官方开放三维的国家数量」算，全球约 <strong>23 个</strong>；按「有官方开放三维的城市/区域数量」算，约 <strong>70+ 个</strong>；按「可直接下载的语义建筑总量」算，超过 <strong>2.15 亿栋</strong>。这三组数字来自 open data 社区对 CityGML 类数据集的持续统计（awesome-citygml，2026-11 更新），与本次逐条核实的结论一致。</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="n">06</span>开源项目与技术管线</h2>
+  <p class="lede">这一节区分「能生成几何的工具」与「能把几何送进浏览器的工具」。WorldSandbox 真正需要的是一条约 6 个环节的固定管线，而不是一堆零散工具。</p>
+
+  <h3>6.1 推荐主管线（六段式）</h3>
+  <div class="flow">
+    <div class="st"><b>① INGEST</b><span>CityGML / CityJSON / SHP / FBX / OSGB / OSM / 足迹</span></div>
+    <div class="st"><b>② NORMALIZE</b><span>统一投影 → ECEF；高程椭球化；单位归一</span></div>
+    <div class="st"><b>③ SEMANTIC</b><span>建筑 ID、层数、用途、屋顶类型 → 游戏属性</span></div>
+    <div class="st"><b>④ RESTYLE</b><span>丢弃原生纹理，顶点色 + 三平面材质</span></div>
+    <div class="st"><b>⑤ TILE</b><span>LoD 分级 + 3D Tiles 1.1（glb）切片</span></div>
+    <div class="st"><b>⑥ SERVE</b><span>CDN + 增量更新 + 玩家 overlay 合并</span></div>
+  </div>
+
+  <h3>6.2 转换与切片工具</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>项目</th><th>作用</th><th>输入 → 输出</th><th>许可</th><th>核实</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td class="nm">OSM2World</td><td>OSM → 三维世界</td><td>OSM PBF → glTF/GLB、OBJ、3D Tiles</td><td><strong>MIT</strong></td><td><span class="b b-ok">✅</span></td><td>250+ 标签语义；CLI / JVM / 浏览器库三种用法</td></tr>
+      <tr><td class="nm">osm2city</td><td>OSM → 程序化城市</td><td>OSM → AC3D/OBJ + 纹理</td><td>GPL-2.0</td><td><span class="b b-warn">◐</span></td><td>为 FlightGear 而生，全球批量最成熟</td></tr>
+      <tr><td class="nm">City3D</td><td>足迹 + LiDAR → LoD2</td><td>点云 + 足迹 → OBJ/CityGML</td><td>GPL-3.0</td><td><span class="b b-ok">✅</span></td><td>把 2D 足迹升级成真实屋顶</td></tr>
+      <tr><td class="nm">3dfier</td><td>2D → LoD1 场景</td><td>SHP + 高度 → OBJ/CityGML</td><td>GPL-3.0</td><td><span class="b b-warn">◐</span></td><td>多源融合设计可借鉴</td></tr>
+      <tr><td class="nm">py3dtiles</td><td>点云/网格 → 3D Tiles</td><td>LAS/OBJ → 3D Tiles</td><td><strong>Apache-2.0</strong></td><td><span class="b b-ok">✅</span></td><td>批量切片主力</td></tr>
+      <tr><td class="nm">pg2b3dm</td><td>PostGIS → 3D Tiles 1.1</td><td>PostGIS → 3D Tiles（glb）</td><td>MIT</td><td><span class="b b-warn">◐</span></td><td>与 PostGIS 管线最合；支持 EXT_mesh_features</td></tr>
+      <tr><td class="nm">mago-3d-tiler</td><td>多格式 → 3D Tiles</td><td>CityGML/3DS/FBX/OBJ/LAS/SHP → 3D Tiles</td><td>Apache-2.0</td><td><span class="b b-warn">◐</span></td><td>输入格式最广，适合一次性吞下各国数据</td></tr>
+      <tr><td class="nm">3DTilesRendererJS</td><td>浏览器渲染 3D Tiles</td><td>3D Tiles → Three.js 场景</td><td><strong>Apache-2.0</strong></td><td><span class="b b-ok">✅</span></td><td>支持 3D Tiles 1.1、EXT_mesh_features</td></tr>
+      <tr><td class="nm">CesiumJS</td><td>地球级渲染基准</td><td>3D Tiles + 地形</td><td>Apache-2.0</td><td><span class="b b-warn">◐</span></td><td>用于方案验证与对比</td></tr>
+      <tr><td class="nm">Blender + BlenderGIS</td><td>清理 / 简化 / 重拓扑 / 压缩</td><td>任意 → glTF</td><td>GPL-2.0+</td><td><span class="b b-warn">◐</span></td><td>风格化与 Draco 压缩的中枢</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>6.3 可借鉴的仿真项目（不要直接当地图用）</h3>
+  <ul>
+    <li><strong>CARLA</strong>（MIT）：真实路网 + 车辆 AI + 传感器模拟，可导入 OSM 生成场景。借鉴其「路网 → 车道图 → 车辆行为」的分层。</li>
+    <li><strong>SUMO + osmWebWizard</strong>（EPL-2.0）：把 OSM 路网变成可运行的交通流。若 WorldSandbox 要做交通玩法，这是最短路径。</li>
+    <li><strong>FlightGear / osgEarth</strong>（GPL / LGPL）：地球级 LOD 调度、地形拼接、程序化城市。它们的<strong>调度策略</strong>比代码更有价值。</li>
+    <li><strong>OpenDroneMap / Meshroom</strong>（AGPL / MPL-2.0）：自采数据的合法建模路径。注意 AGPL 对「网络服务」的传染性。</li>
+  </ul>
+
+  <div class="note warn">
+    <div class="t">不要把「能渲染」当成「能复用」</div>
+    <p>Cesium ion 的 OSM Buildings、Google Photorealistic 3D Tiles、Mapbox/MapTiler 三维建筑，都是「技术上可直接加载、视觉上极佳、法律上不可用」。它们的服务条款明确限制缓存、离线、批量提取与再分发——而 WorldSandbox 的核心玩法恰恰是<strong>下载资料 + 上传衍生模型</strong>。这类资源只能作为「视觉对标」，不能进入资产管线。</p>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="n">07</span>授权专章</h2>
+  <p class="lede">这是本报告最需要逐字读的一节。你的商业模式（商业化 + 玩家改 + 资料下载 + 衍生上传）会把绝大多数「看起来开放」的许可踩爆。</p>
+
+  <h3>7.1 数据许可 ≠ 代码许可</h3>
+  <p>必须分两条线核实，且<strong>两者互不覆盖</strong>：</p>
+  <ul>
+    <li><strong>代码许可</strong>决定你能不能把工具用进产品、能不能闭源分发（MIT/Apache 可以；GPL/AGPL 会传染）。</li>
+    <li><strong>数据许可</strong>决定你能不能把<strong>几何</strong>放进游戏、让玩家改、再分发（CC BY 可以；ODbL 有传染；CC BY-NC 不行）。</li>
+  </ul>
+  <p>典型反例：OSM2World 的<strong>代码是 MIT</strong>，但它生成的模型来自 <strong>ODbL 的 OSM 数据</strong>——代码自由不代表产物自由。反过来，某政府数据是 CC BY 4.0，但配套的转换脚本可能是 GPL。</p>
+
+  <h3>7.2 许可影响矩阵（针对 WorldSandbox 的四种行为）</h3>
+  <div class="tw">
+  <table>
+    <thead>
+      <tr><th>许可</th><th>商业运营</th><th>玩家修改建筑</th><th>打包下载原始资料</th><th>玩家上传衍生模型</th><th>结论</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="nm">CC0 / 公共领域</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td><span class="b b-ok">最理想</span></td></tr>
+      <tr><td class="nm">CC BY 4.0</td><td>✅（署名）</td><td>✅</td><td>✅（署名）</td><td>✅</td><td><span class="b b-ok">可用</span> 需自动生成署名页</td></tr>
+      <tr><td class="nm">CDLA-Permissive-2.0</td><td>✅</td><td>✅</td><td>✅（保留声明）</td><td>✅</td><td><span class="b b-ok">可用</span></td></tr>
+      <tr><td class="nm">ODbL 1.0</td><td>✅</td><td>✅</td><td><strong>⚠️ 衍生库须 ODbL</strong></td><td>⚠️ 同上</td><td><span class="b b-warn">有条件</span></td></tr>
+      <tr><td class="nm">CC BY-NC 4.0</td><td><strong>❌</strong></td><td>—</td><td>—</td><td>—</td><td><span class="b b-bad">禁止</span></td></tr>
+      <tr><td class="nm">CC BY-NC-ND</td><td>❌</td><td><strong>❌</strong></td><td>—</td><td>❌</td><td><span class="b b-bad">禁止</span></td></tr>
+      <tr><td class="nm">政府自定义（港/日/瑞）</td><td>✅</td><td>✅</td><td>✅（按条款）</td><td>✅</td><td><span class="b b-ok">可用</span> 逐条读原文</td></tr>
+      <tr><td class="nm">商业授权（Geoscape 等）</td><td>按合同</td><td>通常❌</td><td>通常❌</td><td>通常❌</td><td><span class="b b-warn">按合同</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note bad">
+    <div class="t">ODbL 的真正边界：Produced Work vs Derivative Database</div>
+    <p>这是最容易被误解、也最影响架构的一条。ODbL 区分两种产物：</p>
+    <p><strong>Produced Work（产出作品）</strong>——你用 OSM 数据渲染出的地图、画面、视频。<strong>可以自由分发，只需署名，不必 ODbL。</strong><br>
+    <strong>Derivative Database（衍生数据库）</strong>——你把 OSM 的建筑几何抽取、清洗、打包成一个「可被他人再次使用的数据集」。<strong>必须以 ODbL 开放。</strong></p>
+    <p>对 WorldSandbox 的含义：<strong>在线渲染 OSM 城市是安全的</strong>；但如果提供「下载这个城市的建筑几何包」给玩家，那个包就是衍生数据库。而你的需求里明确包含「允许玩家下载创作所需资料」——<strong>这一条会直接触发 ODbL</strong>。</p>
+    <p><strong>架构对策：</strong>下载包只包含「CC BY / CC0 / CDLA 来源的建筑」，ODbL 来源的建筑<strong>只参与在线渲染，不进入下载包</strong>。这要求管线在每一栋建筑上记录 <code>license_source</code> 字段，并在导出时按许可过滤（详见第 10 节）。</p>
+  </div>
+
+  <h3>7.3 授权不确定清单（上线前必须逐条问法务）</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>资源</th><th>不确定点</th><th>风险</th><th>建议</th></tr></thead>
+    <tbody>
+      <tr><td class="nm">swissBUILDINGS3D</td><td>「免费使用 + 署名」是否允许把几何再分发给终端玩家</td><td>中</td><td>只做在线渲染；下载包不含瑞士几何</td></tr>
+      <tr><td class="nm">Vicmap Buildings</td><td>维州条款对「衍生数据产品」的定义</td><td>中</td><td>索取书面确认</td></tr>
+      <tr><td class="nm">Open City Model</td><td>ODbL 与母体（微软/OSM）许可的叠加</td><td>中高</td><td>改用微软 CDLA 版自建，避开 ODbL</td></tr>
+      <tr><td class="nm">GABLE（中国）</td><td>论文未明确商用条款，仅「学术使用」惯例</td><td>高</td><td>联系作者取得书面商用授权</td></tr>
+      <tr><td class="nm">中国台湾 NLSC 3D</td><td>明文禁止转交第三方、禁止自行重制</td><td>高</td><td>不使用</td></tr>
+      <tr><td class="nm">新加坡 SLA 3D</td><td>政府内部使用，未对公众开放</td><td>高</td><td>不使用；用 HDB 开源替代</td></tr>
+      <tr><td class="nm">波兰 / 布拉格 / 巴塞罗那</td><td>聚合站标注为「开放」，但具体条款未逐字核对</td><td>中</td><td>按第 12 节待核清单逐条抓原文</td></tr>
+      <tr><td class="nm">3D-GloBFP / WSF-3D</td><td>Zenodo 条目许可与论文声明可能不一致</td><td>低中</td><td>以 Zenodo 页面许可为准并截图存档</td></tr>
+      <tr><td class="nm">俄罗斯 data.mos.ru</td><td>三维模型条目的许可与可下载性未核</td><td>中</td><td>暂不纳入</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>7.4 明确排除清单</h3>
+  <ul>
+    <li><strong>Google Photorealistic 3D Tiles</strong>：条款禁止提取、缓存、离线、再分发，且禁止用于衍生产品。</li>
+    <li><strong>Cesium ion（OSM Buildings / 商业地形）</strong>：托管服务，资产不可导出为自有数据。</li>
+    <li><strong>Mapbox / MapTiler 三维建筑</strong>：矢量瓦片服务条款限制提取与再分发。</li>
+    <li><strong>Geoscape（澳洲全国建筑）</strong>：商业授权产品，按 feature 计费，非开放数据。</li>
+    <li><strong>GlobalBuildingAtlas 的 LoD1</strong>：CC BY-NC 4.0，非商用。</li>
+    <li><strong>CyArk / Open Heritage 3D</strong>：CC BY-NC-ND，禁止衍生。</li>
+    <li><strong>Sketchfab 非 CC 授权的「可查看」模型、3ds Max 的 3D Warehouse</strong>：仅限查看/有限使用，不得再分发。</li>
+    <li><strong>Apple Look Around / 街景重建模型</strong>：完全不可用。</li>
+  </ul>
+
+  <h3>7.5 中国大陆的法律边界（单独强调）</h3>
+  <p>这不是「许可」问题，而是<strong>行政准入</strong>问题，且优先级高于任何数据许可：</p>
+  <ul>
+    <li><strong>《测绘法》+《地图管理条例》</strong>：国家实行地图审核制度；向社会公开的地图须报有审核权的自然资源主管部门审核，并标示<strong>审图号</strong>。地图内容变化需重新送审。</li>
+    <li><strong>互联网地图服务测绘资质</strong>：提供浏览、搜索、标注、下载等互联网地图服务，须取得相应测绘资质，并使用经审核批准的地图。</li>
+    <li><strong>三维建模也属于测绘活动</strong>：地方主管部门已明确答复，「影像采集、三维建模及在线展示都属于测绘活动」，3DGS/NeRF 等技术并不改变这一性质。</li>
+    <li><strong>坐标系</strong>：公开地图须使用国家规定的坐标系统（CGCS2000/GCJ-02 等），不能用 WGS84 直接公开高精度位置。</li>
+  </ul>
+  <div class="note bad">
+    <div class="t">直接结论</div>
+    <p>WorldSandbox 若公开发布中国大陆的高精度三维地图（哪怕是「玩家共建」），需要：<strong>测绘资质 + 地图审核 + 审图号 + 合规坐标系</strong>。这是一条行政路径，不是技术路径。第一版应把中国大陆设为<strong>「不开放区域」或「抽象化区域」</strong>，把资源投入到许可清晰的日本/欧洲/香港。</p>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <h2><span class="n">08</span>评估排序与推荐</h2>
+  <p class="lede">评分口径：覆盖 25%、精度 20%、许可 25%、接入成本 20%、时效 10%。许可权重刻意调高，因为它决定「能不能做成产品」。</p>
+
+  <h3>8.1 综合排序 Top 12</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>#</th><th>资源</th><th>覆盖</th><th>精度</th><th>许可</th><th>成本</th><th>时效</th><th>综合</th><th>定位</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="nm">PLATEAU（日本）</td><td class="num">4.5</td><td class="num">5</td><td class="num">5</td><td class="num">4.5</td><td class="num">5</td><td class="num"><strong>4.8</strong></td><td>视觉天花板 + 许可最干净</td></tr>
+      <tr><td class="num">2</td><td class="nm">3DBAG（荷兰）</td><td class="num">5</td><td class="num">4.5</td><td class="num">5</td><td class="num">4.5</td><td class="num">5</td><td class="num"><strong>4.8</strong></td><td>全国真实屋顶，密度最高</td></tr>
+      <tr><td class="num">3</td><td class="nm">香港三维可视化地图</td><td class="num">3.5</td><td class="num">4</td><td class="num">4.5</td><td class="num">5</td><td class="num">5</td><td class="num"><strong>4.4</strong></td><td>官方直接给 GLTF/3D Tiles</td></tr>
+      <tr><td class="num">4</td><td class="nm">德国 16 州 LoD2</td><td class="num">4.5</td><td class="num">5</td><td class="num">4.5</td><td class="num">3.5</td><td class="num">4.5</td><td class="num"><strong>4.4</strong></td><td>欧洲体量 + 真实屋顶</td></tr>
+      <tr><td class="num">5</td><td class="nm">Microsoft 足迹 + 高程自建</td><td class="num">5</td><td class="num">2.5</td><td class="num">5</td><td class="num">3.5</td><td class="num">5</td><td class="num"><strong>4.3</strong></td><td>全球兜底，唯一无死角方案</td></tr>
+      <tr><td class="num">6</td><td class="nm">Helsinki 3D+</td><td class="num">2</td><td class="num">4.5</td><td class="num">5</td><td class="num">5</td><td class="num">4.5</td><td class="num"><strong>4.1</strong></td><td>语义最全，适合做玩法验证</td></tr>
+      <tr><td class="num">7</td><td class="nm">swissBUILDINGS3D</td><td class="num">3</td><td class="num">4.5</td><td class="num">3.5</td><td class="num">3.5</td><td class="num">4.5</td><td class="num"><strong>3.8</strong></td><td>EGID 利于按栋精修</td></tr>
+      <tr><td class="num">8</td><td class="nm">波兰 BDOT 三维</td><td class="num">5</td><td class="num">3.5</td><td class="num">3.5</td><td class="num">3</td><td class="num">3.5</td><td class="num"><strong>3.8</strong></td><td>1550 万栋，边际成本极低</td></tr>
+      <tr><td class="num">9</td><td class="nm">OSM2World（工具）</td><td class="num">5</td><td class="num">2.5</td><td class="num">5</td><td class="num">4</td><td class="num">4.5</td><td class="num"><strong>4.2</strong></td><td>任意城市快速出白模</td></tr>
+      <tr><td class="num">10</td><td class="nm">Open City Model（美）</td><td class="num">5</td><td class="num">2</td><td class="num">3</td><td class="num">4.5</td><td class="num">3.5</td><td class="num"><strong>3.6</strong></td><td>美国全境一次拿下（注意 ODbL）</td></tr>
+      <tr><td class="num">11</td><td class="nm">Vicmap（维州）</td><td class="num">2.5</td><td class="num">4</td><td class="num">4</td><td class="num">3.5</td><td class="num">3.5</td><td class="num"><strong>3.5</strong></td><td>南半球最佳</td></tr>
+      <tr><td class="num">12</td><td class="nm">卢森堡 3D</td><td class="num">2</td><td class="num">4</td><td class="num">4.5</td><td class="num">4</td><td class="num">4</td><td class="num"><strong>3.7</strong></td><td>建筑 + 树木 + 桥梁道具最全</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>8.2 分层结论</h3>
+  <div class="grid">
+    <div class="card">
+      <div class="tier">TIER S · 立刻接入</div>
+      <h4>PLATEAU · 3DBAG · 香港 · 德国 LoD2</h4>
+      <p>许可干净、几何真实、格式现成。这四者就能撑起第一版的「世界感」。</p>
+    </div>
+    <div class="card">
+      <div class="tier">TIER A · 低成本扩张</div>
+      <h4>波兰 · 爱沙尼亚 · 卢森堡 · 芬兰 · 维州</h4>
+      <p>全国级、许可明确、格式统一，适合做「批量城市包」。</p>
+    </div>
+    <div class="card">
+      <div class="tier">TIER B · 全球兜底</div>
+      <h4>微软足迹 + OSM + DEM + OSM2World</h4>
+      <p>精度低但覆盖无死角，用来接住「玩家想去任何地方」的长尾需求。</p>
+    </div>
+    <div class="card">
+      <div class="tier">TIER C · 有条件</div>
+      <h4>Open City Model · swissBUILDINGS3D</h4>
+      <p>数据很好，但分别有 ODbL 传染与再分发不确定性，需法务确认。</p>
+    </div>
+    <div class="card">
+      <div class="tier">EXCLUDED · 不要碰</div>
+      <h4>GBA LoD1 · CyArk · Geoscape · Google 3D Tiles</h4>
+      <p>NC / ND / 商业 / 禁止提取，四种不同的死法。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <h2><span class="n">09</span>第一版落地方案</h2>
+  <p class="lede">目标不是「把全球做完」，而是「用最低边际成本证明这个世界的尺度感与可玩性」，同时把管线跑通。</p>
+
+  <h3>9.1 「四城一兜底」首发组合</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>城市</th><th>数据源</th><th>为什么选它</th><th>示范作用</th></tr></thead>
+    <tbody>
+      <tr><td class="nm">东京 23 区</td><td>PLATEAU</td><td>LoD2/LoD3、有道路与土地利用、3D Tiles 现成、CC BY 4.0</td><td>证明「视觉可以有多好」</td></tr>
+      <tr><td class="nm">阿姆斯特丹 / 鹿特丹</td><td>3DBAG</td><td>真实屋顶、全国覆盖、建筑 ID 稳定、CityJSON 轻量</td><td>证明「欧洲城市密度可以多真实」</td></tr>
+      <tr><td class="nm">香港</td><td>香港三维可视化地图</td><td>官方 GLTF + 3D Tiles、含地形植被水体、免费商用</td><td>证明「山海城混合地形」可行</td></tr>
+      <tr><td class="nm">柏林 / 巴伐利亚一城</td><td>德国 LoD2</td><td>LoD2 全国、瓦片规整、许可统一</td><td>证明「批量接国家」可行</td></tr>
+      <tr><td class="nm">任意玩家坐标</td><td>微软足迹 + OSM + Copernicus DEM + OSM2World</td><td>覆盖无死角、许可最宽松</td><td>保证「去哪都有东西」</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>9.2 第一版刻意「不做」的事</h3>
+  <ul>
+    <li><strong>不做中国大陆公开发布区</strong>：合规成本远高于收益（见 7.5 / 11 节）。</li>
+    <li><strong>不做全量 LoD3</strong>：只对 5–10 个地标做手工精修，其余统一 Low Poly。</li>
+    <li><strong>不追求原生纹理</strong>：直接用风格化材质替换，反而更统一、更省带宽。</li>
+    <li><strong>不做实时多人同步建筑编辑</strong>：第一版用「提交 → 审核 → 合并」的异步 overlay，避开并发冲突。</li>
+  </ul>
+
+  <h3>9.3 玩家精修的边界设计</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>层级</th><th>谁能改</th><th>存储方式</th><th>许可处理</th></tr></thead>
+    <tbody>
+      <tr><td class="nm">原始瓦片</td><td>只有内部管线</td><td>只读 + 版本号</td><td>原始许可 + 署名元数据</td></tr>
+      <tr><td class="nm">建筑属性（名称/用途/层数）</td><td>玩家</td><td>per-building JSON 差量</td><td>玩家贡献，UGC 条款</td></tr>
+      <tr><td class="nm">建筑几何（加建/改造）</td><td>玩家</td><td>GLB 差量 + 锚点变换</td><td>UGC 条款 + 原建筑许可继承</td></tr>
+      <tr><td class="nm">地标精修</td><td>官方 + 认证创作者</td><td>独立 GLB，替换引用</td><td>CC0/CC BY 资产，可下载</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><small>关键点：<strong>原始瓦片永不修改</strong>。这样既能做到「源数据可增量更新」，又能让玩家改动在许可上独立成层，不会把 ODbL/CC BY 的原始数据「污染」成必须整体开源的衍生库。</small></p>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <h2><span class="n">10</span>统一数据管线：City Pack 规范</h2>
+  <p class="lede">这是把「十几个国家、七八种格式」收敛成「一个游戏能吃的东西」的方案。核心是把每个城市抽象成一个可版本化、可许可审计、可增量更新的数据包。</p>
+
+  <h3>10.1 目录与清单规范</h3>
+  <pre><code>packs/
+  jp-tokyo-23ku/
+    manifest.json          <span class="cm">// 元数据 + 许可 + 版本 + 署名</span>
+    terrain/               <span class="cm">// quantized-mesh 或 terrarium 瓦片</span>
+    tiles/                 <span class="cm">// 3D Tiles 1.1，内容为 glb</span>
+      tileset.json
+      0/0/0.glb ...
+    meta/
+      buildings.parquet    <span class="cm">// 每栋建筑一行：id/高度/用途/许可/源</span>
+      attribution.json     <span class="cm">// 自动生成署名页用</span>
+    overlays/              <span class="cm">// 玩家改动（服务端可选托管）</span></code></pre>
+
+  <pre><code><span class="cm">// manifest.json</span>
+{
+  <span class="str">"pack_id"</span>: <span class="str">"jp-tokyo-23ku"</span>,
+  <span class="str">"version"</span>: <span class="str">"2026.12.1"</span>,
+  <span class="str">"bbox"</span>: [<span class="num">139.56</span>, <span class="num">35.53</span>, <span class="num">139.92</span>, <span class="num">35.82</span>],
+  <span class="str">"crs"</span>: <span class="str">"EPSG:6697"</span>,          <span class="cm">// 源数据 CRS</span>
+  <span class="str">"vertical_datum"</span>: <span class="str">"JGD2011"</span>,
+  <span class="str">"geoid_offset_m"</span>: <span class="num">38.2</span>,          <span class="cm">// 正高 → 椭球高 的近似偏移</span>
+  <span class="str">"lod"</span>: [<span class="num">1</span>, <span class="num">2</span>],
+  <span class="str">"buildings"</span>: <span class="num">1284032</span>,
+  <span class="str">"sources"</span>: [{
+    <span class="str">"name"</span>: <span class="str">"Project PLATEAU"</span>,
+    <span class="str">"license"</span>: <span class="str">"CC-BY-4.0"</span>,
+    <span class="str">"commercial_ok"</span>: <span class="true">true</span>,
+    <span class="str">"redistribute_ok"</span>: <span class="true">true</span>,
+    <span class="str">"attribution"</span>: <span class="str">"国土交通省 PLATEAU"</span>,
+    <span class="str">"url"</span>: <span class="str">"https://www.mlit.go.jp/plateau/"</span>
+  }],
+  <span class="str">"tiles"</span>: { <span class="str">"url"</span>: <span class="str">"tiles/tileset.json"</span>, <span class="str">"format"</span>: <span class="str">"3DTILES-1.1"</span> },
+  <span class="str">"download_policy"</span>: <span class="str">"geometry_export_allowed"</span>  <span class="cm">// 或 "render_only"（ODbL 源）</span>
+}</code></pre>
+
+  <h3>10.2 十阶段管线</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>#</th><th>阶段</th><th>输入</th><th>工具</th><th>输出</th><th>验收标准</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="nm">源登记</td><td>各国数据包</td><td>自定义 registry</td><td>source.json（许可/URL/版本/哈希）</td><td>每个源都有许可原文存档</td></tr>
+      <tr><td class="num">2</td><td class="nm">投影与高程</td><td>CityGML/CityJSON/SHP</td><td>GDAL / proj</td><td>EPSG:4978（ECEF）+ 局部 ENU</td><td>与地形高程对齐误差 &lt; 0.5m</td></tr>
+      <tr><td class="num">3</td><td class="nm">几何清理</td><td>原始几何</td><td>3dfier / 自研 / Blender</td><td>水密、法线一致、去重顶点</td><td>无破面、无零面积三角</td></tr>
+      <tr><td class="num">4</td><td class="nm">语义映射</td><td>原始属性</td><td>映射表</td><td>building_id / floors / use / roof_type</td><td>ID 唯一率 100%</td></tr>
+      <tr><td class="num">5</td><td class="nm">风格化</td><td>带纹理几何</td><td>自研 shader / 顶点色烘焙</td><td>无贴图 Low Poly glb</td><td>材质数 ≤ 3 种</td></tr>
+      <tr><td class="num">6</td><td class="nm">LoD 分级</td><td>统一几何</td><td>简化算法</td><td>L1 远景盒 / L2 屋顶轮廓</td><td>L1 三角数 ≤ L2 的 5%</td></tr>
+      <tr><td class="num">7</td><td class="nm">瓦片化</td><td>分级几何</td><td>py3dtiles / mago / pg2b3dm</td><td>3D Tiles 1.1（glb）</td><td>单瓦片 ≤ 200KB（Draco）</td></tr>
+      <tr><td class="num">8</td><td class="nm">地形与地表</td><td>DEM / WorldCover / OSM 水系</td><td>GDAL + 自研</td><td>quantized-mesh + 水系面</td><td>与建筑基底无穿插</td></tr>
+      <tr><td class="num">9</td><td class="nm">署名与合规</td><td>source.json</td><td>模板生成</td><td>attribution.json / 页面</td><td>每个 pack 可一键列出全部署名</td></tr>
+      <tr><td class="num">10</td><td class="nm">发布与增量</td><td>瓦片树</td><td>CI + CDN</td><td>带版本号的 pack</td><td>单瓦片哈希变化才重新上传</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>10.3 浏览器端最小可用骨架</h3>
+  <pre><code><span class="kw">import</span> * as THREE <span class="kw">from</span> <span class="str">'three'</span>;
+<span class="kw">import</span> { TilesRenderer } <span class="kw">from</span> <span class="str">'3d-tiles-renderer'</span>;
+
+<span class="cm">// 1) 统一的风格化材质：所有来源都走同一套，保证视觉一致</span>
+<span class="kw">const</span> cityMaterial = <span class="kw">new</span> THREE.MeshStandardMaterial({
+  vertexColors: <span class="kw">true</span>,        <span class="cm">// 由管线烘焙：屋顶/立面/基座三色</span>
+  roughness: <span class="num">0.85</span>,
+  metalness: <span class="num">0.05</span>,
+  flatShading: <span class="kw">true</span>         <span class="cm">// Low Poly 的关键</span>
+});
+
+<span class="kw">const</span> tiles = <span class="kw">new</span> TilesRenderer(<span class="str">'/packs/jp-tokyo-23ku/tiles/tileset.json'</span>);
+tiles.setCamera(camera);
+tiles.setResolutionFromRenderer(camera, renderer);
+
+<span class="cm">// 2) 材质接管：无论源数据带什么贴图，一律替换</span>
+tiles.addEventListener(<span class="str">'load-tile-set'</span>, () =&gt; {
+  tiles.group.traverse(obj =&gt; {
+    <span class="kw">if</span> (obj.isMesh) obj.material = cityMaterial;
+  });
+});
+
+<span class="cm">// 3) 每帧更新：按相机位置调度 LOD</span>
+<span class="kw">function</span> loop() {
+  tiles.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+loop();</code></pre>
+
+  <h3>10.4 三个容易翻车的技术细节</h3>
+  <ul>
+    <li><strong>高程基准不统一</strong>：德国 DHHN2016、瑞士 LN02、日本 JGD2011、荷兰 NAP、香港 HKPD 都是<strong>正高</strong>，而 ECEF 需要<strong>椭球高</strong>。必须逐 pack 存 <code>geoid_offset_m</code>，否则建筑会整体沉入地下或悬空几十米。</li>
+    <li><strong>稳定 ID 的构造</strong>：各国 ID 体系不同（BAG pand_id、瑞士 EGID、PLATEAU gml:id、OSM id）。建议统一为 <code>{source}:{native_id}</code>，并对没有原生 ID 的（微软足迹）用「几何哈希 + 网格位置」生成稳定 UUID。这是玩家精修能否长期挂在同一栋楼上的前提。</li>
+    <li><strong>三角面预算</strong>：浏览器端可交互场景建议可见三角面控制在 <strong>200–300 万</strong>以内。东京 23 区全量 LoD2 远超此值，必须靠 L1 远景盒 + L2 近景做硬切换，并对同款建筑做 instancing。</li>
+  </ul>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <h2><span class="n">11</span>中国大陆与清华周边</h2>
+  <p class="lede">这一节单独成章，因为它是本次调研里唯一「数据、许可、法律三重受限」的区域，也是最需要提前决策的区域。</p>
+
+  <h3>11.1 三个现实</h3>
+  <ul>
+    <li><strong>数据现实</strong>：官方「实景三维中国」属于测绘成果，不对外提供可下载模型；天地图只提供底图/瓦片 API；省级地理信息公共服务平台同样只提供在线服务。可获取的只有科研数据集 <strong>GABLE</strong>（13 省市、LoD1、SHP、百度网盘分发）与 OSM。</li>
+    <li><strong>许可现实</strong>：GABLE 论文定位为科研数据集，仓库未给出商用许可，默认只能「学术使用」。OSM 是 ODbL，可用但需注意衍生库。</li>
+    <li><strong>法律现实</strong>：三维建模 + 在线展示被主管部门认定为测绘活动；公开地图需审核并标示审图号；互联网地图服务需测绘资质。OSM 的 WGS84 坐标直接公开高精度位置，也不符合公开地图的坐标要求。</li>
+  </ul>
+
+  <h3>11.2 清华周边的可行路径（按风险从低到高）</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>路径</th><th>做法</th><th>数据来源</th><th>风险</th><th>适用</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="nm">A. 不开放</td>
+        <td>大陆区域整体不开放，或仅提供「占位体量」</td>
+        <td>无</td>
+        <td><span class="b b-ok">低</span></td>
+        <td>第一版推荐</td>
+      </tr>
+      <tr>
+        <td class="nm">B. 抽象化区域</td>
+        <td>保留「城市肌理」但不承诺真实位置/尺度，明确标注为虚构化场景</td>
+        <td>自建程序化生成</td>
+        <td><span class="b b-warn">中</span></td>
+        <td>想保留「中国城市场景」的观感</td>
+      </tr>
+      <tr>
+        <td class="nm">C. 合规合作</td>
+        <td>与有测绘资质单位合作，走地图审核、取得审图号，使用合规坐标系</td>
+        <td>持证单位数据</td>
+        <td><span class="b b-ok">低（但成本高）</span></td>
+        <td>确定要做大陆市场时</td>
+      </tr>
+      <tr>
+        <td class="nm">D. 直接使用 GABLE / OSM</td>
+        <td>用 GABLE 的 LoD1 或 OSM 建筑生成大陆场景并公开</td>
+        <td>GABLE（学术）/ OSM（ODbL）</td>
+        <td><span class="b b-bad">高</span></td>
+        <td>仅内部测试，不建议公开</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note warn">
+    <div class="t">关于「清华校园」的具体判断</div>
+    <p>清华园本身没有任何公开、可合法复用的三维成果。可行的技术方案是：<strong>用 OSM 的校园建筑轮廓 + 自建 LOD1 + 手工精修 8–12 个地标（二校门、大礼堂、图书馆、主楼等）</strong>，几何全部自建、不引用任何测绘成果。</p>
+    <p>但要注意：<strong>「自建几何」并不能自动豁免测绘法规</strong>——如果场景用于公开在线展示且表达真实地理位置，仍可能被认定为测绘活动。因此建议把清华场景定位为<strong>「内部演示 / 教学沙盘」</strong>，或作为路径 B 的「抽象化校园」实现。</p>
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+  <h2><span class="n">12</span>附录：链接、核实记录与待核清单</h2>
+
+  <h3>12.1 核心链接（按优先级）</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>类别</th><th>资源</th><th>官方地址</th><th>许可/条款</th></tr></thead>
+    <tbody>
+      <tr><td>日本</td><td>PLATEAU 开放数据</td><td><a href="https://www.mlit.go.jp/plateau/open-data/">mlit.go.jp/plateau/open-data</a></td><td><a href="https://www.mlit.go.jp/plateau/site-policy/">Site Policy（CC BY 4.0 等）</a></td></tr>
+      <tr><td>日本</td><td>PLATEAU 数据门户（G 空间情报中心）</td><td><a href="https://www.geospatial.jp/ckan/dataset/plateau">geospatial.jp/ckan/dataset/plateau</a></td><td>同上</td></tr>
+      <tr><td>荷兰</td><td>3DBAG 下载</td><td><a href="https://3dbag.nl/en/download">3dbag.nl/en/download</a></td><td><a href="https://docs.3dbag.nl/en/">docs.3dbag.nl</a></td></tr>
+      <tr><td>香港</td><td>三维可视化地图（单体化模型）</td><td><a href="https://data.gov.hk/tc-data/dataset/hk-landsd-openmap-3d-visualisation-map-individualised-models">data.gov.hk</a></td><td><a href="https://portal.csdi.gov.hk/csdi-webpage/apidoc/3d-visualisation-map-api">CSDI 3D API 条款</a></td></tr>
+      <tr><td>香港</td><td>地政总署三维制图</td><td><a href="https://www.landsd.gov.hk/sc/survey-mapping/mapping/3d-mapping.html">landsd.gov.hk</a></td><td>政府数码地图授权</td></tr>
+      <tr><td>德国</td><td>巴伐利亚 LoD2</td><td><a href="https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=lod2">geodaten.bayern.de</a></td><td><a href="https://www.govdata.de/dl-de/by-2-0">DL-DE-BY-2.0</a></td></tr>
+      <tr><td>德国</td><td>柏林 LoD2 / 网格</td><td><a href="https://gdi.berlin.de/geonetwork/srv/ger/catalog.search#/metadata/3c7c49af-00a4-3bcd-bc00-20e7f0f1b7bf">gdi.berlin.de</a></td><td>DL-DE-BY-2.0</td></tr>
+      <tr><td>瑞士</td><td>swissBUILDINGS3D 3.0</td><td><a href="https://www.swisstopo.admin.ch/en/landscape-model-swissbuildings3d-3-0-beta">swisstopo.admin.ch</a></td><td><a href="https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices">免费地理数据使用条款</a></td></tr>
+      <tr><td>芬兰</td><td>Helsinki 3D</td><td><a href="https://www.hel.fi/en/decision-making/information-on-helsinki/maps-and-geospatial-data/helsinki-3d">hel.fi/3d</a></td><td>CC BY 4.0</td></tr>
+      <tr><td>全球</td><td>Microsoft 足迹</td><td><a href="https://github.com/microsoft/GlobalMLBuildingFootprints">github.com/microsoft/GlobalMLBuildingFootprints</a></td><td>CDLA Permissive 2.0</td></tr>
+      <tr><td>全球</td><td>Google Open Buildings</td><td><a href="https://sites.research.google/open-buildings/">sites.research.google/open-buildings</a></td><td>CC BY 4.0 / ODbL</td></tr>
+      <tr><td>全球</td><td>Overture Maps</td><td><a href="https://docs.overturemaps.org/">docs.overturemaps.org</a></td><td><a href="https://docs.overturemaps.org/attribution/">ODbL（建筑物）</a></td></tr>
+      <tr><td>全球</td><td>GlobalBuildingAtlas</td><td><a href="https://mediatum.ub.tum.de/1782307">mediatum.ub.tum.de/1782307</a></td><td><a href="https://github.com/zhu-xlab/GlobalBuildingAtlas">LoD1 为 CC BY-NC 4.0</a></td></tr>
+      <tr><td>全球</td><td>3D-GloBFP</td><td><a href="https://essd.copernicus.org/articles/16/5357/2024/">ESSD 论文</a></td><td>CC BY 4.0</td></tr>
+      <tr><td>地形</td><td>Copernicus DEM</td><td><a href="https://dataspace.copernicus.eu/">dataspace.copernicus.eu</a></td><td><a href="https://docs.sentinel-hub.com/api/latest/static/files/data/dem/resources/license/License-COPDEM-30.pdf">DEM 许可 PDF</a></td></tr>
+      <tr><td>地形</td><td>AWS Terrain Tiles</td><td><a href="https://registry.opendata.aws/terrain-tiles/">registry.opendata.aws/terrain-tiles</a></td><td>公共领域 / CC0</td></tr>
+      <tr><td>工具</td><td>OSM2World</td><td><a href="https://www.osm2world.org/">osm2world.org</a></td><td><a href="https://github.com/tordanik/OSM2World/blob/master/LICENSE.txt">MIT（原文）</a></td></tr>
+      <tr><td>工具</td><td>3DTilesRendererJS</td><td><a href="https://github.com/NASA-AMMOS/3DTilesRendererJS">github.com/NASA-AMMOS/3DTilesRendererJS</a></td><td>Apache-2.0</td></tr>
+      <tr><td>工具</td><td>py3dtiles</td><td><a href="https://py3dtiles.org/">py3dtiles.org</a></td><td>Apache-2.0</td></tr>
+      <tr><td>工具</td><td>City3D</td><td><a href="https://github.com/tudelft3d/City3D">github.com/tudelft3d/City3D</a></td><td>GPL-3.0</td></tr>
+      <tr><td>清单</td><td>awesome-citygml（全球开放三维清单）</td><td><a href="https://github.com/OloOcki/awesome-citygml">github.com/OloOcki/awesome-citygml</a></td><td>清单本身 CC 系</td></tr>
+      <tr><td>中国</td><td>GABLE 数据集</td><td><a href="https://github.com/AICyberTeam/GABLE">github.com/AICyberTeam/GABLE</a></td><td>学术使用</td></tr>
+      <tr><td>中国</td><td>地图审核管理规定</td><td><a href="https://f.mnr.gov.cn/201908/t20190814_2458742.html">自然资源部</a></td><td>法规原文</td></tr>
+      <tr><td>中国</td><td>地图管理条例</td><td><a href="http://xzfg.moj.gov.cn/front/law/detail?LawID=421">司法部</a></td><td>法规原文</td></tr>
+      <tr><td>中国</td><td>规范 APP 登载使用地图行为</td><td><a href="https://www.gov.cn/zhengce/zhengceku/202405/content_6950568.htm">国务院</a></td><td>2024 通知</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>12.2 本次实测记录（可直接复现）</h3>
+  <pre><code><span class="cm"># 2026-12-30 实测，全部返回 HTTP 200</span>
+https://data.3dbag.nl/v20240420/tile_index.fgb              <span class="cm">→ 200 瓦片索引可下载</span>
+https://3dbag.nl/en/download                                 <span class="cm">→ 200 页面可用</span>
+https://elevation-tiles-prod.s3.amazonaws.com/terrarium/0/0/0.png  <span class="cm">→ 200 地形瓦片</span>
+https://data.map.gov.hk/api/3d-data/3dtiles/f2/tileset.json <span class="cm">→ 200 且返回合法 3D Tiles 1.1 JSON</span>
+https://mediatum.ub.tum.de/1782307                            <span class="cm">→ 200 GBA 数据页</span>
+https://raw.githubusercontent.com/microsoft/GlobalMLBuildingFootprints/main/README.md
+                                                            <span class="cm">→ 200 原文：“CDLA Permissive 2.0 / 1.4B / 2026-11-12 更新”</span>
+https://raw.githubusercontent.com/tordanik/OSM2World/master/LICENSE.txt
+                                                            <span class="cm">→ 200 原文：MIT 许可全文</span></code></pre>
+  <p><small>补充：浏览器实访 PLATEAU 东京 23 区数据页，确认同时提供 <strong>CityGML（v1/v2）、3D Tiles（含 GeoJson/MVT/Shape）、FBX、OBJ、GeoTIFF、FileGDB</strong> 六类资源，许可字段指向 Site Policy。另注：<code>geospatial.jp</code> 门户在 2026-12-29 至 2027-01-03 期间维护停机，期间可直接走 PLATEAU 官网或 S3 镜像。</small></p>
+
+  <h3>12.3 待核清单（上线前必做）</h3>
+  <ol>
+    <li>抓取波兰 GUGiK、布拉格、巴塞罗那、维州、Open City Model 的<strong>许可原文页面</strong>并截图存档。</li>
+    <li>向 swisstopo 书面确认「是否允许把建筑几何再分发给终端用户」。</li>
+    <li>向 GABLE 作者确认商业使用条件。</li>
+    <li>核实 3D-GloBFP 的 Zenodo 条目许可（CC BY 4.0 是否覆盖全部三个分卷）。</li>
+    <li>核实 Overture Buildings 中「GERS ID → 原始来源」的映射，确保按来源过滤可行。</li>
+    <li>核实新西兰 LINZ、意大利南蒂罗尔、俄罗斯 data.mos.ru 是否有可下载三维。</li>
+    <li>确认 Three.js + 3DTilesRendererJS 对目标格式（尤其香港的 GLTF 单体化）的兼容性与加载性能。</li>
+  </ol>
+
+  <h3>12.4 一页速览</h3>
+  <div class="grid">
+    <div class="card"><h4>最好的数据</h4><p>日本 PLATEAU、荷兰 3DBAG、香港、德国 LoD2</p></div>
+    <div class="card"><h4>最好的兜底</h4><p>微软足迹（CDLA）+ OSM + Copernicus DEM + OSM2World</p></div>
+    <div class="card"><h4>最好的工具</h4><p>OSM2World（MIT）+ 3DTilesRendererJS（Apache）+ py3dtiles</p></div>
+    <div class="card"><h4>最大的坑</h4><p>GBA LoD1（NC）、ODbL 衍生库、中国大陆法规</p></div>
+    <div class="card"><h4>第一版做什么</h4><p>东京 + 阿姆斯特丹 + 香港 + 柏林 + 全球兜底</p></div>
+    <div class="card"><h4>第一版不做什么</h4><p>大陆公开发布、全量 LoD3、原生纹理、实时协同编辑</p></div>
+  </div>
+</section>
+
+<footer>
+  WorldSandbox 调研报告 · 2026-12-30 · 配套数据表：WorldSandbox_资源总表.csv（65 条，15 字段）<br>
+  许可条款以各官方页面原文为准；本报告不构成法律意见，商业化前请由法务逐条确认。
+</footer>
+
+</main>
+</div>
+</body>
+</html>

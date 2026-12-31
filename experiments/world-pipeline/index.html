@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Amsterdam · WorldSandbox</title>
+<link rel="stylesheet" href="/style.css">
+<body data-mode="play">
+<div id="place"><svg viewBox="0 0 24 24" fill="white"><path fill-rule="evenodd" d="M12 23C10 20 3 13 3 10a9 9 0 1 1 18 0c0 4-7 11-9 13ZM12 6a3.6 3.6 0 1 0 .01 7.2A3.6 3.6 0 0 0 12 6Z"/></svg><div><strong id="city">阿姆斯特丹</strong><span id="area">中心区</span></div></div>
+<div id="actions"><button id="switch"><kbd>V</kbd><span id="nextView">街面漫游</span></button><button id="open"><kbd>Esc</kbd>玩家中心</button></div>
+<div id="modebar" hidden><strong id="modeName"></strong><button id="exit"><kbd>Esc</kbd>返回游玩</button></div>
+<div id="pick" hidden>点击建筑，查看并编辑单栋模型</div>
+<section id="debug" hidden><small>RENDER　/　实时采样</small><div id="perf">采样中…</div><div id="count"></div><hr><small>仅在调试时生效</small><div class="row"><button id="variantOrig">原版</button><button id="variantBlender">Blender 精修</button></div><div class="row"><button id="lod"></button><button id="facade">窗饰</button></div></section>
+<section id="menu" hidden aria-label="玩家中心">
+<nav><h1>玩家中心</h1>
+<button id="home">街区全景</button><button id="walk">街面漫游</button>
+<button id="edit">开发模式<kbd>F2</kbd></button><button id="inspect">渲染调试<kbd>F3</kbd></button>
+<button id="hide">隐藏界面<kbd>H</kbd></button>
+<button id="resume">返回现场<kbd>Esc</kbd></button></nav>
+<div id="guide"><small>WORLD SANDBOX　 /　NEDERLAND</small><h2 id="title"></h2><p id="hint"></p><hr><p>开发模式用于选取、导出和修改建筑。修订仅保存在此浏览器。渲染调试可查看性能并对比模型精度。</p></div>
+</section>
+<aside hidden>
+<button id="close" aria-label="关闭建筑详情">×</button><small>BUILDING　/　PAND</small>
+<h2 id="name"></h2><div id="meta"></div>
+<div class="row"><button id="focus">定位建筑</button><button id="export">导出 GLB ↓</button></div>
+<hr><small>本地草稿　/　仅此浏览器</small>
+<div class="row"><button id="upload">替换 GLB ↑</button><button id="undo">撤回草稿</button></div>
+<input id="file" hidden type="file" accept=".glb">
+<label>屋顶配色 <input type="color" id="color"></label>
+<label>高度比例 <output id="ratio"></output></label>
+<input id="height" type="range" min="80" max="120" step="1">
+<div class="row"><button id="save">保存修订</button><button id="back">回退一版</button></div>
+<div id="status"></div></aside>
+<footer><a href="https://docs.3dbag.nl/en/copyright/" target="_blank">© 3DBAG by tudelft3d and 3DGI</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a> · <a href="https://api.pdok.nl/lv/bgt/ogc/v1" target="_blank">BGT / PDOK</a> · 几何及配色已处理 · 门窗/烟囱为程序化视觉增强</footer>
+<script type=module src="/main.js"></script></html>

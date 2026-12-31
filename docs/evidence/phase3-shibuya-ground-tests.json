@@ -1,0 +1,100 @@
+{
+  "passed": [
+    "amsterdam_114_buildings_preserved",
+    "initial_boot_no_full_near_download",
+    "initial_boot_no_orig22_download",
+    "failed_tile_auto_retry",
+    "normal_hud_clean_no_debug_leak",
+    "f3_debug_tile_telemetry_and_bounds",
+    "localized_single_tile_rebuild",
+    "lru_evict_and_reload_bounded_memory",
+    "multi_round_region_switch_stable",
+    "plateau_lod2",
+    "plateau_pick",
+    "mixed_outline_and_plateau",
+    "tokyo_facade_batch",
+    "facade_near_pick",
+    "facade_far_pick",
+    "tokyo_facade_lod",
+    "shibuya_rendered_road_continuity",
+    "shibuya_24m_walk",
+    "shibuya_invite_feet",
+    "shibuya_reload_feet",
+    "plateau_disposed"
+  ],
+  "failed": [],
+  "details": {
+    "nearChunksOnBoot": 0,
+    "orig22OnBoot": 0,
+    "rebuildStats": {
+      "totalRebuilds": 1,
+      "lastAffectedTiles": 1,
+      "lastAffectedTileIds": [
+        "ams_0_0"
+      ],
+      "lastRebuildMs": 0.4
+    },
+    "finalTileStats": {
+      "activeVisible": 15,
+      "queued": 1,
+      "fetching": 3,
+      "decoding": 7,
+      "readyCached": 2,
+      "disposedTotal": 20,
+      "failedTotal": 1,
+      "retriedTotal": 1,
+      "staleDiscardedTotal": 14,
+      "cacheHits": 13,
+      "cacheMisses": 92,
+      "cacheHitRate": 0.12380952380952381,
+      "estimatedMemoryBytes": 46137336,
+      "memoryBudgetBytes": 134217728,
+      "lodCounts": {
+        "high": 0,
+        "low": 13,
+        "whitebox": 2,
+        "hidden": 2
+      },
+      "lastLoadMs": 112.2,
+      "lastBuildMs": 80.1,
+      "avgLoadMs": 147.83,
+      "avgBuildMs": 23.46,
+      "rebuildCount": 2,
+      "lastRebuildTiles": 1,
+      "lastRebuildMs": 0.3,
+      "providerSummaries": {
+        "curated-nl-amsterdam": {
+          "visible": 13,
+          "cached": 0,
+          "fetching": 0,
+          "memoryBytes": 370656
+        },
+        "ahn-ams": {
+          "visible": 0,
+          "cached": 0,
+          "fetching": 4,
+          "memoryBytes": 0
+        },
+        "curated-cn-hk-mongkok": {
+          "visible": 0,
+          "cached": 1,
+          "fetching": 0,
+          "memoryBytes": 6291456
+        },
+        "curated-cn-bj-tsinghua": {
+          "visible": 0,
+          "cached": 1,
+          "fetching": 0,
+          "memoryBytes": 20884320
+        },
+        "global-earth": {
+          "visible": 2,
+          "cached": 0,
+          "fetching": 7,
+          "memoryBytes": 18590904
+        }
+      }
+    },
+    "pageErrors": []
+  }
+}

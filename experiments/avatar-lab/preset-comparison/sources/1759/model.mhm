@@ -1,0 +1,80 @@
+# Written by MakeHuman 1.1.1
+version v1.1.1
+tags corine
+camera 2.5 326.0 -0.0208393574038 1.0 0.0723374499367 2.0375
+modifier breast/breast-trans-down|up 0.210000
+modifier nose/nose-width1-decr|incr -0.334000
+modifier measure/measure-waist-circ-decr|incr -0.694000
+modifier eyes/l-eye-eyefold-angle-down|up -0.810000
+modifier eyes/l-eye-epicanthus-in|out -0.482000
+modifier nose/nose-trans-backward|forward -0.048000
+modifier eyes/r-eye-corner1-down|up 0.266000
+modifier macrodetails-universal/Muscle 0.571000
+modifier mouth/mouth-scale-horiz-decr|incr -0.020000
+modifier macrodetails/African 0.238000
+modifier hip/hip-scale-depth-decr|incr 0.320000
+modifier macrodetails-proportions/BodyProportions 0.857000
+modifier chin/chin-width-decr|incr -0.034000
+modifier nose/nose-trans-down|up 0.414000
+modifier eyes/r-eye-bag-decr|incr -0.482000
+modifier macrodetails/Gender 0.000000
+modifier head/head-angle-in|out 0.048000
+modifier macrodetails-height/Height 0.524000
+modifier eyes/r-eye-eyefold-angle-down|up -0.850000
+modifier breast/BreastSize 0.639000
+modifier eyes/l-eye-corner1-down|up 0.170000
+modifier mouth/mouth-scale-vert-decr|incr -0.320000
+modifier head/head-invertedtriangular 0.156000
+modifier eyes/r-eye-epicanthus-in|out -0.388000
+modifier nose/nose-septumangle-decr|incr 0.564000
+modifier eyes/l-eye-bag-decr|incr -0.552000
+modifier forehead/forehead-scale-vert-decr|incr -0.210000
+modifier mouth/mouth-trans-down|up 0.184000
+modifier macrodetails/Age 0.551000
+modifier breast/BreastFirmness 0.585000
+modifier neck/neck-back-scale-depth-decr|incr 0.048000
+modifier macrodetails/Asian 0.238000
+modifier eyebrows/eyebrows-angle-down|up -0.088000
+modifier armslegs/lowerlegs-height-decr|incr 0.334000
+modifier nose/nose-scale-depth-decr|incr 0.170000
+modifier head/head-oval 0.014000
+modifier eyes/l-eye-push1-in|out 0.414000
+modifier eyes/l-eye-eyefold-concave|convex 0.184000
+modifier eyes/r-eye-height2-decr|incr 0.428000
+modifier armslegs/upperlegs-height-decr|incr 0.334000
+modifier head/head-age-decr|incr 0.142000
+modifier macrodetails/Caucasian 0.524000
+modifier torso/torso-scale-depth-decr|incr 0.034000
+modifier chin/chin-prognathism-decr|incr 0.062000
+modifier mouth/mouth-lowerlip-width-decr|incr 0.606000
+modifier buttocks/buttocks-volume-decr|incr -0.892000
+modifier nose/nose-nostrils-angle-down|up -0.428000
+modifier eyes/r-eye-push1-in|out 0.184000
+modifier measure/measure-bust-circ-decr|incr 0.320000
+modifier breast/breast-dist-decr|incr -0.142000
+modifier mouth/mouth-upperlip-height-decr|incr 0.320000
+modifier eyebrows/eyebrows-trans-down|up 0.496000
+modifier nose/nose-scale-horiz-decr|incr -0.756000
+modifier head/head-scale-vert-decr|incr -0.156000
+modifier forehead/forehead-nubian-decr|incr -0.048000
+modifier chin/chin-bones-decr|incr -0.428000
+modifier macrodetails-universal/Weight 0.517000
+modifier eyes/l-eye-height2-decr|incr 0.388000
+modifier eyes/l-eye-eyefold-down|up -0.116000
+modifier pelvis/pelvis-tone-decr|incr 0.102000
+modifier mouth/mouth-scale-depth-decr|incr 0.252000
+modifier nose/nose-width2-decr|incr -0.524000
+modifier head/head-trans-down|up 0.252000
+modifier mouth/mouth-cupidsbow-width-decr|incr 0.538000
+modifier nose/nose-width3-decr|incr -0.184000
+hair short03 a6cb8ad2-2e0d-4655-81ef-bfce1676ec67
+skeleton game_engine.mhskel
+eyebrows eyebrow001 9c81ec3a-faa5-4c94-9cdb-992300ba3084
+eyes HighPolyEyes 2c12f43b-1303-432c-b7ce-d78346baf2e6
+clothes male_casualsuit05 02e8aa01-466f-4eb4-a375-e209cb4a77d8
+clothes shoes05 8ef14ff4-8547-419c-a495-17bab919568b
+clothesHideFaces True
+skinMaterial skins/middleage_caucasian_female/middleage_caucasian_female.mhmat
+material short03 a6cb8ad2-2e0d-4655-81ef-bfce1676ec67 short03.mhmat
+material HighPolyEyes 2c12f43b-1303-432c-b7ce-d78346baf2e6 eyes/materials/brown.mhmat
+subdivide False

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorldSandbox 全流程开源资源调研报告</title>
+<style>
+  :root {
+    --bg: #f7f8fa; --card: #ffffff; --ink: #1f2933; --muted: #61707d;
+    --accent: #0f6b5c; --accent-soft: #e6f2ef; --warn: #b4531f; --warn-soft: #fdf1e7;
+    --line: #dfe5ea; --code-bg: #f0f3f5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; }
+  .layout { display: grid; grid-template-columns: 240px 1fr; max-width: 1280px; margin: 0 auto; }
+  nav { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 24px 16px; border-right: 1px solid var(--line); font-size: 13px; }
+  nav h3 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 18px 8px 6px; }
+  nav a { display: block; padding: 4px 8px; color: var(--ink); text-decoration: none; border-radius: 6px; }
+  nav a:hover { background: var(--accent-soft); color: var(--accent); }
+  main { padding: 32px 40px 80px; min-width: 0; }
+  header.masthead { border-bottom: 2px solid var(--accent); padding-bottom: 18px; margin-bottom: 26px; }
+  header.masthead h1 { margin: 0 0 6px; font-size: 26px; }
+  header.masthead .meta { color: var(--muted); font-size: 13px; }
+  section { margin-bottom: 40px; }
+  h2 { font-size: 20px; border-left: 4px solid var(--accent); padding-left: 10px; margin: 0 0 14px; }
+  h3 { font-size: 16px; margin: 22px 0 8px; }
+  p, li { font-size: 14.5px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+  .answer { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 8px 0; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef2f4; font-weight: 600; }
+  tr:nth-child(even) td { background: #fbfcfd; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .pill { display: inline-block; font-size: 11.5px; padding: 1px 9px; border-radius: 999px; margin-right: 4px; }
+  .pill.best { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+  .pill.risk { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); }
+  .pill.info { background: #eef2f4; color: var(--muted); border: 1px solid var(--line); }
+  .flow { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; font-family: Consolas, monospace; font-size: 13px; white-space: pre; overflow-x: auto; }
+  a { color: var(--accent); }
+  .foot { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 14px; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } nav { display: none; } main { padding: 20px; } }
+  @media print { nav { display: none; } .layout { grid-template-columns: 1fr; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <h3>报告导航</h3>
+  <a href="#q">十四·十二问速答</a>
+  <a href="#summary">一、核心结论与管理摘要</a>
+  <a href="#top">二、最值得立即采用的成果</a>
+  <a href="#classify">三、全流程资源分类</a>
+  <a href="#deep">四、重点项目深入分析</a>
+  <a href="#plans">五、三套建设方案与技术路线</a>
+  <a href="#regions">六、各地区资源组合</a>
+  <a href="#license">七、许可风险清单</a>
+  <a href="#boundary">八、自主开发边界</a>
+  <a href="#next">九、下一步建议</a>
+  <a href="#deliverables">十、交付物索引</a>
+</nav>
+<main>
+
+<header class="masthead">
+  <h1>WorldSandbox 全流程开源技术与资产复用调研</h1>
+  <div class="meta">调研日期：2026-12-31 · 范围：从真实地理数据到可游玩三维世界的全生产流程 · 方法：多语言真实互联网检索 + 许可逐项核查（证据等级 V0–V4）· 资源总表：174 项（本轮新增/实质补充）</div>
+</header>
+
+<section id="q">
+  <h2>十四·十二问速答</h2>
+  <div class="answer"><b>1. 全球是否已存在与 WorldSandbox 高度相似、值得大量复用的开源项目？</b><br>有模块级而非整体级。最接近的两个：<a href="https://github.com/mkturkcan/valdrada">Valdrada</a>（NYC 数字孪生：公共数据→二进制瓦片→车道图/车流/行人→浏览器，MIT）与 <a href="https://github.com/UrbanGround/UrbanGround">UrbanGround</a>（香港真实比例城市沙盒，MIT）。两者都不适合整体换架构，但模块可拆（省 8–15 人周 + 香港原型）。另有 <a href="https://github.com/smadrom/mmo-city">mmo-city</a>（Three.js+Colyseus+SQLite 同构栈多人城市，MIT）。</div>
+  <div class="answer"><b>2. 我们是否可能直接获得接近可玩的真实三维城市？</b><br>可以，且是本轮最重要结论：阿姆斯特丹 3DBAG LoD2.2（CC BY 4.0）+ PDOK 地形水面、东京 PLATEAU（官方明文兼容 CC BY）、香港三维数码地图单体化模型（免费商用）——三地体块层成本≈0，缺的只是风格化立面与街面细节（项目已有精修管线）。</div>
+  <div class="answer"><b>3. 哪个候选地区最容易以最低成本达到高质量展示效果？</b><br><b>东京·涩谷</b>（约 3–5 人周）。许可最优、转换链路被 VRChat/BOOTH 社区成品反复验证、有第三方效果对照。修正：东京应从第四候选升为第一候选。其后：阿姆斯特丹（4–6 人周）→ 香港旺角（6–8 人周）→ 清华（6–8 人周，且省流程不省建模）。</div>
+  <div class="answer"><b>4. 是否存在能替代大量人工建模的成熟程序化工具？</b><br><a href="https://github.com/AskAlice/threejs-worldgen">threejs-city</a>（Apache-2.0）一套覆盖路网→地块→建筑→程序化立面/路面→世界描述 JSON，价值密度本轮最高（省 6–10 人周）；建筑体块另有 3DBAG/PLATEAU 直接提供。空缺：OSM→游戏级道路网格、东亚/骑楼/中国校园立面模板，必须自研。</div>
+  <div class="answer"><b>5. 是否存在足够完整的低多边形资产体系？</b><br>通用需求足够：Kenney（全站 CC0，城市系列≈1,400 件）+ Quaternius（CC0 为主）+ KayKit（CC0 单图集）+ Poly Pizza CC0 子集 ≈ 3,000–4,000 件互相匹配资产。缺口：亚洲商业街与中国校园无开源对口包，靠配色映射+自制招牌贴花解决；Synty 仅限官方内置内容（UGC 条款风险）。</div>
+  <div class="answer"><b>6. 是否可以直接采用成熟的人物、服装、动画和角色控制系统？</b><br>可以。推荐主线：VRM + <a href="https://github.com/pixiv/three-vrm">@pixiv/three-vrm</a>（MIT）+ VRMA（动画不绑定模型 + 逐模型机读许可，天然支持玩家上传形象）；动画用 CMU Mocap（2605 段）+ Quaternius UAL2（CC0 130+）；控制器用 meshwalk / vrm-game-starter。注意：Ready Player Me 已于 2026-01 停服，整线移除。</div>
+  <div class="answer"><b>7. 能否通过自动化加工统一不同来源模型的美术风格？</b><br>机械环节全部有成熟工具（glTF Transform/gltfpack/Instant Meshes/V-HACD/KTX2，约覆盖 70% 环节）。<b>唯一核心自研点是调色板映射</b>（写实→风格化，无现成开源实现，估 2–3 人周）。</div>
+  <div class="answer"><b>8. 哪些现有工程实现值得保留，哪些值得重新评估？</b><br>保留：Blender 离线管线、逐栋 GLB 精修与替换链路、Colyseus 500m 网格广播与距离分级、PMTiles 瓦片源。重评：全球白模生成（有官方数据后降级为外围承接）；OSM→体块自有生成逻辑（收缩为 threejs-city 的输入适配层）。</div>
+  <div class="answer"><b>9. 哪些看起来很有吸引力的方案实际上不值得投入？</b><br>① Ready Player Me（已停服）；② Vitruvio/PyPRT（CityEngine 商业许可红线）；③ Synty 用于玩家二创（Metaverse 条款需定制授权）；④ Netherlands3D/WorkAdventure/hongkong-sandbox 代码直接拷入（EUPL/AGPL 传染）；⑤ 照片恢复立面（SELFPro/Precise，首版数据不齐工程重）；⑥ 程序化树木工具（低 ROI）；⑦ 3D Tiles 作为自有渲染主干（b3dm 内 Draco 不可二次编辑）；⑧ Hunyuan3D（许可限制多）；⑨ barcelona-drive 合码（无 LICENSE，只读不合）；⑩ OpenGameArt/BlenderKit 作为主干（许可碎片化）。</div>
+  <div class="answer"><b>10. 只有一名开发者+AI，最现实的建设路线是什么？</b><br>东京涩谷起步：PLATEAU SDK/GIS Converter 导出 glTF → 现有 Blender 精修管线 → threejs-city 立面/路面（换日本模板）→ Kenney/KayKit CC0 街具 → recast-navigation-js 行人 → BatchedMesh 渲染 → Boris Bikes 式骑行打卡玩法。约 3–5 人周出首块可玩区域，再用同一管线扩展阿姆斯特丹（共用 Blender 管线，一次性成本）。</div>
+  <div class="answer"><b>11. 首版最值得立即开展的五个技术验证是什么？</b><br>① 3DBAG 悬挑版导入既有管线；② PLATEAU GIS Converter→glTF→Blender（含测量法注记核对）；③ threejs-city 喂真实 OSM 路网；④ VRM+VRMA+许可校验链；⑤ BatchedMesh+three-mesh-bvh 逐栋拾取。完整清单见 PRIORITY_VALIDATION.md（18 项，含失败替代方案）。</div>
+  <div class="answer"><b>12. 充分利用现有成果后，真正需要自主解决的核心问题还剩哪些？</b><br>六个：OSM→游戏级道路网格（2–4 周）；调色板映射美术统一（2–3 周）；地域立面模板（东亚商铺/骑楼/中国校园）；逐栋 delta 更新的渲染层（1–2 周）；玩家共建规则与版本数据模型；50 人在线实测调优。合计约 10–14 人周的一次性自研投入。</div>
+</section>
+
+<section id="summary">
+  <h2>一、核心结论与管理摘要</h2>
+  <div class="card">
+    <p><b>本轮调研回答的根本问题：</b>从真实地理到一个可以进去游玩的三维世界，究竟还有多少工作需要我们亲自完成。</p>
+    <p><b>答案：比预期少得多。</b>四个候选地区中有三个（东京、阿姆斯特丹、香港）存在"别人已经建好的城市数据"，体块层成本≈0；程序化生成、资产库、动画、寻路、资产轻量化、渲染合批各环节均有成熟开源件可复用。综合估算，全自动生产线 <b>可省约 25–45 人周</b>；首块可玩区域的增量投入约 <b>3–5 人周</b>。真正必须自研的收敛为六个问题（见第八节），合计约 10–14 人周的一次性投入，此后扩区边际成本≈换数据集。</p>
+    <p><b>三个超出预期的发现</b>（对应委托方最期待的方向）：</p>
+    <ol>
+      <li><b>现成三维城市</b>：香港三维数码地图 2025-03 全港完工免费开放（22 万+ 幢单体化模型 + 9100km 三维行人路网，立法会文件明确游戏开发商已在使用）；PLATEAU 官方明文与 CC BY 4.0 兼容且存在"转换→转售"社区先例；3DBAG 2025-2026 新版含街面 LiDAR 悬挑数据（运河区有效性 99.8%）。</li>
+      <li><b>程序化生成</b>：threejs-city（2026-10 发布，Apache-2.0）把路网→地块→建筑→无贴图程序化立面→世界描述 JSON 做成了纯函数管线，直接采用后只需自写"OSM 路网输入适配"与地域模板。</li>
+      <li><b>统一资产与管线</b>：Kenney/Quaternius/KayKit 三家 CC0 主线合计 3,000–4,000 件互相匹配资产；轻量化链（gltfpack/glTF Transform/KTX2）MIT 全线；加工管线约 70% 环节零开发。</li>
+    </ol>
+    <p><b>最重要的排序修正：</b>东京升为第一候选。判断依据：许可（PDL 1.0 ≈ CC BY，官方明文）× 链路成熟度（官方 SDK + 社区插件 + 同行评审论文管线）× 第三方可对照成品（VRChat 世界、BOOTH 模型）三者叠加，全球无出其右。</p>
+    <p><b>最大的许可教训：</b>玩家共建场景下，资产体系必须建立在 CC0 之上——Synty EULA 明确 Metaverse/UGC 平台需定制授权；QAL 禁"源资产转卖"；CC-BY 须维护署名链。商业包只能服务官方内置内容。</p>
+  </div>
+</section>
+
+<section id="top">
+  <h2>二、最值得立即采用的成果（Top 15）</h2>
+  <table>
+    <tr><th>#</th><th>成果</th><th>环节</th><th>许可</th><th>解决的问题</th><th>预计节省</th></tr>
+    <tr><td>1</td><td><a href="https://3dbag.nl">3DBAG</a> LoD2.2</td><td>现成三维城市</td><td>CC BY 4.0</td><td>荷兰全国 1000 万栋逐栋建筑壳（含悬挑）</td><td>阿姆侧 60–80%</td></tr>
+    <tr><td>2</td><td><a href="https://www.pdok.nl/introductie/-/article/3d-basisvoorziening-1">PDOK 3D Basisvoorziening</a></td><td>地形/水体</td><td>开放（条款编号待核）</td><td>地面+道路+水面一体 3D Tiles、全国 8cm DSM</td><td>2–4 人周</td></tr>
+    <tr><td>3</td><td><a href="https://www.mlit.go.jp/plateau/">PLATEAU</a> + GIS Converter + Blender 导入器</td><td>现成三维城市</td><td>PDL 1.0 ≈ CC BY 4.0</td><td>东京 23 区体块+道路+地形图层</td><td>东京侧 70–90%</td></tr>
+    <tr><td>4</td><td>香港三维数码地图（单体化模型+行人路网）</td><td>现成三维城市</td><td>免费商用+署名</td><td>22 万+ 幢逐栋模型 + 9100km 步行玩法数据层</td><td>香港侧 60–70%</td></tr>
+    <tr><td>5</td><td><a href="https://github.com/AskAlice/threejs-worldgen">threejs-city</a></td><td>程序化生成</td><td>Apache-2.0</td><td>地块→建筑→程序化立面/路面→世界描述 JSON</td><td>6–10 人周</td></tr>
+    <tr><td>6</td><td><a href="https://github.com/mkturkcan/valdrada">Valdrada</a></td><td>交通/管线</td><td>MIT（数据 ODbL）</td><td>车道图编译 + IDM 车流 + 行人过街</td><td>8–15 人周</td></tr>
+    <tr><td>7</td><td><a href="https://github.com/isaac-mason/recast-navigation-js">recast-navigation-js</a></td><td>行人寻路</td><td>MIT</td><td>NavMesh + Detour crowd + 临时障碍</td><td>2–4 人周</td></tr>
+    <tr><td>8</td><td><a href="https://github.com/pixiv/three-vrm">@pixiv/three-vrm</a> + VRMA</td><td>角色系统</td><td>MIT / 格式免费</td><td>统一骨架、动画不绑定模型、逐模型机读许可</td><td>2–4 人周</td></tr>
+    <tr><td>9</td><td>Kenney / Quaternius / KayKit CC0 资产主线</td><td>资产库</td><td>CC0（注意 QAL）</td><td>3,000–4,000 件互相匹配的城市/自然/角色资产</td><td>数十人年当量</td></tr>
+    <tr><td>10</td><td><a href="https://github.com/smadrom/mmo-city">mmo-city</a></td><td>多人同步</td><td>MIT</td><td>同构栈多人城市：预测/插值/透明重连/压测</td><td>1–2 人月</td></tr>
+    <tr><td>11</td><td>glTF Transform + gltfpack + KTX2</td><td>资产轻量化</td><td>MIT / Apache-2.0</td><td>任意 GLB → 浏览器优化资源 + LOD + 纹理压缩</td><td>贯穿全局</td></tr>
+    <tr><td>12</td><td>Instant Meshes + V-HACD</td><td>加工管线</td><td>BSD-3 / BSD 类</td><td>写实源重拓扑 + 碰撞体生成（均可 CLI 批量）</td><td>2–3 人周</td></tr>
+    <tr><td>13</td><td>Three.js BatchedMesh + <a href="https://github.com/sporacid/three-mesh-bvh">three-mesh-bvh</a></td><td>渲染</td><td>MIT</td><td>逐栋显隐/拾取/剔除 + 单 draw call</td><td>2–4 人周</td></tr>
+    <tr><td>14</td><td><a href="https://github.com/UrbanGround/UrbanGround">UrbanGround</a></td><td>架构参考</td><td>MIT</td><td>香港真实比例沙盒完整原型（本地 3D Tiles 镜像方案）</td><td>管线搭建 1–2 月</td></tr>
+    <tr><td>15</td><td><a href="https://github.com/terminum-labs/boris-bikes">Boris Bikes</a></td><td>轻量玩法</td><td>MIT</td><td>真实街道骑行+地标相册+共享世界闭环</td><td>2–4 人周</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--muted)">注：节省估算口径为"1 名主程+AI 助手"，详见 BUILD_VS_REUSE.md 与 PRIORITY_VALIDATION.md。</p>
+</section>
+
+<section id="classify">
+  <h2>三、全流程资源分类（174 项总览）</h2>
+  <table>
+    <tr><th>生产环节</th><th>代表资源</th><th>数量级</th><th>复用方式</th></tr>
+    <tr><td>现成三维城市 / 地理数据</td><td>3DBAG、PDOK 3D Basisvoorziening、PLATEAU、香港三维数码地图、赫尔辛基 3D、首尔 S-Map（待核）、3D Utrecht、UrbanGround、hongkong-sandbox</td><td>~30 项</td><td>数据来源 + 直接采用</td></tr>
+    <tr><td>程序化城市生成</td><td>threejs-city、Procgen Maps、Villevite、IRCSS French Houses（GN 模板范本）、symbios-shape 等 CGA 实现、citygen 逆程序化、CityStack</td><td>~20 项</td><td>直接采用 + 算法参考</td></tr>
+    <tr><td>道路与交通</td><td>Valdrada、barcelona-drive（无 LICENSE 仅参考）、CityFlow、libOpenDRIVE、esmini、Lanelet2、blender-driving-scenario-creator、RoadForge（映射表）</td><td>~15 项</td><td>局部移植 + 算法参考</td></tr>
+    <tr><td>行人/人群/车辆</td><td>recast-navigation-js、navcat、Helbing 社会力教程、game-crowd、cannon-es RaycastVehicle</td><td>~8 项</td><td>直接采用 + 自写轻量层</td></tr>
+    <tr><td>资产库</td><td>Kenney 全系列、Quaternius MegaKits、KayKit、Poly Pizza（API）、ambientCG、Poly Haven、3dmodelscc0、Avramania、GGBotNet、Synty（商业）</td><td>~35 项</td><td>直接采用（CC0 主线）</td></tr>
+    <tr><td>资产加工管线</td><td>glTF Transform、gltfpack、meshoptimizer、Draco、KTX2/Basis、Open3D、PyMeshLab、trimesh、Instant Meshes、V-HACD、IfcOpenShell、BakeNexus、xatlas、py3dtilers</td><td>~20 项</td><td>直接采用 + bpy 自写胶水</td></tr>
+    <tr><td>角色 / 动画 / 控制器</td><td>VRM 规范 + three-vrm + three-vrm-animation、VRoid Studio（条款）、CMU Mocap、UAL2、Rocketbox（MIT）、meshwalk、vrm-game-starter、three-vat（VAT 同屏优化）</td><td>~18 项</td><td>直接采用</td></tr>
+    <tr><td>开源虚拟世界 / 多人</td><td>mmo-city、Hubs glTF 扩展约定（MPL-2.0）、dcl-blender-toolkit、WorkAdventure（仅模式）、Veloren（仅设计）、Colyseus 示例</td><td>~12 项</td><td>局部移植 + 模式借鉴</td></tr>
+    <tr><td>渲染与性能</td><td>BatchedMesh、three-mesh-bvh、KTX2 管线、降级配方、three-virtual-geometry（储备）、7 个大规模城市渲染案例</td><td>~10 项</td><td>直接采用 + 配方</td></tr>
+    <tr><td>环境氛围</td><td>three-map-terrain、massif/dem-tiles、three.js Sky/Water2、阿姆 Bomenregister 树点、Freesound CC0、Sonniss GDC（注意禁再分发）</td><td>~15 项</td><td>直接采用</td></tr>
+    <tr><td>共建与版本管理</td><td>TransformControls、model-viewer、gltf-budget/judg3d、polymerge、Yjs、iD changeset 模式、glb-buildings-skill（楼层 JSON 设计）</td><td>~10 项</td><td>直接采用 + 模式借鉴</td></tr>
+    <tr><td>AI 辅助生产</td><td>TRELLIS/TripoSR（MIT，需实验）、geoflow/3dfier（稳定生产级点云→LoD2）、blender-mcp、Precise/SELFPro（研究级）</td><td>~10 项</td><td>谨慎实验</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--muted)">完整字段（名称/许可/商用/修改/再分发/玩家共建/依赖/成本/接入方式/难度/节省/局限/验证状态/推荐等级）见 <b>WorldSandbox_全流程资源总表.csv</b>（174 行，UTF-8 BOM，可筛选排序）。</p>
+</section>
+
+<section id="deep">
+  <h2>四、重点项目深入分析</h2>
+
+  <div class="card">
+    <h3>4.1 threejs-city — 本轮价值密度最高单项</h3>
+    <p><span class="pill best">优先验证</span><span class="pill info">Apache-2.0</span><span class="pill info">V1 已读 npm/文档</span></p>
+    <p>从 seed 生成聚落的全管线：<b>张量场路网</b>（Parish & Müller 2001 + Chen 2008）→ 街区→地块（half-edge + OBB 递归切分）→ 分区 → 建筑（塔楼 podium/shaft/crown、公寓带阳台、坡顶民居）→ <b>TSL 程序化立面与路面</b>（米制墙面坐标画窗格/橱窗/逐窗哈希夜间亮灯；车道线/车辙/裂缝/卵石；全部无贴图资产）→ BatchedMesh 渲染 → <b><code>city.data()</code> 导出世界描述 JSON</b>（道路等级/车道/人行道、地块临街信息、建筑风格/材质/入口，带 laneOffset/shortestPath 等查询 API——正是 WorldSandbox 需要的数据层）。</p>
+    <p>核心函数（planCity/growRoads/extractBlocks/subdivideBlock/planBuilding/…）全部纯函数、无 DOM/GPU 依赖，可离线跑。<b>接入姿势：把 growRoads 换成 OSM 路网输入（约 1 周适配），其余直接采用。</b>局限：无东亚/中国风格模板（需自加）、WebGPU/TSL 需 fallback、无街道设施摆放。1.5km 城市规划 &lt;1s。</p>
+  </div>
+
+  <div class="card">
+    <h3>4.2 Valdrada — NYC 数字孪生完整开源管线</h3>
+    <p><span class="pill best">局部移植</span><span class="pill info">MIT 代码 / 编译数据 ODbL</span><span class="pill info">V1 已读 Licensing 节</span></p>
+    <p>纽约五区 108.6 万栋楼：Node.js 编译器把公共数据编成 512m 二进制瓦片；街道中心线→<b>车行道/路缘/人行道/标线 + 可路由车道图与人行道图</b>；街道设施从市政记录逐件摆放；客户端 three.js 流式渲染 + <b>IDM 跟车 + 信号相位/转向规划</b> + 人行道图上信号感知的行人过街；CARLA 式 API；可导 OpenUSD。</p>
+    <p><b>优先移植四块：</b>①中心线→车道图/人行道图编译逻辑；②IDM+信号+转向 traffic 代码；③行人 sidewalk graph 过街逻辑；④立面 typology→程序化细节分发器。WorldSandbox 与其差异只在数据源（OSM vs CSCL）与城市。许可注意：模型资产 CC BY 需署名、编译数据 ODbL 传染、MetaHuman 禁 AI 训练条款。</p>
+  </div>
+
+  <div class="card">
+    <h3>4.3 3DBAG + PDOK 3D Basisvoorziening — 阿姆斯特丹双子星</h3>
+    <p><span class="pill best">优先验证</span><span class="pill best">CC BY 4.0（figshare+ISPRS 双重确认）</span><span class="pill info">V1/V2</span></p>
+    <p>3DBAG：LoD 0/1.2/1.3/2.2 四档；运河区有效性 99.80%；2025-2026 新版 overbouw 悬挑层（阿姆高度来自市里街面移动测绘 LiDAR，全国最准）；逐栋 OGC API（NL.IMBAG.Pand.&lt;id&gt;）+ tile 批量下载 + CityParquet 全量（16.4GB）。无纹理——与"风格化低多边形"路线天然契合。官方 viewer 本身是 Three.js 千万级建筑 web 渲染（瓦片/实例化策略可抄）。</p>
+    <p>PDOK 3D Basisvoorziening（2023 起国家服务）：8 个集合，其中 <b>3D Tiles Terreinen（地面/道路/水面一体化，基于 BGT+AHN）直接补齐 3DBAG 缺的地形水体层</b>——运河水面多边形零成本获得；另有全国 8cm DSM 作精修形体参考、DTM quantized mesh。组合后阿姆斯特丹"体块+地形+水面"三层数据全部现成。</p>
+  </div>
+
+  <div class="card">
+    <h3>4.4 香港三维数码地图 — 完备度意外的行政区数据</h3>
+    <p><span class="pill best">优先验证</span><span class="pill info">免费商用+署名+弥偿条款</span><span class="pill info">V1 已读数据页与条款</span></p>
+    <p>2025-03 全港完工免费开放：<b>单体化模型</b>（22 万+ 幢逐栋几何+纹理，OBJ/OSGB/Cesium 3D Tiles，API key 免费）+ 方格摄影测量模型 + <b>三维行人道路网</b>（9100km，含天桥/隧道/全部港铁站非付费区/坡度/障碍物/2000 处轮椅通行信息）+ 1250 幢室内地图 + 5m LiDAR DTM。立法会文件明确"游戏开发商正运用数据集打造香港街景沉浸式游戏"。</p>
+    <p>正确用法：<b>单体化模型提几何→重拓扑+风格化重绘；摄影测量网格只做远景/考据（顶部拉花、招牌粘连）；行人路网直接做玩法数据层。</b>勿用：MMS 点云（收费禁再分发）、3D-BIT00（收费）。本地原型：UrbanGround（MIT，sandbox.cfg 本地瓦片镜像方案可原样搬用）。</p>
+  </div>
+
+  <div class="card">
+    <h3>4.5 VRM 生态 — 角色系统的骨架与许可框架</h3>
+    <p><span class="pill best">优先验证</span><span class="pill info">three-vrm MIT / VRM 格式免费</span></p>
+    <p>VRM 基于 glTF2.0；VRM1 meta 内嵌<b>逐模型可机读许可（VRM Public License）</b>，天然支持"玩家上传形象+服务端校验"；<code>@pixiv/three-vrm</code>（MIT，v3 支持 WebGPU）+ <code>three-vrm-animation</code> 加载 VRMA——动画不绑定模型，正好命中"统一骨架+动画库复用"诉求。可合法随客户端下发的素材池已确认：KayKit/Kenney/Quaternius（CC0）、Rocketbox 115 个全绑定角色（MIT，有 three.js glTF 转换包）、CMU 动捕 2605 段。VRoid 导出模型可商用进游戏，但禁止做"人物生成器"类工具。</p>
+    <p>重要环境变化：<b>Ready Player Me 已于 2026-01-31 停服（Netflix 收购）</b>——任何依赖 RPM 的方案整线移除。同屏优化：近景真骨骼 + 远景 VAT 烘焙贴图实例化（three-vat、three.js webgpu_compute_army PR）。</p>
+  </div>
+
+  <div class="card">
+    <h3>4.6 mmo-city — 技术栈同构的多人城市参照物</h3>
+    <p><span class="pill best">优先验证</span><span class="pill info">MIT</span><span class="pill info">V2 已读结构</span></p>
+    <p>Three.js 客户端 + Colyseus 服务端 + <code>shared/</code> 双端共用 + SQLite——与 WorldSandbox 几乎同构。100 人单房间城市 MMO，实测 100 bots 仅 ~7% 单核 CPU。可直接复制改造的模式：<b>服务端权威 + 自己车辆客户端预测 + 他人 catmull-rom 插值 + 10 秒透明重连 + 100 bots 压测脚本</b>——正好补现有实现的"服务端距离筛选、断网恢复"缺口。</p>
+  </div>
+
+  <div class="card">
+    <h3>4.7 PLATEAU 生态 — 许可与链路的双重最优</h3>
+    <p><span class="pill best">优先验证</span><span class="pill info">PDL 1.0 官方明文兼容 CC BY 4.0</span><span class="pill info">V1 已读政策全文</span></p>
+    <p>官方政策逐条核实：PDL 1.0/政府標準利用規約允许复制、改変、商用、再分发，仅要求出所表示+加工声明；<b>官方明文"与 CC BY 4.0 兼容并直接许可按 CC BY 使用"</b>；玩家共建在 CC BY 语义下允许。唯一需逐数据集核对的是測量法注记（geospatial.jp 各页明示含商用在内自由利用，风险很低）。</p>
+    <p>链路：官方 SDK 框选导入+导出 glTF/FBX/OBJ；开源 GIS Converter（CityGML→glTF 等 10 格式批量）；社区 Plateau-Blender-Importer（按日本 mesh code 定原点，直接并入项目 Blender 管线）；ISPRS 2026 论文管线（重投影+几何修复+<b>自动碰撞体生成</b>，省 1–2 人周）。社区先例：VRChat 成品世界（涩谷/新宿/上野/六本木 4 地区 2 万栋微缩）、BOOTH ¥100 转售 PLATEAU 转换模型且标"改変・商用可"——<b>许可实践已被社区广泛验证</b>。</p>
+  </div>
+
+  <div class="card">
+    <h3>4.8 资产库 CC0 主线 — 3,000–4,000 件互相匹配资产</h3>
+    <p><span class="pill best">直接采用</span><span class="pill risk">QAL/Synty 条款注意</span><span class="pill info">V1 逐包核实</span></p>
+    <p><b>Kenney</b>（全站 CC0）：City Kit Commercial(50)/Roads(90)/Industrial/Suburban、Fantasy Town(160)、Watercraft(45，运河船)、Car(45)、Nature(330)；Flockbay 镜像可程序化逐件取 GLB。<b>Quaternius</b>：Downtown City MegaKit(315)、Stylized Nature(116)、<b>UAL2 动画库(130+，CC0)</b>；注意新包 QAL——禁止"源资产转卖"，玩家导出功能只面向 CC0。<b>KayKit</b>：全系列 CC0、单一 1024 渐变图集（可降到 128，"统一材质"的天然范本）。<b>Poly Pizza</b>（~10,600 件）：逐件 CC0/CC-BY，站内 CC0 过滤器失效需手工核对，有 API。<b>材质</b>：ambientCG+Poly Haven（双 CC0+免费 API）。</p>
+    <p><b>关键许可发现：Synty EULA 明确 Metaverse/UGC 平台需定制授权</b>——WorldSandbox 允许玩家搭建分享世界，很可能落入此条。结论：Synty 仅限官方内置内容；玩家二创体系必须建在 CC0 上。亚洲/校园无开源对口包：Kenney/Quaternius 楼体+配色映射+自制招牌贴花解决。</p>
+  </div>
+
+  <div class="card">
+    <h3>4.9 渲染配方 — BatchedMesh + three-mesh-bvh + KTX2 + 降级三轴</h3>
+    <p><span class="pill best">直接引入</span><span class="pill info">MIT</span></p>
+    <p>BatchedMesh（大量对象合并单 draw call、逐对象可见性/raycast）+ three-mesh-bvh 新增 <code>computeBatchedBoundsTree</code>——是"逐栋显隐/拾取/剔除 + 合批"的官方解。<b>玩家逐栋修改的 delta 更新无现成库</b>，但拼图齐全：原 batch 摘除该栋 → 覆盖层小 batch + 服务端 buildingId delta 表（无需重建大 batch）。纹理 KTX2 全链路（KTX2Loader + gltf-transform etc1s/uastc）。降级三轴：像素率 75 分位自适应 / 动态分辨率 0.6–1.0 / 按 hardwareConcurrency 分档。离线烘焙+流式已有完整先例（barcelona-drive、3DBAG viewer），验证"离线完成绝大部分计算、浏览器高效加载"路线可行。three-virtual-geometry 作 WebGPU 远期储备。</p>
+  </div>
+</section>
+
+<section id="plans">
+  <h2>五、三套建设方案与技术路线</h2>
+
+  <h3>方案一：最快建成首版可玩世界（3–5 人周，东京涩谷）</h3>
+  <div class="flow">PLATEAU 涩谷 CityGML → GIS Converter / SDK 导出 glTF → 项目 Blender 精修管线（风格化低模）
+   → threejs-city 路面/立面（换日本模板）→ Kenney/KayKit CC0 街具植被
+   → recast-navigation-js 行人 → BatchedMesh 渲染 → Boris Bikes 式骑行+打卡玩法
+   → Colyseus 多人（mmo-city 模式） → 目标：可进入、可探索、可骑行、可多人活动、可见建筑共建</div>
+
+  <h3>方案二：长期可扩展的自动化世界生产线（十一环节）</h3>
+  <div class="flow">[1] 数据获取与坐标统一    Geofabrik PBF/osmium、3DBAG API、PLATEAU Converter、香港 CSDI；ISPRS 论文重投影做法
+[2] 地形道路建筑恢复      3DBAG/PLATEAU/香港单体化（体块≈0）；PDOK Terreinen 地形水面；DEM 切码
+[3] 街区地块与建筑        threejs-city extractBlocks/planBuilding（喂 OSM 路网，适配~1周）
+[4] 立面屋顶街道空间      threejs-city TSL 立面+roofs；道路网格自写（2–4周，参考 RoadForge 表/Valdrada 编译）
+[5] 植被与街道设施        OSM 树点自解析 + Kenney Nature 330 + 记录驱动摆放（Valdrada 模式，~1周）
+[6] 统一美术风格          ★自研调色板映射（CIELAB 最近邻）+ bpy 重烘单图集（xatlas UV）
+[7] 性能优化与碰撞        gltfpack -si LOD + glTF Transform optimize + KTX2；Instant Meshes 重拓扑；V-HACD 碰撞
+[8] 逐栋可编辑与渲染分离  原始合批 + 逐栋 GLB；delta 更新 = batch 摘除→覆盖层小 batch + buildingId 表
+[9] 自动分块发布          自写网格分块+gltfpack+增量清单（不用 3D Tiles 主干）；bake 架构参考 barcelona-drive v7
+[10] 浏览器加载渲染       BatchedMesh+three-mesh-bvh+KTX2+降级三轴；3DBAG viewer 为千万级对标
+[11] 玩家校对精修         TransformControls + gltf-transform inspect 预算检查 + changeset 版本模型（polymerge 思路）+ Yjs 协同</div>
+  <p>复用占比约 70%；自研集中在四个硬骨头（道路网格/街道设施/地域模板/去重分发器）+ 调色板映射，合计 1,500–2,500 行脚本、约 4–7 人周一次性投入。</p>
+
+  <h3>方案三：重点区域高质量精修</h3>
+  <p>分工原则：<b>程序化打底 → 现成组件填缺 → 人工点睛 → AI 补件。</b></p>
+  <ul>
+    <li>人工：地标建筑逐栋精修（已有管线）；重点街区 Blosm Pro 灰盒/纹理辅助；阿姆 360° 街景照片作立面考据素材库。</li>
+    <li>程序化：threejs-city 地域模板扩展；运河山墙/骑楼高重复度适合"模板+参数变化"。</li>
+    <li>现成组件：CC0 主线 + 地域缺件自制贴花（招牌/校徽通用化处理）。</li>
+    <li>AI：TRELLIS/TripoSR（MIT）仅"需实验"级，用于补缺件与玩家照片玩法；geoflow/3dfier 点云→LoD2 是唯一稳定生产级（产出天然低模且地理准确）。<b>地理真实感来自 GIS 数据，AI 只做加速器。</b></li>
+  </ul>
+</section>
+
+<section id="regions">
+  <h2>六、各地区资源组合（摘要）</h2>
+  <p>详细 12 项逐地分析见 REGION_RESOURCE_PLAN.md。此处为对比表与排序结论：</p>
+  <table>
+    <tr><th>维度</th><th>东京·涩谷</th><th>阿姆斯特丹·运河带</th><th>香港·旺角</th><th>清华·校园</th></tr>
+    <tr><td>数据成熟度</td><td>★★★★★</td><td>★★★★★</td><td>★★★★☆</td><td>★☆☆☆☆</td></tr>
+    <tr><td>许可友好度</td><td>★★★★★</td><td>★★★★★</td><td>★★★★☆</td><td>★★☆☆☆</td></tr>
+    <tr><td>逐栋编辑</td><td>★★★★★</td><td>★★★★★</td><td>★★★★★</td><td>★★★★☆</td></tr>
+    <tr><td>街面近景适配</td><td>★★★☆☆（需精修）</td><td>★★★☆☆（山墙重复度利于程序化）</td><td>★★☆☆☆（需美术重构）</td><td>★★☆☆☆</td></tr>
+    <tr><td>玩法数据层</td><td>★★★★☆</td><td>★★★★☆</td><td>★★★★★（行人路网）</td><td>★★☆☆☆</td></tr>
+    <tr><td>共建示范价值</td><td>★★★★☆</td><td>★★★★★（管线已跑通）</td><td>★★★★☆</td><td>★★★★★（熟悉感）</td></tr>
+    <tr><td>首版核心区成本</td><td><b>3–5 人周</b></td><td>4–6 人周</td><td>6–8 人周</td><td>6–8 人周</td></tr>
+    <tr><td>扩区边际成本</td><td>很低（换数据集）</td><td>低（全国同构）</td><td>低-中（重绘量大）</td><td>高（每校重来）</td></tr>
+  </table>
+  <p><b>建议建设顺序：东京 → 阿姆斯特丹 → 香港 → 清华</b>。清华建议调整定位为"共建玩法示范场"（第二批或垂直切片），因其本质是"省流程不省建模"。备选扩展城市：赫尔辛基（CC BY 4.0 全家桶，流水线试车最快）→ 3DBAG 全国 → 首尔（LoD4 样本，许可待核）。</p>
+</section>
+
+<section id="license">
+  <h2>七、许可风险清单</h2>
+  <table>
+    <tr><th>风险</th><th>对象</th><th>结论/动作</th></tr>
+    <tr><td><span class="pill risk">一票否决</span> UGC 平台条款</td><td>Synty EULA</td><td>明确 Metaverse/UGC 平台需定制授权——仅限官方内置内容，玩家二创必须建在 CC0 上</td></tr>
+    <tr><td><span class="pill risk">一票否决</span> 禁再分发/收费</td><td>Google 3D Tiles（Blosm 引入时）、香港 MMS 点云、3D-BIT00</td><td>不进底座</td></tr>
+    <tr><td><span class="pill risk">强 copyleft</span></td><td>Netherlands3D（EUPL）、WorkAdventure（AGPL+Commons Clause）、hongkong-sandbox（AGPL）、Gorani/blender-driving-scenario-creator（GPL）</td><td>只参考架构/算法，不拷代码；GPL 插件离线内用输出物通常不传染（逐个再核）</td></tr>
+    <tr><td><span class="pill risk">许可缺失</span></td><td>barcelona-drive（无 LICENSE 文件，已核实 404）</td><td>只读不合码，仅算法参考</td></tr>
+    <tr><td><span class="pill risk">使用限制</span></td><td>QAL（禁源资产转卖）、Mixamo（royalty-free 嵌游戏可，禁单独分发动画，不对中国大陆账号开放）、MetaHuman（禁 AI 训练）、Sonniss GDC（禁音效文件再分发——玩家导出必须过滤）、ShareTextures（禁第三方站点再分发）</td><td>逐条规避；CC-BY 须署名链维护</td></tr>
+    <tr><td><span class="pill risk">商用许可</span></td><td>Vitruvio/PyPRT（需 CityEngine 商业许可）、VRoid（禁做人物生成器类工具）、Hunyuan3D（MAU&lt;100 万免费、排除 EU/UK/KR）、Sketchfab CC BY-NC（清华日晷）</td><td>避开或仅离线借用</td></tr>
+    <tr><td><span class="pill info">待核实</span></td><td>PDOK 条款编号、PLATEAU 測量法逐集注记、Amsterdam 街面 LiDAR 下载条款、Plateau-Blender-Importer 许可、BC 笔记 14 项待核（见 CSV"验证状态"列）</td><td>优先验证阶段逐个补 V2</td></tr>
+    <tr><td><span class="pill info">义务</span></td><td>署名类：3DBAG（BAG/AHN/TU Delft）、PLATEAU（出所+加工声明）、香港（来源注明+弥偿）、OSM/ODbL 衍生数据</td><td>游戏内"关于"页+署名墙统一处理</td></tr>
+  </table>
+  <p><b>核心原则：免费 ≠ 可下载 ≠ 可再分发 ≠ 允许玩家共建。</b>玩家共建与再分发场景下，资产体系只建在 CC0 上。</p>
+</section>
+
+<section id="boundary">
+  <h2>八、自主开发边界</h2>
+  <div class="card">
+    <p><b>没必要从零开发：</b>建筑体块与地理底座、程序化立面/屋顶/地块切分、世界描述数据层、行人寻路/人群、通用三维资产、资产轻量化与压缩、碰撞体、动画库、材质。</p>
+    <p><b>值得保留并继续投入：</b>Blender 离线管线与逐栋精修替换链路、Colyseus 500m 网格广播与距离分级、玩家共建规则与数据结构（核心产品价值）、PMTiles 瓦片源。</p>
+    <p><b>真正剩下的六个自研问题：</b></p>
+    <ol>
+      <li>OSM→游戏级道路网格（路口/斑马线/人行道带/车道线）——全球开源空白，2–4 周</li>
+      <li>调色板映射与美术统一管线——无现成实现，风格化核心，2–3 周</li>
+      <li>地域建筑模板（东亚商铺/骑楼/中国校园立面）——开源没有，需自建模板库</li>
+      <li>逐栋 delta 更新的渲染层——方案清晰需自实现，1–2 周</li>
+      <li>玩家共建的规则、审核与版本数据模型——产品核心，必须自持</li>
+      <li>50 人在线的实测调优——mmо-city 提供模式，验证靠自己</li>
+    </ol>
+    <p>逐环节决策表见 BUILD_VS_REUSE.md。</p>
+  </div>
+</section>
+
+<section id="next">
+  <h2>九、下一步建议</h2>
+  <div class="card">
+    <ol>
+      <li><b>先看 BUILD_VS_REUSE.md 与 PRIORITY_VALIDATION.md，再决定开发方向。</b></li>
+      <li>第 1 批验证（1 周，半天–2 天级）：3DBAG 悬挑版导入既有管线；PLATEAU GIS Converter→glTF→Blender（含測量法注记核对）；gltfpack/glTF Transform 轻量化链三个样本试跑。</li>
+      <li>第 2 批验证（2–3 周，关键路径）：PDOK 地形水面缝合；香港旺角单体化模型+行人路网；threejs-city 喂真实 OSM 路网；VRM+VRMA+许可校验链。</li>
+      <li>验证均在独立实验目录进行；不下载整城数据集，优先小样本；每项验证后回写 CSV 总表"验证状态"列（V3/V4）。</li>
+      <li>决策原则：许可一票否决项不进入 merge 决策；"待核实"项逐个补证后再采用。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="deliverables">
+  <h2>十、交付物索引</h2>
+  <table>
+    <tr><th>文件</th><th>内容</th></tr>
+    <tr><td>WorldSandbox_全流程开源资源调研.html</td><td>本报告</td></tr>
+    <tr><td>WorldSandbox_全流程资源总表.csv</td><td>174 项资源，24 字段（含许可依据、验证状态、推荐等级），可筛选排序</td></tr>
+    <tr><td>PRIORITY_VALIDATION.md</td><td>18 项优先验证清单（验证步骤/成功标准/失败替代/排期）</td></tr>
+    <tr><td>WORLD_PRODUCTION_REUSE_PLAN.md</td><td>十一环节生产线逐环节工具选型与输入输出</td></tr>
+    <tr><td>REGION_RESOURCE_PLAN.md</td><td>四地区建设方案（12 项逐地分析）+ 对比表 + 备选城市</td></tr>
+    <tr><td>BUILD_VS_REUSE.md</td><td>自主开发与复用决策表（28 个环节）</td></tr>
+    <tr><td>notes/</td><td>7 份方向调研笔记（A1/A2/BC/DG/EK/FH/IJL，含全部证据链接）</td></tr>
+  </table>
+  <p class="foot">调研方法：7 个方向并行真实互联网检索（GitHub/政府门户/许可文件/学术成果），英语/简繁中文/日语/荷兰语多语言搜索；许可逐项核查并区分"免费/可下载/可再分发/可共建"；证据等级 V0–V2 为主（V3/V4 待项目实测）。工作边界：未修改正式客户端与服务端，未覆盖上一轮调研文件（上轮 65 项资源总表保持原样，本轮 CSV 对上轮已收录项标注"上轮已收录，本轮补充核查"）。</p>
+</section>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{
+  "passed": [
+    "amsterdam_114_buildings_preserved",
+    "initial_boot_no_full_near_download",
+    "initial_boot_no_orig22_download",
+    "failed_tile_auto_retry",
+    "normal_hud_clean_no_debug_leak",
+    "f3_debug_tile_telemetry_and_bounds",
+    "localized_single_tile_rebuild",
+    "lru_evict_and_reload_bounded_memory",
+    "multi_round_region_switch_stable",
+    "hk_far_tiles",
+    "hk_landings",
+    "hk_sidewalk",
+    "hk_crossing",
+    "hk_steps",
+    "hk_pick_stable",
+    "hk_climb",
+    "hk_wall",
+    "hk_evicted",
+    "hk_no_errors"
+  ],
+  "failed": [],
+  "details": {
+    "nearChunksOnBoot": 0,
+    "orig22OnBoot": 0,
+    "rebuildStats": {
+      "totalRebuilds": 1,
+      "lastAffectedTiles": 1,
+      "lastAffectedTileIds": [
+        "ams_0_0"
+      ],
+      "lastRebuildMs": 0.3
+    },
+    "finalTileStats": {
+      "activeVisible": 22,
+      "queued": 0,
+      "fetching": 0,
+      "decoding": 0,
+      "readyCached": 5,
+      "disposedTotal": 56,
+      "failedTotal": 1,
+      "retriedTotal": 1,
+      "staleDiscardedTotal": 8,
+      "cacheHits": 13,
+      "cacheMisses": 122,
+      "cacheHitRate": 0.0962962962962963,
+      "estimatedMemoryBytes": 111144932,
+      "memoryBudgetBytes": 134217728,
+      "lodCounts": {
+        "high": 0,
+        "low": 13,
+        "whitebox": 9,
+        "hidden": 1
+      },
+      "lastLoadMs": 201.2,
+      "lastBuildMs": 0,
+      "avgLoadMs": 84.97,
+      "avgBuildMs": 12.03,
+      "rebuildCount": 2,
+      "lastRebuildTiles": 1,
+      "lastRebuildMs": 0.1,
+      "providerSummaries": {
+        "curated-nl-amsterdam": {
+          "visible": 13,
+          "cached": 0,
+          "fetching": 0,
+          "memoryBytes": 370656
+        },
+        "ahn-ams": {
+          "visible": 0,
+          "cached": 4,
+          "fetching": 0,
+          "memoryBytes": 33800
+        },
+        "curated-cn-hk-mongkok": {
+          "visible": 0,
+          "cached": 0,
+          "fetching": 0,
+          "memoryBytes": 5731056
+        },
+        "curated-cn-bj-tsinghua": {
+          "visible": 0,
+          "cached": 1,
+          "fetching": 0,
+          "memoryBytes": 38075088
+        },
+        "global-earth": {
+          "visible": 9,
+          "cached": 0,
+          "fetching": 0,
+          "memoryBytes": 66934332
+        }
+      }
+    },
+    "pageErrors": []
+  }
+}

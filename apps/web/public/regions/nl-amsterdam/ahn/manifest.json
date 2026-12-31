@@ -1,0 +1,42 @@
+{
+  "source": "https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=1.0.0&request=GetCoverage&coverage=dtm_05m&crs=EPSG:28992&bbox=120971.75,486971.75,121228.25,487228.25&width=513&height=513&format=GEOTIFF",
+  "sha256": "8bb543b914d9ea0a7a32b63a3e72f0eefaab19ecac7034bc7b17bcc0fc95fc01",
+  "credit": "PDOK / Rijkswaterstaat AHN DTM CC0",
+  "crs": 28992,
+  "vertical": "NAP",
+  "origin": [
+    121100,
+    487100
+  ],
+  "wgs84": [
+    [
+      4.889428960718003,
+      52.370731120835515
+    ],
+    [
+      4.890897271696307,
+      52.3707372846549
+    ],
+    [
+      4.889439045584825,
+      52.369832391704534
+    ]
+  ],
+  "valid": 103570,
+  "missing": 159599,
+  "rangeMM": [
+    -469,
+    2120
+  ],
+  "nodata": -32768,
+  "tiles": {
+    "1-0-0.bin": "bc86e758cb673ba56fed8dbe2e6b8e8bb1eda8b36caeb02d21c61b115f778870",
+    "1-1-0.bin": "306900226da1b31ebb29eee113c6f61d65db2a1748b50e7771c72855abb1c520",
+    "1-0-1.bin": "2f427c5fc0dbf187cc904ab6500d1af0e74e3b9687c7687246bf787e95d93508",
+    "1-1-1.bin": "e0889b35c439393007bebcc26ddd66b9e063b82cb1659d27577e08a66550d73d",
+    "4-0-0.bin": "f4fbe2b7785f90c1c37c38e2f10f046b11fe0fc0cc3f8a0ff8db7761088cfb3c",
+    "4-1-0.bin": "d438df56507ff6b0fa57e19604e1925f3e0fb17a829e85895db19f154632ad9a",
+    "4-0-1.bin": "e75ceeb74d332b0653316b71a6c7264993fd90090b6ce4421b0089dc02fe0d2f",
+    "4-1-1.bin": "d6569243ca5a474789ada33ffc6b55a55aa80254da638cbfb7dfb4db3c9a15dd"
+  }
+}

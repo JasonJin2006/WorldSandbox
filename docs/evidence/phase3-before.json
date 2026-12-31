@@ -1,0 +1,510 @@
+{
+  "label": "before-terrain",
+  "timestamp": "2026-12-30T18:15:22Z",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "viewport": "1440x850",
+  "browser": {
+    "channel": "msedge",
+    "headless": true,
+    "webgl": {
+      "vendor": "Google Inc. (AMD)",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    }
+  },
+  "boot": {
+    "firstVisibleMs": 1546.4,
+    "interactiveNetReadyMs": 1718.2,
+    "initialTotalBytes": 183351091,
+    "initialRegionDataBytes": 440645,
+    "initialRegionRequests": 15,
+    "regionFilesLoaded": [
+      {
+        "url": "/data/amsterdam-tiles/manifest.json",
+        "bytes": 59180
+      },
+      {
+        "url": "/regions/nl-amsterdam/surface.json",
+        "bytes": 196137
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_2_2.far.bin",
+        "bytes": 16848
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_2_1.far.bin",
+        "bytes": 21168
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_1_2.far.bin",
+        "bytes": 34560
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_1_1.far.bin",
+        "bytes": 18576
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_3_2.far.bin",
+        "bytes": 31392
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_2_0.far.bin",
+        "bytes": 14400
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_1_3.far.bin",
+        "bytes": 10800
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_1_0.far.bin",
+        "bytes": 10656
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_2_3.far.bin",
+        "bytes": 6048
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_3_1.far.bin",
+        "bytes": 13824
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_3_3.far.bin",
+        "bytes": 2592
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_0_0.far.bin",
+        "bytes": 3456
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_0_1.far.bin",
+        "bytes": 1008
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_1_2.near.bin",
+        "bytes": 695376
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_1_1.near.bin",
+        "bytes": 483072
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_2_2.near.bin",
+        "bytes": 299424
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_2_1.near.bin",
+        "bytes": 481056
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_1_0.near.bin",
+        "bytes": 321024
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_3_2.near.bin",
+        "bytes": 411984
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_1_3.near.bin",
+        "bytes": 349920
+      },
+      {
+        "url": "/data/amsterdam-tiles/tiles/ams_2_0.near.bin",
+        "bytes": 438432
+      }
+    ]
+  },
+  "views": {
+    "window": {
+      "samples": 36,
+      "p50Ms": 24.4,
+      "p95Ms": 85.1,
+      "p99Ms": 103.3,
+      "estFpsP50": 41,
+      "calls": 89,
+      "triangles": 574688,
+      "tiles": {
+        "activeVisible": 22,
+        "queued": 0,
+        "fetching": 0,
+        "decoding": 0,
+        "readyCached": 0,
+        "disposedTotal": 0,
+        "failedTotal": 0,
+        "retriedTotal": 0,
+        "staleDiscardedTotal": 9,
+        "cacheHits": 0,
+        "cacheMisses": 52,
+        "cacheHitRate": 0,
+        "estimatedMemoryBytes": 73361844,
+        "memoryBudgetBytes": 134217728,
+        "lodCounts": {
+          "high": 6,
+          "low": 7,
+          "whitebox": 9,
+          "hidden": 0
+        },
+        "lastLoadMs": 57.2,
+        "lastBuildMs": 5.6,
+        "avgLoadMs": 105.44,
+        "avgBuildMs": 16.81,
+        "rebuildCount": 0,
+        "lastRebuildTiles": 0,
+        "lastRebuildMs": 0,
+        "providerSummaries": {
+          "curated-nl-amsterdam": {
+            "visible": 13,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 6427512
+          },
+          "curated-cn-hk-mongkok": {
+            "visible": 0,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 0
+          },
+          "curated-cn-bj-tsinghua": {
+            "visible": 0,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 0
+          },
+          "global-earth": {
+            "visible": 9,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 66934332
+          }
+        }
+      },
+      "earthTiles": 9
+    },
+    "oblique": {
+      "samples": 36,
+      "p50Ms": 18.2,
+      "p95Ms": 48.6,
+      "p99Ms": 60.8,
+      "estFpsP50": 54.9,
+      "calls": 103,
+      "triangles": 658782,
+      "tiles": {
+        "activeVisible": 22,
+        "queued": 0,
+        "fetching": 0,
+        "decoding": 0,
+        "readyCached": 0,
+        "disposedTotal": 0,
+        "failedTotal": 0,
+        "retriedTotal": 0,
+        "staleDiscardedTotal": 9,
+        "cacheHits": 0,
+        "cacheMisses": 54,
+        "cacheHitRate": 0,
+        "estimatedMemoryBytes": 75135636,
+        "memoryBudgetBytes": 134217728,
+        "lodCounts": {
+          "high": 8,
+          "low": 5,
+          "whitebox": 9,
+          "hidden": 0
+        },
+        "lastLoadMs": 9.7,
+        "lastBuildMs": 2.8,
+        "avgLoadMs": 99.25,
+        "avgBuildMs": 15.93,
+        "rebuildCount": 0,
+        "lastRebuildTiles": 0,
+        "lastRebuildMs": 0,
+        "providerSummaries": {
+          "curated-nl-amsterdam": {
+            "visible": 13,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 8201304
+          },
+          "curated-cn-hk-mongkok": {
+            "visible": 0,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 0
+          },
+          "curated-cn-bj-tsinghua": {
+            "visible": 0,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 0
+          },
+          "global-earth": {
+            "visible": 9,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 66934332
+          }
+        }
+      },
+      "earthTiles": 9
+    },
+    "road": {
+      "samples": 36,
+      "p50Ms": 18.2,
+      "p95Ms": 24.4,
+      "p99Ms": 24.4,
+      "estFpsP50": 54.9,
+      "calls": 99,
+      "triangles": 580818,
+      "tiles": {
+        "activeVisible": 22,
+        "queued": 0,
+        "fetching": 0,
+        "decoding": 0,
+        "readyCached": 0,
+        "disposedTotal": 0,
+        "failedTotal": 0,
+        "retriedTotal": 0,
+        "staleDiscardedTotal": 9,
+        "cacheHits": 0,
+        "cacheMisses": 54,
+        "cacheHitRate": 0,
+        "estimatedMemoryBytes": 75135636,
+        "memoryBudgetBytes": 134217728,
+        "lodCounts": {
+          "high": 8,
+          "low": 5,
+          "whitebox": 9,
+          "hidden": 0
+        },
+        "lastLoadMs": 9.7,
+        "lastBuildMs": 2.8,
+        "avgLoadMs": 99.25,
+        "avgBuildMs": 15.93,
+        "rebuildCount": 0,
+        "lastRebuildTiles": 0,
+        "lastRebuildMs": 0,
+        "providerSummaries": {
+          "curated-nl-amsterdam": {
+            "visible": 13,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 8201304
+          },
+          "curated-cn-hk-mongkok": {
+            "visible": 0,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 0
+          },
+          "curated-cn-bj-tsinghua": {
+            "visible": 0,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 0
+          },
+          "global-earth": {
+            "visible": 9,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 66934332
+          }
+        }
+      },
+      "earthTiles": 9
+    },
+    "street": {
+      "samples": 36,
+      "p50Ms": 18.2,
+      "p95Ms": 24.3,
+      "p99Ms": 24.4,
+      "estFpsP50": 54.9,
+      "calls": 149,
+      "triangles": 653731,
+      "tiles": {
+        "activeVisible": 22,
+        "queued": 0,
+        "fetching": 0,
+        "decoding": 0,
+        "readyCached": 0,
+        "disposedTotal": 0,
+        "failedTotal": 0,
+        "retriedTotal": 0,
+        "staleDiscardedTotal": 9,
+        "cacheHits": 0,
+        "cacheMisses": 54,
+        "cacheHitRate": 0,
+        "estimatedMemoryBytes": 75135636,
+        "memoryBudgetBytes": 134217728,
+        "lodCounts": {
+          "high": 8,
+          "low": 5,
+          "whitebox": 9,
+          "hidden": 0
+        },
+        "lastLoadMs": 9.7,
+        "lastBuildMs": 2.8,
+        "avgLoadMs": 99.25,
+        "avgBuildMs": 15.93,
+        "rebuildCount": 0,
+        "lastRebuildTiles": 0,
+        "lastRebuildMs": 0,
+        "providerSummaries": {
+          "curated-nl-amsterdam": {
+            "visible": 13,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 8201304
+          },
+          "curated-cn-hk-mongkok": {
+            "visible": 0,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 0
+          },
+          "curated-cn-bj-tsinghua": {
+            "visible": 0,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 0
+          },
+          "global-earth": {
+            "visible": 9,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 66934332
+          }
+        }
+      },
+      "earthTiles": 9
+    },
+    "canal": {
+      "samples": 36,
+      "p50Ms": 18.4,
+      "p95Ms": 48.6,
+      "p99Ms": 91.1,
+      "estFpsP50": 54.3,
+      "calls": 125,
+      "triangles": 567564,
+      "tiles": {
+        "activeVisible": 22,
+        "queued": 0,
+        "fetching": 0,
+        "decoding": 0,
+        "readyCached": 0,
+        "disposedTotal": 0,
+        "failedTotal": 0,
+        "retriedTotal": 0,
+        "staleDiscardedTotal": 9,
+        "cacheHits": 0,
+        "cacheMisses": 54,
+        "cacheHitRate": 0,
+        "estimatedMemoryBytes": 75135636,
+        "memoryBudgetBytes": 134217728,
+        "lodCounts": {
+          "high": 4,
+          "low": 9,
+          "whitebox": 9,
+          "hidden": 0
+        },
+        "lastLoadMs": 9.7,
+        "lastBuildMs": 2.8,
+        "avgLoadMs": 99.25,
+        "avgBuildMs": 15.93,
+        "rebuildCount": 0,
+        "lastRebuildTiles": 0,
+        "lastRebuildMs": 0,
+        "providerSummaries": {
+          "curated-nl-amsterdam": {
+            "visible": 13,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 8201304
+          },
+          "curated-cn-hk-mongkok": {
+            "visible": 0,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 0
+          },
+          "curated-cn-bj-tsinghua": {
+            "visible": 0,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 0
+          },
+          "global-earth": {
+            "visible": 9,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 66934332
+          }
+        }
+      },
+      "earthTiles": 9
+    },
+    "aerial": {
+      "samples": 36,
+      "p50Ms": 18.2,
+      "p95Ms": 24.4,
+      "p99Ms": 24.4,
+      "estFpsP50": 54.9,
+      "calls": 57,
+      "triangles": 468198,
+      "tiles": {
+        "activeVisible": 22,
+        "queued": 0,
+        "fetching": 0,
+        "decoding": 0,
+        "readyCached": 0,
+        "disposedTotal": 0,
+        "failedTotal": 0,
+        "retriedTotal": 0,
+        "staleDiscardedTotal": 9,
+        "cacheHits": 0,
+        "cacheMisses": 54,
+        "cacheHitRate": 0,
+        "estimatedMemoryBytes": 75135636,
+        "memoryBudgetBytes": 134217728,
+        "lodCounts": {
+          "high": 0,
+          "low": 13,
+          "whitebox": 9,
+          "hidden": 0
+        },
+        "lastLoadMs": 9.7,
+        "lastBuildMs": 2.8,
+        "avgLoadMs": 99.25,
+        "avgBuildMs": 15.93,
+        "rebuildCount": 0,
+        "lastRebuildTiles": 0,
+        "lastRebuildMs": 0,
+        "providerSummaries": {
+          "curated-nl-amsterdam": {
+            "visible": 13,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 8201304
+          },
+          "curated-cn-hk-mongkok": {
+            "visible": 0,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 0
+          },
+          "curated-cn-bj-tsinghua": {
+            "visible": 0,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 0
+          },
+          "global-earth": {
+            "visible": 9,
+            "cached": 0,
+            "fetching": 0,
+            "memoryBytes": 66934332
+          }
+        }
+      },
+      "earthTiles": 9
+    }
+  },
+  "extended": {},
+  "errors": []
+}

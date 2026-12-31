@@ -1,0 +1,1045 @@
+{
+  "pack": "nl-121100-487100",
+  "pipeline_version": "1.0.0",
+  "blender_version": "5.2.2 LTS",
+  "mode": "refine",
+  "seed": 42,
+  "input_sha256": "3fd07982da879634793a86c158f22f750293fd11ebcf3509aa546d5a99496263",
+  "building_count": 114,
+  "total_orig_tris": 19899,
+  "total_out_tris": 85011,
+  "total_verts": 255033,
+  "files": {
+    "pos": "processed_pos.bin",
+    "col": "processed_col.bin",
+    "sem": "processed_sem.bin"
+  },
+  "buildings": [
+    {
+      "id": "NL.IMBAG.Pand.0363100012165111",
+      "status": "refined",
+      "vert_offset": 0,
+      "vert_count": 3678,
+      "wall": "#dfd0b8",
+      "roof": "#945e4b",
+      "glb": "near/NL.IMBAG.Pand.0363100012165111.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012165112",
+      "status": "refined",
+      "vert_offset": 3678,
+      "vert_count": 3288,
+      "wall": "#e6d4b8",
+      "roof": "#8d5948",
+      "glb": "near/NL.IMBAG.Pand.0363100012165112.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012165113",
+      "status": "refined",
+      "vert_offset": 6966,
+      "vert_count": 2604,
+      "wall": "#b76e5a",
+      "roof": "#556474",
+      "glb": "near/NL.IMBAG.Pand.0363100012165113.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012165114",
+      "status": "refined",
+      "vert_offset": 9570,
+      "vert_count": 1290,
+      "wall": "#bd725d",
+      "roof": "#935d4b",
+      "glb": "near/NL.IMBAG.Pand.0363100012165114.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012165115",
+      "status": "refined",
+      "vert_offset": 10860,
+      "vert_count": 10308,
+      "wall": "#b46d59",
+      "roof": "#4e5c6b",
+      "glb": "near/NL.IMBAG.Pand.0363100012165115.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012165116",
+      "status": "refined",
+      "vert_offset": 21168,
+      "vert_count": 2382,
+      "wall": "#957164",
+      "roof": "#aa573f",
+      "glb": "near/NL.IMBAG.Pand.0363100012165116.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012165117",
+      "status": "refined",
+      "vert_offset": 23550,
+      "vert_count": 888,
+      "wall": "#d39b77",
+      "roof": "#8c5947",
+      "glb": "near/NL.IMBAG.Pand.0363100012165117.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167513",
+      "status": "refined",
+      "vert_offset": 24438,
+      "vert_count": 1074,
+      "wall": "#d08268",
+      "roof": "#6d757c",
+      "glb": "near/NL.IMBAG.Pand.0363100012167513.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167514",
+      "status": "refined",
+      "vert_offset": 25512,
+      "vert_count": 1242,
+      "wall": "#d5b696",
+      "roof": "#616672",
+      "glb": "near/NL.IMBAG.Pand.0363100012167514.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167619",
+      "status": "refined",
+      "vert_offset": 26754,
+      "vert_count": 918,
+      "wall": "#f2e2c7",
+      "roof": "#505f6e",
+      "glb": "near/NL.IMBAG.Pand.0363100012167619.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167620",
+      "status": "refined",
+      "vert_offset": 27672,
+      "vert_count": 1368,
+      "wall": "#d8b898",
+      "roof": "#905c4a",
+      "glb": "near/NL.IMBAG.Pand.0363100012167620.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167621",
+      "status": "refined",
+      "vert_offset": 29040,
+      "vert_count": 732,
+      "wall": "#c27961",
+      "roof": "#9e5041",
+      "glb": "near/NL.IMBAG.Pand.0363100012167621.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167622",
+      "status": "refined",
+      "vert_offset": 29772,
+      "vert_count": 1986,
+      "wall": "#d79e7a",
+      "roof": "#6a7179",
+      "glb": "near/NL.IMBAG.Pand.0363100012167622.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167623",
+      "status": "refined",
+      "vert_offset": 31758,
+      "vert_count": 936,
+      "wall": "#e3d1b5",
+      "roof": "#9d5041",
+      "glb": "near/NL.IMBAG.Pand.0363100012167623.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012167625",
+      "status": "refined",
+      "vert_offset": 32694,
+      "vert_count": 474,
+      "wall": "#8e6c5f",
+      "roof": "#697077",
+      "glb": "near/NL.IMBAG.Pand.0363100012167625.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012168142",
+      "status": "refined",
+      "vert_offset": 33168,
+      "vert_count": 312,
+      "wall": "#b26b58",
+      "roof": "#b85f44",
+      "glb": "near/NL.IMBAG.Pand.0363100012168142.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012168143",
+      "status": "refined",
+      "vert_offset": 33480,
+      "vert_count": 4182,
+      "wall": "#ca9982",
+      "roof": "#8f5b49",
+      "glb": "near/NL.IMBAG.Pand.0363100012168143.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012168198",
+      "status": "refined",
+      "vert_offset": 37662,
+      "vert_count": 19527,
+      "wall": "#e9d6ba",
+      "roof": "#546474",
+      "glb": "near/NL.IMBAG.Pand.0363100012168198.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012168286",
+      "status": "refined",
+      "vert_offset": 57189,
+      "vert_count": 300,
+      "wall": "#c2937d",
+      "roof": "#4d5b6a",
+      "glb": "near/NL.IMBAG.Pand.0363100012168286.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012168352",
+      "status": "refined",
+      "vert_offset": 57489,
+      "vert_count": 2370,
+      "wall": "#b76f5a",
+      "roof": "#905c4a",
+      "glb": "near/NL.IMBAG.Pand.0363100012168352.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012168413",
+      "status": "refined",
+      "vert_offset": 59859,
+      "vert_count": 10452,
+      "wall": "#e9d7ba",
+      "roof": "#5c616d",
+      "glb": "near/NL.IMBAG.Pand.0363100012168413.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012170875",
+      "status": "refined",
+      "vert_offset": 70311,
+      "vert_count": 1380,
+      "wall": "#bf907a",
+      "roof": "#954c3d",
+      "glb": "near/NL.IMBAG.Pand.0363100012170875.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012170876",
+      "status": "refined",
+      "vert_offset": 71691,
+      "vert_count": 660,
+      "wall": "#9b7668",
+      "roof": "#4e5c6b",
+      "glb": "near/NL.IMBAG.Pand.0363100012170876.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171287",
+      "status": "refined",
+      "vert_offset": 72351,
+      "vert_count": 690,
+      "wall": "#decdb1",
+      "roof": "#a35343",
+      "glb": "near/NL.IMBAG.Pand.0363100012171287.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171288",
+      "status": "refined",
+      "vert_offset": 73041,
+      "vert_count": 1254,
+      "wall": "#eddbbd",
+      "roof": "#4f5e6d",
+      "glb": "near/NL.IMBAG.Pand.0363100012171288.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171291",
+      "status": "refined",
+      "vert_offset": 74295,
+      "vert_count": 840,
+      "wall": "#e8d5b9",
+      "roof": "#5b606c",
+      "glb": "near/NL.IMBAG.Pand.0363100012171291.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171292",
+      "status": "refined",
+      "vert_offset": 75135,
+      "vert_count": 618,
+      "wall": "#b8ab9c",
+      "roof": "#6f777f",
+      "glb": "near/NL.IMBAG.Pand.0363100012171292.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171293",
+      "status": "refined",
+      "vert_offset": 75753,
+      "vert_count": 2154,
+      "wall": "#d9b998",
+      "roof": "#6f767e",
+      "glb": "near/NL.IMBAG.Pand.0363100012171293.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171294",
+      "status": "refined",
+      "vert_offset": 77907,
+      "vert_count": 4842,
+      "wall": "#c27560",
+      "roof": "#717981",
+      "glb": "near/NL.IMBAG.Pand.0363100012171294.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171295",
+      "status": "refined",
+      "vert_offset": 82749,
+      "vert_count": 1440,
+      "wall": "#b4a798",
+      "roof": "#905c49",
+      "glb": "near/NL.IMBAG.Pand.0363100012171295.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171296",
+      "status": "refined",
+      "vert_offset": 84189,
+      "vert_count": 678,
+      "wall": "#bd725d",
+      "roof": "#646976",
+      "glb": "near/NL.IMBAG.Pand.0363100012171296.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171298",
+      "status": "refined",
+      "vert_offset": 84867,
+      "vert_count": 1050,
+      "wall": "#bb715c",
+      "roof": "#636875",
+      "glb": "near/NL.IMBAG.Pand.0363100012171298.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171301",
+      "status": "refined",
+      "vert_offset": 85917,
+      "vert_count": 1872,
+      "wall": "#b56d59",
+      "roof": "#616673",
+      "glb": "near/NL.IMBAG.Pand.0363100012171301.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012171369",
+      "status": "refined",
+      "vert_offset": 87789,
+      "vert_count": 4680,
+      "wall": "#916e61",
+      "roof": "#556575",
+      "glb": "near/NL.IMBAG.Pand.0363100012171369.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012172041",
+      "status": "refined",
+      "vert_offset": 92469,
+      "vert_count": 10944,
+      "wall": "#e7c4a2",
+      "roof": "#954c3d",
+      "glb": "near/NL.IMBAG.Pand.0363100012172041.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012172050",
+      "status": "refined",
+      "vert_offset": 103413,
+      "vert_count": 906,
+      "wall": "#b9705b",
+      "roof": "#994e3f",
+      "glb": "near/NL.IMBAG.Pand.0363100012172050.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012172051",
+      "status": "refined",
+      "vert_offset": 104319,
+      "vert_count": 810,
+      "wall": "#c77c63",
+      "roof": "#8d5a48",
+      "glb": "near/NL.IMBAG.Pand.0363100012172051.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175514",
+      "status": "refined",
+      "vert_offset": 105129,
+      "vert_count": 1242,
+      "wall": "#e7c4a2",
+      "roof": "#9c4f40",
+      "glb": "near/NL.IMBAG.Pand.0363100012175514.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175516",
+      "status": "refined",
+      "vert_offset": 106371,
+      "vert_count": 972,
+      "wall": "#ce8167",
+      "roof": "#536372",
+      "glb": "near/NL.IMBAG.Pand.0363100012175516.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175517",
+      "status": "refined",
+      "vert_offset": 107343,
+      "vert_count": 504,
+      "wall": "#e5c3a0",
+      "roof": "#865544",
+      "glb": "near/NL.IMBAG.Pand.0363100012175517.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175587",
+      "status": "refined",
+      "vert_offset": 107847,
+      "vert_count": 1596,
+      "wall": "#b66d5a",
+      "roof": "#9a4e3f",
+      "glb": "near/NL.IMBAG.Pand.0363100012175587.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175588",
+      "status": "refined",
+      "vert_offset": 109443,
+      "vert_count": 738,
+      "wall": "#d4856a",
+      "roof": "#656a77",
+      "glb": "near/NL.IMBAG.Pand.0363100012175588.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175589",
+      "status": "refined",
+      "vert_offset": 110181,
+      "vert_count": 1758,
+      "wall": "#c0917b",
+      "roof": "#b25b42",
+      "glb": "near/NL.IMBAG.Pand.0363100012175589.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175592",
+      "status": "refined",
+      "vert_offset": 111939,
+      "vert_count": 1668,
+      "wall": "#d9b998",
+      "roof": "#606672",
+      "glb": "near/NL.IMBAG.Pand.0363100012175592.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175593",
+      "status": "refined",
+      "vert_offset": 113607,
+      "vert_count": 2568,
+      "wall": "#cf8268",
+      "roof": "#8d5a48",
+      "glb": "near/NL.IMBAG.Pand.0363100012175593.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175594",
+      "status": "refined",
+      "vert_offset": 116175,
+      "vert_count": 1068,
+      "wall": "#e1c09e",
+      "roof": "#9e5041",
+      "glb": "near/NL.IMBAG.Pand.0363100012175594.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175601",
+      "status": "refined",
+      "vert_offset": 117243,
+      "vert_count": 2622,
+      "wall": "#b46d59",
+      "roof": "#905c49",
+      "glb": "near/NL.IMBAG.Pand.0363100012175601.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175605",
+      "status": "refined",
+      "vert_offset": 119865,
+      "vert_count": 492,
+      "wall": "#967265",
+      "roof": "#516070",
+      "glb": "near/NL.IMBAG.Pand.0363100012175605.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175606",
+      "status": "refined",
+      "vert_offset": 120357,
+      "vert_count": 1854,
+      "wall": "#d5856b",
+      "roof": "#8e5a48",
+      "glb": "near/NL.IMBAG.Pand.0363100012175606.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175633",
+      "status": "refined",
+      "vert_offset": 122211,
+      "vert_count": 3240,
+      "wall": "#e9dac0",
+      "roof": "#6f777f",
+      "glb": "near/NL.IMBAG.Pand.0363100012175633.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175634",
+      "status": "refined",
+      "vert_offset": 125451,
+      "vert_count": 1638,
+      "wall": "#c79780",
+      "roof": "#855544",
+      "glb": "near/NL.IMBAG.Pand.0363100012175634.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175635",
+      "status": "refined",
+      "vert_offset": 127089,
+      "vert_count": 1710,
+      "wall": "#e5d6bd",
+      "roof": "#944b3d",
+      "glb": "near/NL.IMBAG.Pand.0363100012175635.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175636",
+      "status": "refined",
+      "vert_offset": 128799,
+      "vert_count": 1098,
+      "wall": "#c79680",
+      "roof": "#935e4b",
+      "glb": "near/NL.IMBAG.Pand.0363100012175636.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175642",
+      "status": "refined",
+      "vert_offset": 129897,
+      "vert_count": 336,
+      "wall": "#d08268",
+      "roof": "#ab5840",
+      "glb": "near/NL.IMBAG.Pand.0363100012175642.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175643",
+      "status": "refined",
+      "vert_offset": 130233,
+      "vert_count": 984,
+      "wall": "#e9c6a3",
+      "roof": "#865644",
+      "glb": "near/NL.IMBAG.Pand.0363100012175643.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175671",
+      "status": "refined",
+      "vert_offset": 131217,
+      "vert_count": 4080,
+      "wall": "#c97e65",
+      "roof": "#707880",
+      "glb": "near/NL.IMBAG.Pand.0363100012175671.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175672",
+      "status": "refined",
+      "vert_offset": 135297,
+      "vert_count": 456,
+      "wall": "#b76e5a",
+      "roof": "#646a77",
+      "glb": "near/NL.IMBAG.Pand.0363100012175672.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175673",
+      "status": "refined",
+      "vert_offset": 135753,
+      "vert_count": 348,
+      "wall": "#e2d3ba",
+      "roof": "#636875",
+      "glb": "near/NL.IMBAG.Pand.0363100012175673.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175674",
+      "status": "refined",
+      "vert_offset": 136101,
+      "vert_count": 834,
+      "wall": "#e5c3a0",
+      "roof": "#905c49",
+      "glb": "near/NL.IMBAG.Pand.0363100012175674.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175675",
+      "status": "refined",
+      "vert_offset": 136935,
+      "vert_count": 1644,
+      "wall": "#ecd9bc",
+      "roof": "#526171",
+      "glb": "near/NL.IMBAG.Pand.0363100012175675.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175677",
+      "status": "refined",
+      "vert_offset": 138579,
+      "vert_count": 408,
+      "wall": "#a09182",
+      "roof": "#656b78",
+      "glb": "near/NL.IMBAG.Pand.0363100012175677.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175678",
+      "status": "refined",
+      "vert_offset": 138987,
+      "vert_count": 804,
+      "wall": "#e3d1b5",
+      "roof": "#aa573f",
+      "glb": "near/NL.IMBAG.Pand.0363100012175678.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175679",
+      "status": "refined",
+      "vert_offset": 139791,
+      "vert_count": 1152,
+      "wall": "#ebd9bc",
+      "roof": "#b05b41",
+      "glb": "near/NL.IMBAG.Pand.0363100012175679.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175680",
+      "status": "refined",
+      "vert_offset": 140943,
+      "vert_count": 1302,
+      "wall": "#e8d8bf",
+      "roof": "#5c616d",
+      "glb": "near/NL.IMBAG.Pand.0363100012175680.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175681",
+      "status": "refined",
+      "vert_offset": 142245,
+      "vert_count": 780,
+      "wall": "#c0917b",
+      "roof": "#855544",
+      "glb": "near/NL.IMBAG.Pand.0363100012175681.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175682",
+      "status": "refined",
+      "vert_offset": 143025,
+      "vert_count": 921,
+      "wall": "#c37560",
+      "roof": "#9c4f40",
+      "glb": "near/NL.IMBAG.Pand.0363100012175682.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175683",
+      "status": "refined",
+      "vert_offset": 143946,
+      "vert_count": 1038,
+      "wall": "#b36c58",
+      "roof": "#bc6146",
+      "glb": "near/NL.IMBAG.Pand.0363100012175683.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175684",
+      "status": "refined",
+      "vert_offset": 144984,
+      "vert_count": 726,
+      "wall": "#b9ac9c",
+      "roof": "#8d5a48",
+      "glb": "near/NL.IMBAG.Pand.0363100012175684.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175685",
+      "status": "refined",
+      "vert_offset": 145710,
+      "vert_count": 1440,
+      "wall": "#dfd0b8",
+      "roof": "#8d5a48",
+      "glb": "near/NL.IMBAG.Pand.0363100012175685.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175686",
+      "status": "refined",
+      "vert_offset": 147150,
+      "vert_count": 1164,
+      "wall": "#987467",
+      "roof": "#9d5040",
+      "glb": "near/NL.IMBAG.Pand.0363100012175686.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175687",
+      "status": "refined",
+      "vert_offset": 148314,
+      "vert_count": 1164,
+      "wall": "#c57b62",
+      "roof": "#875645",
+      "glb": "near/NL.IMBAG.Pand.0363100012175687.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175688",
+      "status": "refined",
+      "vert_offset": 149478,
+      "vert_count": 5718,
+      "wall": "#cb9a82",
+      "roof": "#686f76",
+      "glb": "near/NL.IMBAG.Pand.0363100012175688.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175716",
+      "status": "refined",
+      "vert_offset": 155196,
+      "vert_count": 3708,
+      "wall": "#c2937c",
+      "roof": "#546373",
+      "glb": "near/NL.IMBAG.Pand.0363100012175716.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175748",
+      "status": "refined",
+      "vert_offset": 158904,
+      "vert_count": 2076,
+      "wall": "#b86f5b",
+      "roof": "#895746",
+      "glb": "near/NL.IMBAG.Pand.0363100012175748.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175749",
+      "status": "refined",
+      "vert_offset": 160980,
+      "vert_count": 1890,
+      "wall": "#d5b595",
+      "roof": "#875645",
+      "glb": "near/NL.IMBAG.Pand.0363100012175749.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175750",
+      "status": "refined",
+      "vert_offset": 162870,
+      "vert_count": 2802,
+      "wall": "#dac9ae",
+      "roof": "#4d5c6b",
+      "glb": "near/NL.IMBAG.Pand.0363100012175750.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175751",
+      "status": "refined",
+      "vert_offset": 165672,
+      "vert_count": 840,
+      "wall": "#dfcdb2",
+      "roof": "#9d5040",
+      "glb": "near/NL.IMBAG.Pand.0363100012175751.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175752",
+      "status": "refined",
+      "vert_offset": 166512,
+      "vert_count": 1434,
+      "wall": "#c47b62",
+      "roof": "#4e5c6b",
+      "glb": "near/NL.IMBAG.Pand.0363100012175752.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175753",
+      "status": "refined",
+      "vert_offset": 167946,
+      "vert_count": 1164,
+      "wall": "#dda27d",
+      "roof": "#51606f",
+      "glb": "near/NL.IMBAG.Pand.0363100012175753.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175754",
+      "status": "refined",
+      "vert_offset": 169110,
+      "vert_count": 8196,
+      "wall": "#d49c78",
+      "roof": "#a25242",
+      "glb": "near/NL.IMBAG.Pand.0363100012175754.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175755",
+      "status": "refined",
+      "vert_offset": 177306,
+      "vert_count": 1734,
+      "wall": "#d3bfa2",
+      "roof": "#636875",
+      "glb": "near/NL.IMBAG.Pand.0363100012175755.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175756",
+      "status": "refined",
+      "vert_offset": 179040,
+      "vert_count": 6018,
+      "wall": "#bb705c",
+      "roof": "#a45343",
+      "glb": "near/NL.IMBAG.Pand.0363100012175756.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175758",
+      "status": "refined",
+      "vert_offset": 185058,
+      "vert_count": 1038,
+      "wall": "#c1745f",
+      "roof": "#8f5b49",
+      "glb": "near/NL.IMBAG.Pand.0363100012175758.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175759",
+      "status": "refined",
+      "vert_offset": 186096,
+      "vert_count": 1452,
+      "wall": "#d9a07b",
+      "roof": "#6a7179",
+      "glb": "near/NL.IMBAG.Pand.0363100012175759.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175760",
+      "status": "refined",
+      "vert_offset": 187548,
+      "vert_count": 8082,
+      "wall": "#f1e1c7",
+      "roof": "#6d757c",
+      "glb": "near/NL.IMBAG.Pand.0363100012175760.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175761",
+      "status": "refined",
+      "vert_offset": 195630,
+      "vert_count": 1674,
+      "wall": "#bb715c",
+      "roof": "#9c4f40",
+      "glb": "near/NL.IMBAG.Pand.0363100012175761.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175762",
+      "status": "refined",
+      "vert_offset": 197304,
+      "vert_count": 564,
+      "wall": "#cb9a82",
+      "roof": "#b35c43",
+      "glb": "near/NL.IMBAG.Pand.0363100012175762.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175763",
+      "status": "refined",
+      "vert_offset": 197868,
+      "vert_count": 438,
+      "wall": "#e0bf9d",
+      "roof": "#8e5a48",
+      "glb": "near/NL.IMBAG.Pand.0363100012175763.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175764",
+      "status": "refined",
+      "vert_offset": 198306,
+      "vert_count": 972,
+      "wall": "#dbc9ae",
+      "roof": "#5d626e",
+      "glb": "near/NL.IMBAG.Pand.0363100012175764.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175765",
+      "status": "refined",
+      "vert_offset": 199278,
+      "vert_count": 828,
+      "wall": "#ddcbb0",
+      "roof": "#875645",
+      "glb": "near/NL.IMBAG.Pand.0363100012175765.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175887",
+      "status": "refined",
+      "vert_offset": 200106,
+      "vert_count": 1524,
+      "wall": "#f3e3c8",
+      "roof": "#9b4f3f",
+      "glb": "near/NL.IMBAG.Pand.0363100012175887.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175888",
+      "status": "refined",
+      "vert_offset": 201630,
+      "vert_count": 942,
+      "wall": "#e7d5b8",
+      "roof": "#556575",
+      "glb": "near/NL.IMBAG.Pand.0363100012175888.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175889",
+      "status": "refined",
+      "vert_offset": 202572,
+      "vert_count": 810,
+      "wall": "#c87d64",
+      "roof": "#9a4e3f",
+      "glb": "near/NL.IMBAG.Pand.0363100012175889.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175955",
+      "status": "refined",
+      "vert_offset": 203382,
+      "vert_count": 966,
+      "wall": "#cd9b83",
+      "roof": "#556574",
+      "glb": "near/NL.IMBAG.Pand.0363100012175955.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175956",
+      "status": "refined",
+      "vert_offset": 204348,
+      "vert_count": 1260,
+      "wall": "#be735e",
+      "roof": "#717980",
+      "glb": "near/NL.IMBAG.Pand.0363100012175956.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012175959",
+      "status": "refined",
+      "vert_offset": 205608,
+      "vert_count": 2358,
+      "wall": "#947164",
+      "roof": "#556575",
+      "glb": "near/NL.IMBAG.Pand.0363100012175959.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012176329",
+      "status": "refined",
+      "vert_offset": 207966,
+      "vert_count": 654,
+      "wall": "#bf907a",
+      "roof": "#526170",
+      "glb": "near/NL.IMBAG.Pand.0363100012176329.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012176767",
+      "status": "refined",
+      "vert_offset": 208620,
+      "vert_count": 6624,
+      "wall": "#e9d7ba",
+      "roof": "#6b737a",
+      "glb": "near/NL.IMBAG.Pand.0363100012176767.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012177106",
+      "status": "refined",
+      "vert_offset": 215244,
+      "vert_count": 966,
+      "wall": "#c0745f",
+      "roof": "#8f5b49",
+      "glb": "near/NL.IMBAG.Pand.0363100012177106.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012177166",
+      "status": "refined",
+      "vert_offset": 216210,
+      "vert_count": 2340,
+      "wall": "#e8c5a3",
+      "roof": "#bc6146",
+      "glb": "near/NL.IMBAG.Pand.0363100012177166.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012177178",
+      "status": "refined",
+      "vert_offset": 218550,
+      "vert_count": 8121,
+      "wall": "#cd9b83",
+      "roof": "#676f76",
+      "glb": "near/NL.IMBAG.Pand.0363100012177178.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012177182",
+      "status": "refined",
+      "vert_offset": 226671,
+      "vert_count": 1308,
+      "wall": "#e5d3b7",
+      "roof": "#a05141",
+      "glb": "near/NL.IMBAG.Pand.0363100012177182.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012177467",
+      "status": "refined",
+      "vert_offset": 227979,
+      "vert_count": 1842,
+      "wall": "#e3c19f",
+      "roof": "#626774",
+      "glb": "near/NL.IMBAG.Pand.0363100012177467.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012177629",
+      "status": "refined",
+      "vert_offset": 229821,
+      "vert_count": 1350,
+      "wall": "#e8c5a3",
+      "roof": "#70777f",
+      "glb": "near/NL.IMBAG.Pand.0363100012177629.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012241677",
+      "status": "refined",
+      "vert_offset": 231171,
+      "vert_count": 2250,
+      "wall": "#c1927c",
+      "roof": "#855544",
+      "glb": "near/NL.IMBAG.Pand.0363100012241677.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012243264",
+      "status": "refined",
+      "vert_offset": 233421,
+      "vert_count": 2880,
+      "wall": "#c0745f",
+      "roof": "#636875",
+      "glb": "near/NL.IMBAG.Pand.0363100012243264.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012243495",
+      "status": "refined",
+      "vert_offset": 236301,
+      "vert_count": 9456,
+      "wall": "#b8ab9b",
+      "roof": "#707880",
+      "glb": "near/NL.IMBAG.Pand.0363100012243495.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012253831",
+      "status": "refined",
+      "vert_offset": 245757,
+      "vert_count": 2148,
+      "wall": "#8d6b5f",
+      "roof": "#ab5840",
+      "glb": "near/NL.IMBAG.Pand.0363100012253831.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012253859",
+      "status": "refined",
+      "vert_offset": 247905,
+      "vert_count": 606,
+      "wall": "#decdb1",
+      "roof": "#50606f",
+      "glb": "near/NL.IMBAG.Pand.0363100012253859.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012253942",
+      "status": "refined",
+      "vert_offset": 248511,
+      "vert_count": 612,
+      "wall": "#b96f5b",
+      "roof": "#656b78",
+      "glb": "near/NL.IMBAG.Pand.0363100012253942.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012253943",
+      "status": "refined",
+      "vert_offset": 249123,
+      "vert_count": 2274,
+      "wall": "#e2c09e",
+      "roof": "#546473",
+      "glb": "near/NL.IMBAG.Pand.0363100012253943.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012253944",
+      "status": "refined",
+      "vert_offset": 251397,
+      "vert_count": 864,
+      "wall": "#d69d79",
+      "roof": "#686f76",
+      "glb": "near/NL.IMBAG.Pand.0363100012253944.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012253949",
+      "status": "refined",
+      "vert_offset": 252261,
+      "vert_count": 984,
+      "wall": "#eedfc5",
+      "roof": "#505f6e",
+      "glb": "near/NL.IMBAG.Pand.0363100012253949.glb"
+    },
+    {
+      "id": "NL.IMBAG.Pand.0363100012571956",
+      "status": "refined",
+      "vert_offset": 253245,
+      "vert_count": 1788,
+      "wall": "#e1d2b9",
+      "roof": "#905c49",
+      "glb": "near/NL.IMBAG.Pand.0363100012571956.glb"
+    }
+  ]
+}

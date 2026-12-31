@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorldSandbox · 界面设计实验场</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="lab.css">
+<header><div class="logo">World<b>Sandbox</b></div><span>设计实验场</span><i></i>
+<span id="storage"></span><button id="load">导入</button><input id="file" type="file" accept=".json" hidden>
+<button id="export">导出选择 ↗</button></header>
+<div class="layout">
+<aside><div id="progress"></div><nav id="catalog"></nav></aside>
+<main>
+<div class="heading"><h1 id="title"></h1><i></i><div id="scenes"></div><button id="expand" title="全屏预览 · F" aria-label="全屏预览"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+<div id="stage"><iframe title="交互式界面预览"></iframe></div>
+<div id="commands"></div>
+<div id="description"></div>
+<div id="decision" hidden><input id="note" maxlength="240" placeholder="记下想保留或修改的细节…" aria-label="本项备注"><button id="clear">撤销选择</button><button id="choose">采用此方案</button><button id="next">下一项 →</button></div>
+</main></div>
+<output id="toast" role="status"></output>
+<script src="baseline.js"></script><script src="variants.js"></script><script src="lab.js"></script></html>

@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#171b24" />
+    <link rel="icon" href="data:," />
+    <title>WorldSandbox · 真实地理多人沙盘世界</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-mode="title">
+    <canvas id="app"></canvas>
+    <div id="labels" class="labels-layer"></div>
+
+    <!-- Title screen -->
+    <section id="titleScreen" aria-label="WorldSandbox 主界面">
+      <h1 class="title-brand">World<b>Sandbox</b></h1>
+      <nav class="title-nav" aria-label="主菜单">
+        <button id="btnEnterWorld"><span id="enterWorldText">进入世界</span></button>
+        <button id="titleLoginBtn">角色</button>
+        <button id="titleSettingsBtn">设置</button>
+        <button id="titleAboutBtn">关于</button>
+      </nav>
+      <small>Alpha 0.1.0</small>
+      <button id="fullscreen" aria-label="切换全屏" title="切换全屏">
+        <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+      </button>
+    </section>
+
+    <!-- Game Dialog (Settings / About) -->
+    <div id="titleModalBackdrop" class="modal-backdrop" hidden>
+      <div class="game-dialog ui-enter" role="dialog" aria-modal="true">
+        <button id="btnCloseModal" class="close-x" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+
+        <div id="modalSettings" hidden>
+          <h3>画质与偏好</h3>
+          <div class="modal-row">
+            <span class="modal-label">渲染清晰度</span>
+            <div class="seg-control ui-choice" id="segQuality">
+              <button data-val="1">流畅</button>
+              <button data-val="1.5" class="active">标准</button>
+              <button data-val="2">高清</button>
+            </div>
+          </div>
+          <div class="modal-row">
+            <span class="modal-label">进入默认视角</span>
+            <div class="seg-control ui-choice" id="segEntryView">
+              <button data-val="third" class="active">第三人称</button>
+              <button data-val="first">第一人称</button>
+              <button data-val="overview">俯瞰全景</button>
+            </div>
+          </div>
+          <div class="modal-row">
+            <span class="modal-label">视角操控方式</span>
+            <div class="seg-control ui-choice" id="segCamControl">
+              <button data-val="follow" class="active">跟随鼠标</button>
+              <button data-val="drag">按住拖动</button>
+            </div>
+          </div>
+          <div class="modal-row">
+            <span class="modal-label">背景音乐</span>
+            <div class="seg-control ui-choice" id="segBgmEnabled">
+              <button data-val="on" class="active">开启</button>
+              <button data-val="off">静音</button>
+            </div>
+          </div>
+          <div class="modal-row">
+            <span class="modal-label">音乐音量</span>
+            <div class="modal-slider-wrap">
+              <input aria-label="音乐音量" id="bgmVolumeSlider" class="ui-range" type="range" min="0" max="100" step="1" value="45" />
+              <span id="bgmVolumeLabel">45%</span>
+            </div>
+          </div>
+          <div class="modal-row reset">
+            <span class="modal-hint">清除本机游客身份、昵称与偏好</span>
+            <button id="btnResetLocal" class="ui-text">重置个人数据</button>
+          </div>
+        </div>
+
+        <div id="modalAbout" hidden>
+          <h3>关于 WorldSandbox</h3>
+          <p class="modal-desc">在真实城市中漫步，与其他旅人相遇，一起完善熟悉的街区。</p>
+          <p class="modal-meta">数据鸣谢：3DBAG (TU Delft &amp; 3DGI, CC BY 4.0) / BGT PDOK / 香港地政总署 CSDI / OpenStreetMap</p>
+
+        </div>
+      </div>
+    </div>
+
+    <div id="place" class="play-chrome">
+      <svg class="pin-ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 23C10 21 3.5 15 3.5 10A8.5 8.5 0 1 1 20.5 10C20.5 15 14 21 12 23Z"/><circle cx="12" cy="10" r="3.4"/>
+      </svg>
+      <div>
+        <span id="placeCity">阿姆斯特丹</span>
+        <strong id="placeDistrict">中心区</strong>
+      </div>
+      <div class="hud-clock" title="本机时间">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+        <time id="hudTime"></time>
+      </div>
+      <footer id="attrib">
+        <button id="btnAttrib" class="attrib-btn" type="button" aria-label="数据来源署名" aria-expanded="false" title="数据来源署名">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 8h.01"/></svg>
+        </button>
+        <span id="attribText" class="attrib-text"></span>
+      </footer>
+    </div>
+
+    <div id="actions" class="play-chrome">
+      <div class="hud-tools hud-left">
+        <button id="btnGestures"><kbd>Q</kbd>动作</button>
+        <button id="btnView" title="按 V 切换视角"><kbd>V</kbd><span id="viewLabel">第三人称</span></button>
+        <button id="btnCenter"><kbd>Esc</kbd>系统菜单</button>
+      </div>
+      <div class="hud-tools hud-right">
+        <button id="btnBackpack" title="随身背包 (B)"><kbd>B</kbd>背包</button>
+        <button id="btnMap"><kbd>M</kbd>地图</button>
+        <button id="btnPhone" title="手机 (Tab / P)"><kbd>Tab</kbd>手机</button>
+        <button id="btnChat"><kbd>Enter</kbd>聊天</button>
+      </div>
+      <div id="martHint" hidden></div>
+      <div id="transitHint" hidden></div>
+      <div id="activityHint" hidden></div>
+      <div id="questHint" hidden></div>
+      <div id="visitHint" hidden></div>
+      <div id="handHint" hidden></div>
+      <div id="interactionHint" hidden></div>
+      <div id="nearby" hidden>
+        <button id="btnGreet"><kbd>E</kbd>打招呼</button>
+        <button id="btnCard"><kbd>F</kbd>查看名片</button>
+      </div>
+    </div>
+    <div id="gestureInvite" class="play-chrome" hidden>
+      <span id="gestureFrom"></span>
+      <button id="acceptGesture" class="ui-action"><kbd>Y</kbd> 接受</button>
+      <button id="declineGesture" class="ui-text"><kbd>X</kbd> 婉拒</button>
+    </div>
+    <section id="housePanel" hidden aria-label="家园">
+      <header><small id="houseArea"></small><h2 id="houseTitle"></h2></header>
+      <footer><div id="houseControls"></div><p id="houseStatus" role="status"></p></footer>
+    </section>
+    <dialog id="gestureMenu" class="game-dialog ui-enter" aria-labelledby="gestureTitle">
+      <form method="dialog"><button class="close-x" aria-label="关闭">×</button></form>
+      <h3 id="gestureTitle">动作</h3>
+      <div id="gestureList"></div>
+      <p id="gesturePartner"></p><div id="gesturePair"></div>
+      <button type="button" class="ui-text" id="stopGesture"><kbd>X</kbd> 停止动作</button>
+    </dialog>
+    <dialog id="playerCard" class="game-dialog ui-enter" aria-labelledby="cardName">
+      <form method="dialog"><button class="close-x" aria-label="关闭">×</button></form>
+      <p class="modal-label">旅人名片</p>
+      <h3 id="cardName"></h3>
+      <span id="cardLocation"></span>
+    </dialog>
+
+    <!-- Remote Browsing Overlay (per design/visual/map-layers.png bottom) -->
+    <div id="remoteBanner" hidden>
+      <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span id="remoteTitle">正在浏览旺角</span>
+    </div>
+    <div id="remoteActions" hidden>
+      <button id="btnReturnChar" class="ui-text">
+        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>返回角色</span>
+      </button>
+      <button id="btnTravelHere" class="ui-action">
+        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        <span>查看乘车路线</span>
+      </button>
+    </div>
+
+    <!-- Transient Chat Input -->
+    <form id="chatOverlay" class="ui-enter" hidden>
+      <svg class="ico-sm chat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <input aria-label="聊天消息" id="chatInput" class="ui-input" type="text" maxlength="80" placeholder="输入一句话，按 Enter 发送气泡消息…" autocomplete="off" />
+      <button class="ui-action" type="submit">发送</button>
+    </form>
+
+    <div id="toast" class="ui-toast ui-enter" role="status" hidden></div>
+    <dialog id="uiConfirm" class="ui-confirm" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmBody"></p>
+      <form method="dialog">
+        <button class="ui-text" value="cancel" autofocus>返回</button>
+        <button class="ui-action" value="accept"></button>
+      </form>
+    </dialog>
+
+    <!-- Camera Viewfinder Overlay -->
+    <section id="cameraOverlay" hidden aria-label="街景相机取景器">
+      <div id="cameraFlash" class="camera-flash" aria-hidden="true"></div>
+      <div class="camera-frame" aria-hidden="true">
+        <i class="cam-corner tl"></i>
+        <i class="cam-corner tr"></i>
+        <i class="cam-corner bl"></i>
+        <i class="cam-corner br"></i>
+      </div>
+      <div class="camera-topbar">
+        <span class="camera-badge">街景相机</span>
+        <span id="cameraLocText" class="camera-loc">阿姆斯特丹 · 中心区</span>
+      </div>
+      <div class="camera-controls">
+        <button id="btnCameraAlbum" class="ui-text" type="button">相册</button>
+        <button id="btnCameraShutter" class="cam-shutter" type="button" aria-label="拍摄留影" title="拍照 (Space)"></button>
+        <button id="btnCameraClose" class="ui-text" type="button"><kbd>Esc</kbd> 退出</button>
+      </div>
+    </section>
+
+    <!-- Unified 3D Character Workbench (Plan A: Minimal Cyclorama Studio) -->
+    <section id="characterWorkbench" hidden aria-label="角色工作台">
+      <div class="wb-stage">
+        <canvas id="workbenchCanvas"></canvas>
+
+        <header class="wb-topbar">
+          <button id="btnWorkbenchEsc" type="button" class="wb-esc-btn" title="返回 (Esc)">
+            <kbd>Esc</kbd>
+            <span>返回</span>
+          </button>
+
+          <nav id="wbTabs" class="wb-tabs ui-choice" role="tablist" aria-label="角色工作台导航">
+            <button type="button" data-wb-tab="appearance">外貌</button>
+            <button type="button" data-wb-tab="outfit" class="active">穿搭</button>
+            <button type="button" data-wb-tab="profile">档案</button>
+          </nav>
+
+          <div class="wb-top-right">
+            <span id="wbNameBadge"  hidden>旅人</span>
+          </div>
+        </header>
+
+        <div class="wb-stage-bottom">
+          <div class="wb-cam-hints" aria-hidden="true">
+            <span class="wb-hint-item">
+              <svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                <rect x="2" y="1" width="10" height="14" rx="5" />
+                <path d="M7 1v5M2 6h5" />
+              </svg>
+              拖动旋转
+            </span>
+            <span class="wb-hint-item">
+              <svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                <rect x="2" y="1" width="10" height="14" rx="5" />
+                <line x1="7" y1="3.5" x2="7" y2="6.5" stroke-linecap="round" />
+              </svg>
+              滚轮缩放
+            </span>
+          </div>
+          <div class="wb-stage-micro">
+            <div class="wb-cam-toggle ui-choice" role="group" aria-label="预览镜头">
+              <button id="btnWbCamFull" type="button" class="active">全身</button>
+              <button id="btnWbCamPortrait" type="button">特写</button>
+            </div>
+            <button id="btnWbResetRot" type="button" class="ui-text" title="重置视角">重置</button>
+            <button id="btnWbRandomize" type="button" class="ui-text" title="随机穿搭与形象">随机</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="wb-panel ui-enter" aria-label="角色定制区">
+        <div id="wbPanelBody" class="wb-panel-body"></div>
+        <footer class="wb-panel-foot">
+          <button id="btnWbSaveOutfit" type="button" class="wb-save-btn ui-text">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">
+              <path d="M2.5 2.5h8.6l2.4 2.4v8.6h-11v-11z" />
+              <path d="M5 2.5v4h5.5v-4M5 13.5v-4h6v4" />
+            </svg>
+            保存穿搭
+          </button>
+          <button id="btnWorkbenchClose" type="button" class="ui-action">完成</button>
+        </footer>
+      </aside>
+    </section>
+
+    <!-- Standalone Backpack (Unified Minimal Studio UI, In-Game "B" / Phone / System Menu) -->
+    <section id="backpackModal" hidden aria-label="随身背包">
+      <div class="bp-shell" role="dialog" aria-modal="true" aria-label="随身背包">
+        <header class="bp-topbar">
+          <button id="btnBackpackClose" type="button" class="wb-esc-btn" title="返回 (Esc)">
+            <kbd>Esc</kbd>
+            <span>返回</span>
+          </button>
+          <nav id="bpCategoryTabs" class="bp-tabs ui-choice" role="tablist" aria-label="背包分类"></nav>
+          <div class="bp-top-right">
+            <span id="bpCount" class="bp-count">0 件</span>
+          </div>
+        </header>
+        <div class="bp-main ui-enter">
+          <div id="bpGrid" class="bp-grid" role="listbox" aria-label="物品列表"></div>
+          <aside id="bpDetail" class="bp-detail" aria-label="物品详情"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- F2 / F3 Top-left Mode Bar (Unified Design System) -->
+    <div id="modebar" class="mode-topbar" hidden>
+      <button id="btnExitMode" class="wb-esc-btn" type="button"><kbd>Esc</kbd><span>返回游玩</span></button>
+      <span class="mode-sep" aria-hidden="true"></span>
+      <strong id="modeName">建造模式</strong>
+    </div>
+    <div id="pickHint" hidden>点击任意设计域即可半透明高亮选中 · WASD 平移 · 滚轮缩放</div>
+
+    <!-- Virtual Phone (per design/visual/ui-menu-study.png top) -->
+    <aside id="phone" hidden aria-label="虚拟手机">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-topbar">
+            <span class="phone-carrier" aria-hidden="true"></span>
+            <div class="phone-island"></div>
+            <div class="phone-sys-icons" aria-hidden="true">
+              <svg viewBox="0 0 18 12" fill="currentColor"><rect x="1" y="7" width="2.5" height="4" rx="0.8"/><rect x="5" y="5" width="2.5" height="6" rx="0.8"/><rect x="9" y="3" width="2.5" height="8" rx="0.8"/><rect x="13" y="1" width="2.5" height="10" rx="0.8"/></svg>
+              <svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2" width="14" height="8" rx="2"/><rect x="2.8" y="3.8" width="10.4" height="4.4" rx="0.8" fill="currentColor" stroke="none"/><path d="M17.2 4.5v3" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div id="phoneHomeView" class="phone-home-view">
+            <div class="phone-clock-block">
+              <div class="phone-time" id="phoneBigTime">19:45</div>
+            </div>
+
+            <div class="phone-grid">
+              <button class="phone-app" id="appMap">
+                <span class="app-tile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                </span>
+                <b>地图</b>
+              </button>
+              <button class="phone-app" id="appChat">
+                <span class="app-tile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </span>
+                <b>消息</b>
+              </button>
+              <button class="phone-app" id="appCamera">
+                <span class="app-tile accent">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </span>
+                <b>相机</b>
+              </button>
+              <button class="phone-app" id="appAlbum">
+                <span class="app-tile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5L5 20"/></svg>
+                </span>
+                <b>相册</b>
+              </button>
+              <button class="phone-app" id="appTravel">
+                <span class="app-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m16.6 7.4-2.9 6.3-6.3 2.9 2.9-6.3z"/></svg></span>
+                <b>足迹</b>
+              </button>
+              <button class="phone-app" id="appWallet">
+                <span class="app-tile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M16 12h4"/><circle cx="16.5" cy="12" r="0.8" fill="currentColor"/></svg>
+                </span>
+                <b>钱包</b>
+              </button>
+              <button class="phone-app" id="appQuests">
+                <span class="app-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5H5v16h14V5h-3"/><rect x="8" y="2" width="8" height="5" rx="2"/><path d="m8 13 3 3 5-6"/></svg></span>
+                <b>委托</b>
+              </button>
+              <button class="phone-app" id="appHouse">
+                <span class="app-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg></span>
+                <b>家园</b>
+              </button>
+              <button class="phone-app" id="appActivities">
+                <span class="app-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></svg></span>
+                <b>活动</b>
+              </button>
+              <button class="phone-app" id="appMusic">
+                <span class="app-tile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </span>
+                <b>音乐</b>
+              </button>
+            </div>
+            <div id="phoneMiniPlayer" class="phone-mini-player" hidden></div>
+          </div>
+
+          <div id="phoneSubView" class="phone-sub-view ui-enter" hidden>
+            <div class="phone-sub-head">
+              <button id="phoneSubBack" type="button" class="phone-sub-back">‹ 返回</button>
+              <strong id="phoneSubTitle">相册</strong>
+            </div>
+            <div id="phoneSubBody" class="phone-sub-body"></div>
+          </div>
+
+          <div class="phone-bottom">
+            <button class="phone-home-bar" id="btnClosePhone" aria-label="收起手机"></button>
+          </div>
+        </div>
+      </div>
+      <span id="phoneClock" hidden></span>
+    </aside>
+
+    <!-- System Menu (Esc) -->
+    <section id="menu" class="ui-surface" hidden aria-label="系统菜单">
+      <nav class="center-nav">
+        <h1>系统菜单</h1>
+        <button class="active" data-tab="place">当前地点</button>
+        <button data-tab="invite">邀请同行</button>
+        <button id="menuWorkbench"><span>角色工作台</span><kbd>C</kbd></button>
+        <button id="menuBackpack"><span>随身背包</span><kbd>B</kbd></button>
+        <button id="menuSettings"><span>系统设置</span></button>
+        <div class="nav-divider"></div>
+        <button id="menuEdit"><span>开发模式</span><kbd>F2</kbd></button>
+        <button id="menuDebug"><span>渲染调试</span><kbd>F3</kbd></button>
+        <button id="menuHide"><span>隐藏界面</span><kbd>H</kbd></button>
+        <button id="menuResume" class="resume-btn"><kbd>Esc</kbd><span>返回</span></button>
+      </nav>
+
+      <div class="center-stage ui-enter">
+        <div id="tabPlace" class="showcase">
+          <div class="showcase-media">
+            <img id="centerHeroImg" src="/images/amsterdam-card.jpg" alt="当前地点预览" />
+          </div>
+          <div class="showcase-meta">
+            <div>
+              <h2 id="centerPlaceTitle">阿姆斯特丹</h2>
+              <p class="showcase-loc" id="centerPlaceMeta">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 22.5C9.5 19.3 4 13.4 4 9.2a8 8 0 1 1 16 0c0 4.2-5.5 10.1-8 13.3Zm0-10.3a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" clip-rule="evenodd"/></svg>
+                <span>荷兰</span>
+              </p>
+            </div>
+            <div class="showcase-actions">
+              <button id="centerOpenMap" class="ui-action">打开地图</button>
+              <button id="centerToggleView" class="ui-text">切换视角</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tabInvite" class="stage-card" hidden>
+          <h2>邀请同行</h2>
+          <p>把链接发给朋友，就能在这里碰面。</p>
+          <div class="invite-box">
+            <input aria-label="邀请链接" id="inviteUrl" class="ui-input" readonly />
+            <button id="btnCopyInvite" class="ui-action">复制链接</button>
+          </div>
+          <p class="muted" id="inviteNetInfo">当前状态：连接中…</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mapModal" hidden aria-label="世界地图">
+      <div id="mapLibreHost" class="map-gl-host" aria-label="交互矢量世界地图"></div>
+      <canvas id="mapCanvas" tabindex="0" aria-label="精修区与标注叠加层"></canvas>
+      <div class="map-search-area">
+        <form class="map-search" id="mapSearch" role="search">
+          <button type="button" id="btnPlaces" aria-label="浏览地点" title="浏览地点" aria-controls="mapLandmarkList" aria-expanded="false">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path fill="currentColor" d="m2 6 8-3 8 3 8-3v19l-8 3-8-3-8 3z"/><path d="M10 3v19l8 3V6z" fill="#fff" opacity=".27"/><path d="m7 17 12-9-4 14-2-6z" fill="#fff"/></svg>
+          </button>
+          <input class="ui-input" id="mapSearchInput" type="text" autocomplete="off" placeholder="搜索城市、附近地点或坐标" aria-label="搜索城市、地点或坐标" aria-controls="mapLandmarkList" />
+          <button type="button" id="btnClearSearch" hidden aria-label="清空搜索"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+          <button type="submit" title="搜索" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
+        </form>
+        <div id="mapLandmarkList" class="map-results" hidden></div>
+        <div id="mapPlaceCard" class="place-detail" hidden>
+          <button class="close-x" id="btnClosePlace" aria-label="收起详情"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+          <h3 id="mapCardTitle"></h3>
+          <p id="mapCardSub"></p>
+          <p id="mapAssociation" hidden></p>
+          <p id="transitDetail"></p>
+          <div class="place-actions">
+            <button id="btnMapBrowse3D" class="ui-text">查看 3D</button>
+            <button id="btnMapHouse" class="ui-text" hidden>查看住宅</button>
+            <button id="btnMapTravel" class="ui-action">查看车站</button>
+          </div>
+        </div>
+      </div>
+      <button id="btnMapClose" class="map-tool" title="关闭地图 (Esc)" aria-label="关闭地图"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      <div class="map-navigation">
+        <button id="btnMap3D" class="map-tool" title="浏览当前区域的三维场景" aria-label="三维浏览">3D</button>
+        <button id="btnMapCenterChar" class="map-tool" title="定位角色" aria-label="定位角色"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button>
+        <div class="map-zoom">
+          <button id="btnZoomIn" class="map-tool" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+          <button id="btnZoomOut" class="map-tool" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        </div>
+      </div>
+      <button id="btnMapLayers" class="map-tool" aria-controls="mapLayersPopover" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>图层</button>
+      <div class="map-foot">
+        <span id="mapScale"></span>
+        <div id="mapCreditWrap" class="map-credit-wrap">
+          <span id="mapCredit" class="map-credit-text"></span>
+          <button id="btnMapCredit" class="map-credit-btn" type="button" aria-label="地图数据署名" aria-expanded="false" title="地图数据署名">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 8h.01"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="mapLayersPopover" class="layers-popover" hidden>
+        <label class="layer-row"><span>周边地点 · OSM</span><input type="checkbox" class="ui-switch" id="layerPoi" checked /></label>
+          <label class="layer-row"><span>地标名称</span><input type="checkbox" class="ui-switch" id="layerPlaces" checked /></label>
+        <label class="layer-row"><span>共建修订</span><input type="checkbox" class="ui-switch" id="layerPR" checked /></label>
+        <label class="layer-row"><span>交通节点</span><input type="checkbox" class="ui-switch" id="layerTransit" checked /></label>
+        <label class="layer-row" title="仅使用本地 PMTiles，不回退在线瓦片源"><span>仅本地离线</span><input type="checkbox" class="ui-switch" id="layerOfflineOnly" /></label>
+      </div>
+    </section>
+
+    <!-- F3 Render Debug Drawer (Unified Design System) -->
+    <section id="debug" class="studio-drawer ui-surface ui-enter" hidden aria-label="渲染调试">
+      <header class="drawer-head">
+        <h2>渲染调试</h2>
+        <span class="drawer-kicker">F3</span>
+      </header>
+
+      <div class="drawer-section">
+        <div class="drawer-label">帧率与管线</div>
+        <div id="perf" class="drawer-mono">采样中…</div>
+        <div id="debugMeta" class="drawer-sub"></div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-label">瓦片流式与预算</div>
+        <div id="tileDebug" class="drawer-mono">—</div>
+        <label class="drawer-toggle-row">
+          <span>显示瓦片边界</span>
+          <input id="btnTileBounds" type="checkbox" class="ui-switch" />
+        </label>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-label">渲染覆盖</div>
+        <div class="drawer-control-row" id="debugVariantRow">
+          <span>建筑资产</span>
+          <div class="ui-choice">
+            <button id="btnVariantOrig" type="button">原版</button>
+            <button id="btnVariantBlender" class="active" type="button">Blender 精修</button>
+          </div>
+        </div>
+        <div class="drawer-control-row">
+          <span>细节层次</span>
+          <button id="btnLod" class="ui-text" type="button">自动 LOD</button>
+        </div>
+        <label class="drawer-toggle-row">
+          <span>程序窗饰</span>
+          <input id="btnFacade" type="checkbox" class="ui-switch" checked />
+        </label>
+      </div>
+    </section>
+
+    <!-- F2 Build Mode Drawer (Unified Design System · All Regions) -->
+    <aside id="devDrawer" class="studio-drawer ui-surface ui-enter" hidden aria-label="建造模式">
+      <header class="drawer-head">
+        <h2>建造模式</h2>
+        <button id="btnCloseDevCard" class="close-x" type="button" aria-label="退出建造模式">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <div id="devAmsPanel" class="drawer-section">
+        <div id="devAmsEmpty" class="drawer-empty">
+          <div id="devDomainSummary" class="drawer-lead">已划定设计域 · 点击任意区域开始建造</div>
+          <p class="drawer-sub">白色边界线将场景划分为独立设计域。左键点击选中后，该设计域会呈半透明高亮；随后可导出当前设计域文件，或导入本地做好的 .glb 直接预览并发布。</p>
+          <div class="drawer-hints">WASD 平移 · 左键旋转 · 右键拖动 · 滚轮缩放</div>
+        </div>
+
+        <div id="devAmsSelected" hidden>
+          <div class="drawer-domain-head">
+            <div>
+              <div class="drawer-label">当前选中设计域</div>
+              <h3 id="devBid">—</h3>
+            </div>
+            <button id="btnDevFocus" class="ui-text" type="button">拉近视角</button>
+          </div>
+          <div id="devBmeta" class="drawer-ledger"></div>
+
+          <div id="devDropZone" class="drawer-io">
+            <div class="drawer-label">创作包与模型导入</div>
+            <div class="drawer-io-actions">
+              <button id="btnDevExport" class="ui-text" type="button">导出创作包 (.zip)</button>
+              <button id="btnDevUpload" class="ui-action" type="button">导入模型 (.glb / .zip)</button>
+            </div>
+            <div class="drawer-sub">创作包含 model.glb、边界壳、周边参照与连续性约束；修改后拖入 .glb 或 .zip 自动安检并 3D 预览</div>
+            <input id="devFileInput" type="file" accept=".glb,.zip" hidden />
+          </div>
+
+          <div id="devStatus" class="drawer-status"></div>
+          <div id="devCheckList" class="drawer-checks" hidden></div>
+
+          <div id="devSubmitBox" class="drawer-submit" hidden>
+            <input id="devNoteAms" class="ui-input" maxlength="60" placeholder="填写版本说明（如：重建建筑外立面）…" />
+            <div class="drawer-io-actions">
+              <button id="btnDevReset" class="ui-text" type="button">放弃预览</button>
+              <button id="btnSubmitAmsPr" class="ui-action" type="button">发布社区版本</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-section drawer-pr-section">
+        <div class="drawer-pr-head">
+          <div class="drawer-label">版本与社区投票</div>
+          <div class="ui-choice drawer-scope" role="tablist">
+            <button id="prScopeDomain" class="active" type="button">当前设计域</button>
+            <button id="prScopeAll" type="button">全区</button>
+          </div>
+        </div>
+        <div id="prList" class="pr-list"></div>
+      </div>
+    </aside>
+
+    <div id="npcDialogRoot" class="npc-dialog-root" hidden></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

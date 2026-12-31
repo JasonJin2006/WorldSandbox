@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>原版低模 · 发型试戴</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box}body{margin:0;background:#eef1ed;color:#203d38;font:14px 'Microsoft YaHei',sans-serif;display:grid;grid-template-rows:auto 1fr auto;height:100dvh}header,footer,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{padding:16px 4%;background:#fafbf9;justify-content:space-between}h1{font-size:18px;margin:0}button{border:0;background:#e7ede9;color:inherit;padding:10px 14px;border-radius:7px;cursor:pointer;font:inherit}button[aria-pressed=true]{background:#145f51;color:white}button:hover{outline:1px solid #559788}main{min-height:0;position:relative;background:radial-gradient(ellipse,#fafaf6,#d4dedb)}canvas{width:100%;height:100%;touch-action:none;cursor:grab}#note{position:absolute;top:14px;left:4%;font-size:13px;pointer-events:none}footer{justify-content:center}input{width:38px;cursor:pointer}footer button{min-width:76px}@media(max-width:650px){header,footer{padding:9px 12px;gap:6px}button{padding:7px;font-size:13px}footer button{min-width:60px}#note{top:5px;font-size:11px}}
+</style><header><h1>原版低模 · 发型试戴</h1><nav><button id="hybrid">混合适配</button><button id="original">旧版外撑</button><button id="mask">查看裁切</button></nav><nav id="gender"><button data-id="woman_casual">女款基模</button><button data-id="man_casual">男款基模</button></nav><nav><button id="front">正面</button><button id="side">侧面</button><button id="back">背面</button><input type="color" aria-label="发色" id="color" value="#51302a"></nav></header><main><canvas></canvas><div id="note">载入中…</div></main><footer></footer><script type="module">
+import * as T from './three.module.js';
+const $=s=>document.querySelector(s),canvas=$('canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+const scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.01,6);cam.position.z=3;scene.add(new T.HemisphereLight(0xfffbfa,0xe9e0d2,1.7));
+for(const [x,y,z,v] of [[-4,5,5,1.85],[3,1,3,.64],[2,4,-4,2.2]]){const light=new T.DirectionalLight(0xffffff,v);light.position.set(x,y,z);scene.add(light)}
+const {people,styles}=await fetch('mesh.json').then(r=>r.json());Object.assign(styles,await fetch('extra.json').then(r=>r.json()));
+const names={Female:'披肩长发',Male:'侧分短发',woman_casual:'原女款',woman_formal:'高马尾',man_casual:'原男款',man_suit:'利落短发',man_casual2:'低马尾'};
+const root=new T.Group();scene.add(root);let mode='hybrid',gender='woman_casual',style='short_messy',angle=-.29,zoom=1,drag;
+const geom=p=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p.pos,3));g.setIndex(p.index);return g};
+const mat=color=>new T.MeshStandardMaterial({color,flatShading:true,roughness:.86,side:T.DoubleSide});
+const hairMat=mat($('#color').value);const bodies={},hair={};
+for(const [k,parts] of Object.entries(people))bodies[k]=parts.map(p=>new T.Mesh(geom(p),mat(({Skin:'#e2b897',Brown:'#30221e',Eye:'#30221e',Hair_Brown:'#412a22',Eyebrows:'#412a22'})[p.mat]||'#6383a2')));
+// Fit each cut separately. Push only penetrating hair vertices out along head rays.
+const fits={
+ Female:[1.13,1.15,1.29,0,-.172,.100], Male:[1.36,1.28,1.49,0,-.451,.055],
+ short_messy:[.125,.114,.142,0,.949,-.007],straight_bangs:[.133,.113,.139,0,.941,-.013],
+ bob_inverted_bangs:[.137,.117,.146,0,.90,-.013],hair_bun_brown:[.143,.122,.147,0,.864,-.006],
+ bob_blunt:[.138,.121,.15,0,.876,-.01],shaggy_green:[.126,.12,.143,0,.918,-.008],
+};
+function fitHair(key){
+ const hybrid=mode!=='original';const cache=gender+key+hybrid;if(hair[cache])return hair[cache];
+ const female=gender==='woman_casual',p=styles[key],g=geom(p);
+ const [sx,sy,sz,x,y,z]=fits[key]||p.fit||[1,1,1,0,0,0];g.scale(sx,sy,sz);g.translate(x,y,z);
+ const native=key.startsWith('woman_')||key.startsWith('man_');
+ if(native&&key.startsWith('woman_')!==female){g.translate(0,-1.7,-.055);g.scale(female?.98:1.04,female?.93:1.07,female?1:1.08);g.translate(0,female?1.689:1.714,.055)}
+ if(!native&&!female){g.translate(0,-1.7,-.05);g.scale(1.04,1.06,1.075);g.translate(0,1.714,.049)}
+ 
+ const skin=[heads[gender]];
+ skin.forEach(o=>o.updateMatrixWorld(true));
+ const center=new T.Vector3(0,female?1.705:1.71,.057),v=new T.Vector3(),ray=new T.Raycaster(),pos=g.attributes.position;
+ if(!native||key.startsWith('woman_')!==female)for(let i=0;i<pos.count;i++){
+   v.fromBufferAttribute(pos,i);if(v.y<1.602)continue;
+   const length=v.distanceTo(center);ray.set(center,v.clone().sub(center).normalize());
+   const hits=ray.intersectObjects(skin,false).filter(hit=>hit.distance<.146);
+   if(hits.length){const r=hits.at(-1).distance;
+     const protect=v.z>.095&&v.y<1.727;
+     const offset=hybrid?Math.min(protect?.004:.002,r+.001-length):r+.006-length;
+     if(offset>0)v.sub(center).setLength(length+offset).add(center)}
+   pos.setXYZ(i,v.x,v.y,v.z);
+ }
+ return hair[cache]=new T.Mesh(g,hairMat);
+}
+function draw(){const ar=canvas.clientWidth/canvas.clientHeight,h=Math.max(.505,.38/ar)/zoom;cam.left=-h*ar/2;cam.right=h*ar/2;cam.top=h/2;cam.bottom=-h/2;cam.updateProjectionMatrix();root.rotation.y=angle;root.position.copy(new T.Vector3(0,1.674,.048)).applyQuaternion(root.quaternion).negate();renderer.render(scene,cam)}
+const caps={};
+for(const k of Object.keys(people)){
+ const g=new T.SphereGeometry(1,24,14);const pos=g.attributes.position;
+ for(let i=0;i<pos.count;i++){
+  const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i),male=k==='man_casual';
+  pos.setXYZ(i,x*(male?.102:.096),1.718+y*.093+z*.043+(male?.012:0),.043+z*(male?.119:.112));
+ }
+ caps[k]=new T.Mesh(g,hairMat);
+}
+const heads={},masks=new Map(),marked=mat('#e65129');
+for(const [id,parts] of Object.entries(people)){
+ heads[id]=bodies[id][parts.findIndex(p=>p.mat==='Skin'&&p.pos.some((v,i)=>i%3===1&&v>1.7))];
+}
+// Compute in rest space, never in the rotated preview's world transform.
+function maskedHead(o){
+ if(masks.has(o))return masks.get(o);
+ const head=heads[gender],g=head.geometry,attr=g.attributes.position;
+ const center=new T.Vector3(0,gender==='woman_casual'?1.705:1.71,.057);
+ const ray=new T.Raycaster(),probe=new T.Mesh(o.geometry,hairMat),sample=new Map();
+ const verts=Array.from({length:attr.count},(_,i)=>new T.Vector3().fromBufferAttribute(attr,i));
+ const allow=v=>v.y>1.635&&(v.y>1.727||v.z<.085);
+ function depth(v){
+  if(!allow(v))return null;
+  const key=v.toArray().join(',');if(sample.has(key))return sample.get(key);
+  const dir=v.clone().sub(center),r=dir.length();ray.set(center,dir.normalize());
+  const hits=ray.intersectObject(probe,false).filter(h=>h.distance>r-.018&&h.distance<r+.064);
+  const d=hits.length?hits.at(-1).distance-r:null;sample.set(key,d);return d;
+ }
+ const keep=[],cut=[],src=g.index.array;
+ for(let i=0;i<src.length;i+=3){
+  const ids=[src[i],src[i+1],src[i+2]],tri=ids.map(j=>verts[j]);
+  const covered=tri.every(allow)&&[...tri,...tri.map((a,j)=>a.clone().lerp(tri[(j+1)%3],.5)),tri[0].clone().add(tri[1]).add(tri[2]).divideScalar(3)].every(v=>{
+   const d=depth(v);return d!==null&&d>.002;
+  });
+  (covered?cut:keep).push(...ids);
+ }
+ // At partial coverage move only the scalp underneath the hair. Shared positions
+ // get the same displacement, including duplicate vertices along flat seams.
+ const clipped=g.clone();clipped.setIndex(keep);let moved=0;
+ verts.forEach((v,i)=>{const d=depth(v);if(d===null||d>.002)return;
+  const shift=Math.min(.013,.003-d);v.lerp(center,shift/v.distanceTo(center));
+  clipped.attributes.position.setXYZ(i,v.x,v.y,v.z);moved++;
+ });
+ const overlay=g.clone();overlay.setIndex(cut);
+ const result={skin:new T.Mesh(clipped,head.material),overlay:new T.Mesh(overlay,marked),removed:cut.length/3,moved};
+ masks.set(o,result);return result;
+}
+function show(){root.clear();const p=styles[style],o=fitHair(style);
+ const mask=mode==='original'?null:maskedHead(o);
+ root.add(...bodies[gender].map(m=>m===heads[gender]&&mask?mask.skin:m));
+ if(mode==='mask')root.add(mask.overlay);
+ else {
+ root.add(o);
+ // Some original heads are open at the temples under the stock hair.
+ if(['Male','Female','short_messy','hair_bun_brown'].includes(style)){
+  const cap=caps[gender];root.add(cap);
+ }}$('#note').textContent=mode==='mask'?`橙色：隐藏 ${mask.removed} 个三角面 · 局部内收 ${mask.moved} 个顶点`:`${p.label||names[style]}　${p.source||(['Female','Male'].includes(style)?'Quaternius':'原版')}　${p.index.length/3+(caps[gender].parent?caps[gender].geometry.index.count/3:0)} 三角面`;
+ if(mode==='hybrid')$('#note').textContent+=` · 裁切 ${mask.removed} 面`;
+ for(const key of ['hybrid','original','mask'])$('#'+key).setAttribute('aria-pressed',mode===key);
+ for(const b of document.querySelectorAll('[data-id]'))b.setAttribute('aria-pressed',b.dataset.id===gender);for(const b of $('footer').children)b.setAttribute('aria-pressed',b.dataset.cut===style);draw()}
+for(const key of ['hybrid','original','mask'])$('#'+key).onclick=()=>{mode=key;show()};
+for(const key of [...Object.keys(styles).filter(k=>styles[k].label),...Object.keys(names)]){const b=document.createElement('button');b.textContent=styles[key].label||names[key];b.dataset.cut=key;b.onclick=()=>{style=key;show()};$('footer').append(b)}
+$('#gender').onclick=e=>{if(e.target.dataset.id){gender=e.target.dataset.id;show()}};$('#color').oninput=e=>{hairMat.color.set(e.target.value);draw()};
+for(const [k,a] of Object.entries({front:0,side:-1.32,back:Math.PI}))$('#'+k).onclick=()=>{angle=a;zoom=1;draw()};
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=e.clientX};canvas.onlostpointercapture=()=>drag=null;canvas.onpointermove=e=>{if(drag!=null){angle+=(e.clientX-drag)*.01;drag=e.clientX;draw()}};canvas.onwheel=e=>{e.preventDefault();zoom=T.MathUtils.clamp(zoom*Math.exp(-e.deltaY*.001),.68,1.65);draw()};new ResizeObserver(()=>{renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);draw()}).observe(canvas);show();
+</script></html>

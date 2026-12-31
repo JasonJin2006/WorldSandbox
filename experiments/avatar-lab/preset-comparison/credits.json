@@ -1,0 +1,74 @@
+{
+  "866": {
+    "username": "viscaeleus",
+    "files": {
+      "mhm": "http://files.makehumancommunity.org/sites/default/files/models/2401/Sasano Hideko.mhm",
+      "thumb": "http://files.makehumancommunity.org/sites/default/files/models/2401/Sasano Hideko.thumb",
+      "render": "http://files.makehumancommunity.org/sites/default/files/models/2401/Sasano 3.png"
+    },
+    "changed": "2017-07-14",
+    "uid": 2401,
+    "license": "CC0",
+    "title": "Sasano Hideko",
+    "created": "2017-07-14",
+    "nid": 866,
+    "type": "model",
+    "compatibility": "1.1.x",
+    "description": "Just a random fictitious character from me. ENJOY!",
+    "sha256": "34af09c37f7c1a2e57f5a4735f4ecd5eda902caeda5e540d892c1b58ea8d2bf9"
+  },
+  "1759": {
+    "username": "dragonhamster",
+    "files": {
+      "mhm": "http://files.makehumancommunity.org/sites/default/files/models/3964/corine.mhm",
+      "thumb": "http://files.makehumancommunity.org/sites/default/files/models/3964/corine.thumb",
+      "render": "http://files.makehumancommunity.org/sites/default/files/models/3964/corine.jpg"
+    },
+    "changed": "2019-01-05",
+    "uid": 3964,
+    "license": "CC0",
+    "title": "Corine regular girl",
+    "created": "2019-01-05",
+    "nid": 1759,
+    "type": "model",
+    "compatibility": "1.1.x",
+    "description": "Corine is a grocery clerk there is nothing special about her \nshe knows the streets having grown up in the same neighborhood\nshe is a good egg you can count on Corine when the chips are down\nand Zombies roam.",
+    "sha256": "3904d6461312f3648ebd852addd71ce2e3d6ea9b580f351c9fa55078ce0dd146"
+  },
+  "1760": {
+    "username": "dragonhamster",
+    "files": {
+      "mhm": "http://files.makehumancommunity.org/sites/default/files/models/3964/averagedude.mhm",
+      "thumb": "http://files.makehumancommunity.org/sites/default/files/models/3964/averagedude.thumb",
+      "render": "http://files.makehumancommunity.org/sites/default/files/models/3964/ave.JPG"
+    },
+    "changed": "2019-01-05",
+    "uid": 3964,
+    "license": "CC0",
+    "title": "Averagedude",
+    "created": "2019-01-05",
+    "nid": 1760,
+    "type": "model",
+    "compatibility": "1.1.x",
+    "description": "your average guy, dude who just happend to be in the wrong place at the right/wrong time\nyour goto victim.",
+    "sha256": "be1d29104f2a1381949da90234c7c7ec30d2c53410ffc96ae5931f378a4d3cfb"
+  },
+  "519": {
+    "username": "filous77",
+    "files": {
+      "mhm": "http://files.makehumancommunity.org/sites/default/files/models/1753/Siyanda_def.mhm",
+      "thumb": "http://files.makehumancommunity.org/sites/default/files/models/1753/Siyanda_def.thumb",
+      "render": "http://files.makehumancommunity.org/sites/default/files/models/1753/siyanda.png"
+    },
+    "changed": "2016-12-17",
+    "uid": 1753,
+    "license": "CC0",
+    "title": "Siyanda",
+    "created": "2016-12-17",
+    "nid": 519,
+    "type": "model",
+    "compatibility": "1.1.x",
+    "description": "Sharing my creation... Young-adult african individual, female, by the name of Siyanda. No custom content needed.\nPart of a collection of original characters.",
+    "sha256": "bd6844a4b98e6ee8a911d356234d4ee2991aecfb11375feef3aa0adf546d49b6"
+  }
+}
